@@ -3,11 +3,12 @@ package org.webpki.wallet_core;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
+import static org.webpki.wallet_core.MessageCommon.SERIAL_NUMBER_LBL;
 
 import java.io.File;
 
 import java.security.KeyPair;
-
+import java.time.OffsetDateTime;
 import java.util.Locale;
 
 import org.junit.BeforeClass;
@@ -17,10 +18,12 @@ import org.webpki.json.JSONObjectReader;
 import org.webpki.json.JSONParser;
 
 import org.webpki.util.IO;
+
 import org.webpki.cbor.CBORDecoder;
 import org.webpki.cbor.CBORDiagnosticNotation;
 import org.webpki.cbor.CBORObject;
 import org.webpki.cbor.CBORString;
+
 import org.webpki.crypto.ContentEncryptionAlgorithms;
 import org.webpki.crypto.KeyEncryptionAlgorithms;
 
@@ -317,6 +320,16 @@ public class TestWallet {
     }
 
     void oneResponeEncode(AuthorizationResponseEncoder authorizationResponseEncoder) {
+        authorizationResponseEncoder
+            .setLogSignedData(new AuthorizationResponseEncoder.LogSignedData() {
+
+                @Override
+                public void signedData(CBORObject cborObject) {
+                    System.out.println(cborObject.toString());
+                }
+
+            });
+        
         System.out.println(CBORDecoder.decode(authorizationResponseEncoder.encode()).toString());
     }
 
@@ -324,9 +337,25 @@ public class TestWallet {
     public void encodeResponseTest() {
         oneResponeEncode(new AuthorizationResponseEncoder()
             .setSignatureParameters(ed25519.getPrivate(), ed25519.getPublic())
-            .setUnencryptedData(new UnencryptedData())
+            .setUnencryptedData(
+                new UnencryptedData(new PaymentRequest(
+                    CreateDocument.PAYEE_NAME,
+                    CreateDocument.AMOUNT,
+                    CreateDocument.CYRRENCY,
+                    CreateDocument.PAYEE_REFERENCE_ID,
+                    null),
+                new ProviderInfo(CreateDocument.SELECTED_NETWORK, CreateDocument.PROVIDER),
+                CreateDocument.LANGUAGE,
+                CreateDocument.PAYEE_HOST))
+            .setPlatformData(CreateDocument.PLATFORM, CreateDocument.PLATFORM_VERSION)
+            .setWalletData(CreateDocument.WALLET, CreateDocument.WALLET_VERSION)
+            .setFixedInstanceKey(CreateDocument.INSTANCE_KEY)
             .setEncryptionParameters(p256.getPublic(), 
                                      ContentEncryptionAlgorithms.A256GCM, 
-                                     KeyEncryptionAlgorithms.ECDH_ES_A256KW, null));
+                                     KeyEncryptionAlgorithms.ECDH_ES_A256KW, null)
+            .setLocation(CreateDocument.LATITUDE, CreateDocument.LONGITUDE)
+            .setSerialNumber(CreateDocument.SERIAL_NUMBER)
+            .setAccountId(CreateDocument.PAYER_ACCOUNT)
+            .setTimeStamp(CreateDocument.TIME_STAMP));
     }
 }

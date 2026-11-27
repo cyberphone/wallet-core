@@ -46,7 +46,9 @@ import org.webpki.util.UTF8;
 
 public class CreateDocument {
 
-    static final String BANKNET2 = "https://banknet2.org"; 
+    static final String SELECTED_NETWORK = "https://banknet2.org"; 
+
+    static final String ALTERNATIVE_NETWORK = "https://cardnetwork.com";
 
     static final String PAYEE_HOST = "spaceshop.com";
 
@@ -56,11 +58,23 @@ public class CreateDocument {
 
     static final String SERIAL_NUMBER = "010049255";
 
-    static final String REFERENCE_ID = "20261113.00079";
+    static final String PAYEE_NAME = "Space Shop";
+    static final String AMOUNT = "600.00";
+    static final String CYRRENCY = "EUR";
+    static final String PAYEE_REFERENCE_ID = "20261113.00079";
 
     static final String LANGUAGE = "en";
 
-    static final String ANDROID_VERSION = "17";
+    static final String PLATFORM = "Android";
+    static final String PLATFORM_VERSION = "17";
+
+    static final String PROVIDER = "mybank.com";
+
+    static final String WALLET = "Saturn";
+    static final String WALLET_VERSION = "1.0.0";
+
+    static final double LATITUDE = 38.88820;
+    static final double LONGITUDE = -77.01988;
 
     static final String COPY_ATTRIBUTE =
         "Copy of the same attribute of the selected payment credential in " +
@@ -171,16 +185,16 @@ public class CreateDocument {
 
         // Create AuthorizationRequest
 
-        PaymentRequest paymentRequest = new PaymentRequest("Space Shop",
-                                                           "600.00",
-                                                           "EUR",
-                                                           REFERENCE_ID,
+        PaymentRequest paymentRequest = new PaymentRequest(PAYEE_NAME,
+                                                           AMOUNT,
+                                                           CYRRENCY,
+                                                           PAYEE_REFERENCE_ID,
                                                            null);
         
 
         CBORMap providerInfo = new CBORMap()
-            .set(NETWORK_ID_LBL, new CBORString(BANKNET2))
-            .set(PROVIDER_INFO_LBL, new CBORString("mybank.com"));
+            .set(NETWORK_ID_LBL, new CBORString(SELECTED_NETWORK))
+            .set(PROVIDER_INFO_LBL, new CBORString(PROVIDER));
 
         CBORMap responseEncryption = new CBORMap()
             .set(ALGORITHM_LBL, new CBORInt(ENC_CONTENT.getCoseAlgorithmId()))
@@ -190,11 +204,11 @@ public class CreateDocument {
             new CBORMap()
                 .set(PAYMENT_REQUEST_LBL, paymentRequest.mapObject)
                 .set(SUPPORTED_NETWORKS_LBL, new CBORArray()
-                    .add(new CBORString("https://cardnetwork.com"))
-                    .add(new CBORString(BANKNET2)))
+                    .add(new CBORString(ALTERNATIVE_NETWORK))
+                    .add(new CBORString(SELECTED_NETWORK)))
                 .set(RECEIPT_URL_LBL, new CBORString(
                     "https://" + PAYEE_HOST + 
-                    "/receipts/" + REFERENCE_ID + ".MNloPyPahXxr43flXzufdQ")));
+                    "/receipts/" + PAYEE_REFERENCE_ID + ".MNloPyPahXxr43flXzufdQ")));
         codeTable("authz-req.txt", authorizationRequest);
 
         // Create a signed authorization response
@@ -206,16 +220,16 @@ public class CreateDocument {
             .set(PAYEE_HOST_LBL, new CBORString(PAYEE_HOST));
 
         CBORArray platformData = new CBORArray()
-            .add(new CBORString("Android"))
-            .add(new CBORString(ANDROID_VERSION));
+            .add(new CBORString(PLATFORM))
+            .add(new CBORString(PLATFORM_VERSION));
 
         CBORArray walletData = new CBORArray()
-            .add(new CBORString("Saturn"))
-            .add(new CBORString("1.0.0"));
+            .add(new CBORString(WALLET))
+            .add(new CBORString(WALLET_VERSION));
         
         CBORArray location = new CBORArray()
-            .add(new CBORFloat(38.88820))
-            .add(new CBORFloat(-77.01988));
+            .add(new CBORFloat(LATITUDE))
+            .add(new CBORFloat(LONGITUDE));
 
 
         CBORObject signedAuthorization = new CBORAsymKeySigner(authorizationKey.getPrivate())
