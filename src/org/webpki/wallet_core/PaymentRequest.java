@@ -1,8 +1,8 @@
 package org.webpki.wallet_core;
 
-import static org.webpki.wallet_core.MessageCommon.*;
-
 import java.util.regex.Pattern;
+
+import static org.webpki.wallet_core.MessageCommon.*;
 
 import org.webpki.cbor.CBORMap;
 import org.webpki.cbor.CBORObject;

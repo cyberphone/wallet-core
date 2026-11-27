@@ -3,12 +3,62 @@ package org.webpki.wallet_core;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
+
+import java.io.File;
+
+import java.security.KeyPair;
+
+import java.util.Locale;
+
+import org.junit.BeforeClass;
 import org.junit.Test;
 
+import org.webpki.json.JSONObjectReader;
+import org.webpki.json.JSONParser;
+
+import org.webpki.util.IO;
+import org.webpki.cbor.CBORDecoder;
 import org.webpki.cbor.CBORDiagnosticNotation;
 import org.webpki.cbor.CBORObject;
+import org.webpki.cbor.CBORString;
+import org.webpki.crypto.ContentEncryptionAlgorithms;
+import org.webpki.crypto.KeyEncryptionAlgorithms;
 
 public class TestWallet {
+    static String baseKey;
+    static KeyPair p256;
+    static KeyPair p256_2;
+    static KeyPair p521;
+    static KeyPair x448;
+    static KeyPair x25519;
+    static KeyPair ed448;
+    static KeyPair ed25519;
+    static CBORObject keyIdP256;
+    static CBORObject keyId;
+
+    static KeyPair readJwk(String keyType) throws Exception {
+        JSONObjectReader jwkPlus = JSONParser.parse(
+                IO.readFile(baseKey + keyType + "privatekey.jwk"));
+        // Note: The built-in JWK decoder does not accept "kid" since
+        // it doesn't have a meaning in CSF or JEF. 
+        keyId = new CBORString(jwkPlus.getString("kid"));
+        jwkPlus.removeProperty("kid");
+        return jwkPlus.getKeyPair();
+    }
+
+    @BeforeClass
+    public static void openFile() throws Exception {
+        Locale.setDefault(Locale.FRANCE);  // Should create HUGE problems :-)
+        baseKey = System.clearProperty("test.keys") + File.separator;
+        p256 = readJwk("p256");
+        keyIdP256 = keyId;
+        p256_2 = readJwk("p256-2");
+        p521 = readJwk("p521");
+        x448 = readJwk("x448");
+        x25519 = readJwk("x25519");
+        ed448 = readJwk("ed448");
+        ed25519 = readJwk("ed25519");
+    }
 
     void checkException(Exception e, String format, Object... args) {
         assertFalse("Format==null", format == null);
@@ -32,6 +82,25 @@ public class TestWallet {
         }
     }
 
+    void badPaymentRequest(String amount) {
+        try {
+            new PaymentRequest("shop", amount, "USD", "656567", null);
+            fail("Should not");
+        } catch (Exception e) {
+            checkException(e, String.format("\"%s\" does not match", amount));
+        }
+    }
+
+    @Test 
+    public void paymentRequestTest() {
+        badPaymentRequest("");
+        badPaymentRequest(" 0.00");
+        badPaymentRequest("01.00");
+        badPaymentRequest("1.0");
+        badPaymentRequest("1.000");
+        badPaymentRequest("0");
+    }
+
     @Test
     public void createRequest() {
 
@@ -52,7 +121,7 @@ public class TestWallet {
     }
 
     @Test
-    public void decodeRequestTest() {
+    public void decodeAuthorizationRequestTest() {
         decodeRequest("""
         1010(["https://cyberphone.github.io/saturn/areq/v1", {
             1: {
@@ -86,14 +155,14 @@ public class TestWallet {
                 3: "EUR",
                 4: "20261113.00079"
             },
-            2: []
+            2: []                      # No payment methods
             }])
             """, "Array size out of range: 0");
 
         decodeRequest("""
         1010(["https://cyberphone.github.io/saturn/areq/v1", {
             1: {
-                1: "Space Shop ",
+                1: "Space Shop ",      # Trailing space
                 2: "600.00",
                 3: "EUR",
                 4: "20261113.00079"
@@ -144,4 +213,120 @@ public class TestWallet {
             """, "Is type: CBORString, requested: CBORTag");
     }
 
+    void decodeUnencrypted(String cborText, String failTextOrNull) {
+        CBORObject cborObject = CBORDiagnosticNotation.convert(cborText);
+        try {
+            UnencryptedData unenc = new UnencryptedData(cborObject);
+            unenc = new UnencryptedData(unenc.paymentRequest,
+                                        unenc.providerInfo,
+                                        unenc.language,
+                                        unenc.payeeHost);
+            assertTrue("Uenc=", cborObject.equals(unenc.mapObject));
+        } catch (Exception e) {
+            checkException(e, failTextOrNull);
+        }
+    }
+
+    @Test
+    public void decodeUnencryptedDataTest() {
+        decodeUnencrypted("""
+        {
+            1: {
+                1: "Space Shop",
+                2: "600.00",
+                3: "EUR",
+                4: "20261113.00079"
+            },
+            2: {
+                1: "https://banknet2.org",
+                2: "mybank.com"
+            },
+            3: "en",
+            4: "spaceshop.com"
+        }
+        """, null);
+
+        decodeUnencrypted("""
+        {
+            1: {
+                1: "Space Shop",
+                2: "600.00",
+                3: "EUR",
+                4: "20261113.00079"
+            },
+            2: {
+                1: "https://banknet2.org",
+                2: "mybank.com"
+            },
+            3: "EN",                   # Lowercase please
+            4: "spaceshop.com"
+        }
+        """, "\"EN\" does not match");
+
+        decodeUnencrypted("""
+        {
+            1: {
+                1: "Space Shop",
+                2: "600.00",
+                3: "EUR",
+                4: "20261113.00079"
+            },
+            2: {
+                1: "https://banknet2.org",
+                2: "mybank.com"
+            },
+            3: "en",
+            4: " spaceshop.com"        # Leading space
+        }
+        """, "\" spaceshop.com\" does not match");
+
+       decodeUnencrypted("""
+        {
+            1: {
+                1: "Space Shop",
+                2: "600.00",
+                3: "EUR",
+                4: "20261113.00079"
+            },
+            2: {
+                1: "https://banknet2.org",
+                2: "mybank.com"
+            },
+            3: "en",
+            4: "spaceshop.com",
+            5 : "oh no!"               # Extra element
+        }
+        """, "Map key 5 with argument CBORString");
+
+        decodeUnencrypted("""
+        {
+            1: {
+                1: "Space Shop",
+                2: "600.00",
+                3: "EUR",
+                4: "20261113.00079"
+            },
+            2: {
+        #       1: "https://banknet2.org",
+                2: "mybank.com"
+            },
+            3: "en",
+            4: "spaceshop.com"
+        }
+        """, "Missing key: 1");
+    }
+
+    void oneResponeEncode(AuthorizationResponseEncoder authorizationResponseEncoder) {
+        System.out.println(CBORDecoder.decode(authorizationResponseEncoder.encode()).toString());
+    }
+
+    @Test 
+    public void encodeResponseTest() {
+        oneResponeEncode(new AuthorizationResponseEncoder()
+            .setSignatureParameters(ed25519.getPrivate(), ed25519.getPublic())
+            .setUnencryptedData(new UnencryptedData())
+            .setEncryptionParameters(p256.getPublic(), 
+                                     ContentEncryptionAlgorithms.A256GCM, 
+                                     KeyEncryptionAlgorithms.ECDH_ES_A256KW, null));
+    }
 }

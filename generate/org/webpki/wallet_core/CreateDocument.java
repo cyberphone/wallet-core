@@ -9,6 +9,8 @@ import java.security.KeyPair;
 import java.security.PrivateKey;
 import java.security.PublicKey;
 
+import java.time.OffsetDateTime;
+
 import java.util.ArrayList;
 
 import org.webpki.cbor.CBORArray;
@@ -27,6 +29,7 @@ import org.webpki.cbor.CBORMap;
 import org.webpki.cbor.CBORObject;
 import org.webpki.cbor.CBORString;
 import org.webpki.cbor.CBORTag;
+import org.webpki.cbor.CBORUtil;
 
 import org.webpki.crypto.AsymSignatureAlgorithms;
 import org.webpki.crypto.ContentEncryptionAlgorithms;
@@ -47,7 +50,7 @@ public class CreateDocument {
 
     static final String PAYEE_HOST = "spaceshop.com";
 
-    static final String TIME_STAMP = "2026-11-13T13:28:02-01:00";
+    static final OffsetDateTime TIME_STAMP = OffsetDateTime.parse("2026-11-13T13:28:02+01:00");
 
     static final String PAYER_ACCOUNT = "FR7630002111110020050014382";
 
@@ -222,7 +225,7 @@ public class CreateDocument {
                 .set(RESPONSE_ENCRYPTION_LBL, responseEncryption)
                 .set(ACCOUNT_ID_LBL, new CBORString(PAYER_ACCOUNT))
                 .set(SERIAL_NUMBER_LBL, new CBORString(SERIAL_NUMBER))
-                .set(TIME_STAMP_LBL, new CBORString(TIME_STAMP))
+                .set(TIME_STAMP_LBL, CBORUtil.createDateTime(TIME_STAMP, false, false))
                 .set(PLATFORM_DATA_LBL, platformData)
                 .set(LOCATION_LBL, location)
                 .set(WALLET_DATA_LBL, walletData)));
@@ -239,9 +242,9 @@ public class CreateDocument {
         byte[] cbor = new CBORAsymKeyEncrypter(encryptionKey.getPublic(), 
                                                ENC_KEY,
                                                ENC_CONTENT)
-            .setIntercepter(new CBORCryptoUtils.Intercepter() {
+            .setCustomDataIntercepter(new CBORCryptoUtils.Intercepter() {
                 @Override
-                public CBORObject getCustomData() {
+                public CBORObject getData() {
                     return unencryptedData;
                 }    
             })

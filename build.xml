@@ -3,6 +3,7 @@
   <!-- set properties for this build -->
   <property name="temp.dir" location=".tmp"/>
   <property name="webpki.lib.dir" location="../openkeystore/library/dist"/>
+  <property name="testdata.dir" location="../openkeystore/testdata"/>
   <property name="ext.jar" location="../openkeystore/resources/third-party-jars"/>
   <property name="authz-key" location="keys/ed25519privatekey.jwk"/>
   <property name="enc-key" location="keys/p256privatekey.jwk"/>
@@ -64,6 +65,7 @@
           <include name="hamcrest*.jar"/>
         </fileset>
       </classpath>
+      <sysproperty key="test.keys" value="${testdata.dir}/keys"/>
     </junit>
   </target>
 

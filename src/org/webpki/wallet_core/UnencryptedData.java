@@ -41,7 +41,8 @@ public class UnencryptedData extends MapCommon {
         paymentRequest = new PaymentRequest(mapObject.get(PAYMENT_REQUEST_LBL));
         providerInfo = new ProviderInfo(mapObject.get(PROVIDER_INFO_LBL));
         language = getMapString(LANGUAGE_LBL, LANGUAGE_PATTERN);
-        payeeHost = getMapString(LANGUAGE_LBL, ANY_STRING_PATTERN);
+        payeeHost = getMapString(PAYEE_HOST_LBL, ANY_STRING_PATTERN);
+        mapObject.checkForUnread();
     }
 
     @Override
