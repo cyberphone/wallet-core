@@ -8,6 +8,7 @@ public class CredentialDatabaseEntry {
     static final String AUTHZ_KEY_HANDLE_NAME  = "authzKeyHandle";
     static final String AUTHZ_ALG_NAME         = "authzAlg";
     static final String AUTHZ_PUBLIC_KEY_NAME  = "authzPublicKey";
+    static final String AUTHZ_KEY_ID_NAME      = "authzKeyId";
     static final String ENC_CONTENT_ALG_NAME   = "encContentAlg";
     static final String ENC_KEY_ALG_NAME       = "encKeyAlg";
     static final String ENC_PUBLIC_KEY_NAME    = "encPublicKey";
@@ -98,6 +99,13 @@ public class CredentialDatabaseEntry {
         add(AUTHZ_PUBLIC_KEY_NAME, Types.PS,
             "Authorization public key for inclusion in " +
             "${href.signed-authorization} objects.");
+        
+        add(AUTHZ_KEY_ID_NAME, Types.INT32,
+            "<i>Optional</i>: If the <kbd>" +
+            AUTHZ_KEY_ID_NAME +
+            "</kbd> attribute is defined, it <b>must</b> be " +
+            "featured in ${href.signed-authorization} objects instead of <kbd>" +
+            AUTHZ_PUBLIC_KEY_NAME + "</kbd>.");
 
         add(ENC_CONTENT_ALG_NAME, Types.INT32,
             "COSE content encryption algorithm to use for creating " +

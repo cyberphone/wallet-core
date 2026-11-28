@@ -12,7 +12,6 @@ class MessageCommon {
     // COTX Identifiers
     static final String AUTHZ_REQUEST_ID         = "https://cyberphone.github.io/saturn/areq/v1";
     static final String AUTHZ_RESPONSE_ID        = "https://cyberphone.github.io/saturn/ares/v1";
-    static final String AUTHZ_RESPONSE_SIG_ID    = AUTHZ_RESPONSE_ID + "#sig";
   
     static final String NDP_GAS_ID               = "https://cyberphone.github.io/saturn/ndp/gas";
 

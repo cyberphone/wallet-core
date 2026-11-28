@@ -52,7 +52,7 @@ public class CreateDocument {
 
     static final String PAYEE_HOST = "spaceshop.com";
 
-    static final OffsetDateTime TIME_STAMP = OffsetDateTime.parse("2026-11-13T13:28:02+01:00");
+    static final OffsetDateTime TIME_STAMP = OffsetDateTime.parse("2026-11-28T13:28:02+01:00");
 
     static final String PAYER_ACCOUNT = "FR7630002111110020050014382";
 
@@ -61,7 +61,7 @@ public class CreateDocument {
     static final String PAYEE_NAME = "Space Shop";
     static final String AMOUNT = "600.00";
     static final String CYRRENCY = "EUR";
-    static final String PAYEE_REFERENCE_ID = "20261113.00079";
+    static final String PAYEE_REFERENCE_ID = "20261128.00079";
 
     static final String LANGUAGE = "en";
 
@@ -83,8 +83,8 @@ public class CreateDocument {
     static final byte[] INSTANCE_KEY = HexaDecimal.decode(
         "7fdd851a3b9d2dafc5f0d00030e22b9343900cd42ede4948568a4a2ee655291a");
 
-    static final ContentEncryptionAlgorithms ENC_CONTENT = ContentEncryptionAlgorithms.A256GCM;
-    static final KeyEncryptionAlgorithms ENC_KEY = KeyEncryptionAlgorithms.ECDH_ES_A128KW;
+    static final ContentEncryptionAlgorithms ENC_CONTENT_ALG = ContentEncryptionAlgorithms.A256GCM;
+    static final KeyEncryptionAlgorithms ENC_KEY_ALG = KeyEncryptionAlgorithms.ECDH_ES_A128KW;
 
     static final String AUTH_RESP_FILE = "authz-res.txt";
 
@@ -197,7 +197,7 @@ public class CreateDocument {
             .set(PROVIDER_INFO_LBL, new CBORString(PROVIDER));
 
         CBORMap responseEncryption = new CBORMap()
-            .set(ALGORITHM_LBL, new CBORInt(ENC_CONTENT.getCoseAlgorithmId()))
+            .set(ALGORITHM_LBL, new CBORInt(ENC_CONTENT_ALG.getCoseAlgorithmId()))
             .set(INSTANCE_KEY_LBL, new CBORBytes(INSTANCE_KEY));
 
         CBORTag authorizationRequest = new CBORTag(MessageCommon.AUTHZ_REQUEST_ID,
@@ -232,9 +232,9 @@ public class CreateDocument {
             .add(new CBORFloat(LONGITUDE));
 
 
-        CBORObject signedAuthorization = new CBORAsymKeySigner(authorizationKey.getPrivate())
+        CBORMap signedAuthorization = new CBORAsymKeySigner(authorizationKey.getPrivate())
             .setPublicKey(authorizationKey.getPublic())
-            .sign(new CBORTag(AUTHZ_RESPONSE_SIG_ID, new CBORMap()
+            .sign(new CBORMap()
                 .set(UNENCRYPTED_DATA_LBL, unencryptedData)
                 .set(RESPONSE_ENCRYPTION_LBL, responseEncryption)
                 .set(ACCOUNT_ID_LBL, new CBORString(PAYER_ACCOUNT))
@@ -242,20 +242,17 @@ public class CreateDocument {
                 .set(TIME_STAMP_LBL, CBORUtil.createDateTime(TIME_STAMP, false, false))
                 .set(PLATFORM_DATA_LBL, platformData)
                 .set(LOCATION_LBL, location)
-                .set(WALLET_DATA_LBL, walletData)));
+                .set(WALLET_DATA_LBL, walletData)).getMap();
 
         codeTable("signed-authz.txt", signedAuthorization);
 
         // Create the actual (encrypted) AuthorizationResponse
 
-        CBORMap dataToBeEncrypted = signedAuthorization
-            .getTag()
-            .get().getArray().get(1).getMap();
-        dataToBeEncrypted.remove(UNENCRYPTED_DATA_LBL);
+        signedAuthorization.remove(UNENCRYPTED_DATA_LBL);
 
         byte[] cbor = new CBORAsymKeyEncrypter(encryptionKey.getPublic(), 
-                                               ENC_KEY,
-                                               ENC_CONTENT)
+                                               ENC_KEY_ALG,
+                                               ENC_CONTENT_ALG)
             .setCustomDataIntercepter(new CBORCryptoUtils.Intercepter() {
                 @Override
                 public CBORObject getData() {
@@ -263,14 +260,13 @@ public class CreateDocument {
                 }    
             })
             .setPublicKeyOption(true)
-            .encrypt(dataToBeEncrypted.encode(), new CBORTag(AUTHZ_RESPONSE_ID, new CBORMap()))
+            .encrypt(signedAuthorization.encode(), new CBORTag(AUTHZ_RESPONSE_ID, new CBORMap()))
             .encode();
         return CBORDecoder.decode(cbor);
     }
 
     CBORObject issuerDecrypt(CBORObject authorizationResponse, boolean update) {
         CBORObject unencryptedData[] = new CBORObject[1];
-        String authzObjectId[] = new String[1];
 
         CBORMap decryptedData = CBORDecoder.decode(new CBORAsymKeyDecrypter(
             new CBORAsymKeyDecrypter.KeyLocator() {
@@ -284,8 +280,8 @@ public class CreateDocument {
                 if (!encryptionKey.getPublic().equals(optionalPublicKey)) {
                     throw new CryptoException("pubkey mismatch");
                 }
-                if (keyEncryptionAlgorithm != ENC_KEY || 
-                    contentEncryptionAlgorithm != ENC_CONTENT) {
+                if (keyEncryptionAlgorithm != ENC_KEY_ALG || 
+                    contentEncryptionAlgorithm != ENC_CONTENT_ALG) {
                     throw new CryptoException("alg mismatch");
                 }
                 return encryptionKey.getPrivate();
@@ -299,7 +295,6 @@ public class CreateDocument {
                 if (!id.equals(AUTHZ_RESPONSE_ID)) {
                     throw new CryptoException("Unknown authzObjectId:" + id);
                 }
-                authzObjectId[0] = id + "#sig";
             }
     
         }).setCustomDataPolicy(CBORCryptoUtils.POLICY.MANDATORY, new CBORCryptoUtils.Collector() {
@@ -323,9 +318,8 @@ public class CreateDocument {
 
         // It helps having a potent CBOR implementation...
         
-        return new CBORTag(authzObjectId[0], 
-                           new CBORMap().set(UNENCRYPTED_DATA_LBL, 
-                                             unencryptedData[0]).merge(decryptedData));
+        return new CBORMap().set(UNENCRYPTED_DATA_LBL, 
+                                 unencryptedData[0]).merge(decryptedData);
     }
 
     CBORObject verifyAuthz(CBORObject authorizationResponse, boolean update) {
@@ -351,16 +345,6 @@ public class CreateDocument {
                 return optionalPublicKey;
             }
 
-        })
-        .setTagPolicy(CBORCryptoUtils.POLICY.MANDATORY, new CBORCryptoUtils.Collector() {
-
-            @Override
-            public void foundData(CBORObject object) {
-                String id = object.getTag().getCOTX().id;
-                if (!id.equals(AUTHZ_RESPONSE_SIG_ID)) {
-                    throw new CryptoException("Unknown authzObjectId:" + id);
-                }
-            }
         })
         .validate(issuerDecrypt(authorizationResponse, update));
         if (!suppliedPublicKey[0].equals(authorizationKey.getPublic())) {

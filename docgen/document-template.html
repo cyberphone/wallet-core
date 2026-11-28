@@ -227,14 +227,11 @@ ${signature-validation}
 For validating the the ${href.signed-authorization} object, it must be
 recreated using the following steps:
 <ul style='padding-top:0;margin-top:0'>
-  <li style='padding-top:0.5em'>Wrap the ${href.unencrypted-data} object 
-    obtained in ${href.decryption} in a CBOR 
+  <li style='padding-top:0.5em'>Assign the ${href.unencrypted-data} object 
+    obtained in ${href.decryption} to an <i>empty</i> CBOR 
     <code>map</code> using the <code>int</code> label <code>1</code>.</li>
   <li>Merge the previous <code>map</code> object with the <i>decrypted</i> 
     and <i>decoded</i> <code>map</code> object obtained in ${href.decryption}.</li>
-  <li>Wrap the resulting <code>map</code> object in a
-     ${href.cotx} object matching the ${href.authorization-response} object
-     appended with <code>#sig</code>.</li>
 </ul>
 Applied to the example, the ${href.signed-authorization} object should read as follows:
 ${signed-authz.txt}
@@ -310,8 +307,8 @@ ${encryption-key.jwk}
 <div style='margin-top:0.8em'>Encryption key in COSE format:</div>
 ${encryption-key.txt}
 ${version}
-  API version: 0.64<br>
-  Document version: 2026-11-13<br>
+  API version: 0.65<br>
+  Document version: 2026-11-28<br>
   Author: Anders Rundgren (<code>anders.rundgren.net@gmail.com</code>)
 </body>
 </html>

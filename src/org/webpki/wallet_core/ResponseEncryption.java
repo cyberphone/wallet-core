@@ -11,7 +11,10 @@ public class ResponseEncryption extends TableExecutor {
     String getTableString() {
         return new Table()
             .add(ALGORITHM_LBL, ALGORITHM_NAME, Types.INT32,
-                KeyEncryption.ENCRYPTION_ALGORITHM_COPY)
+                "Copy of the <kbd>" +
+                CredentialDatabaseEntry.ENC_CONTENT_ALG_NAME +
+                "</kbd> attribute of the selected payment credential in the " +
+                "${href.credential-database}.")
 
             .add(INSTANCE_KEY_LBL, INSTANCE_KEY_NAME, Types.BSTR,
                 "Random encryption key, initialized for each " +

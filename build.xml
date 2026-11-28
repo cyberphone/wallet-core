@@ -52,7 +52,7 @@
 
   <target name="test">
     <antcall target="build"/>
-    <junit fork="no" haltonfailure="yes" printsummary="yes">
+    <junit fork="no" haltonfailure="yes">
       <test name="org.webpki.wallet_core.TestWallet"/>
       <formatter type="plain" usefile="false"/>
       <classpath>

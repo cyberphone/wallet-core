@@ -8,6 +8,8 @@ import static org.webpki.wallet_core.MessageCommon.SERIAL_NUMBER_LBL;
 import java.io.File;
 
 import java.security.KeyPair;
+import java.security.PrivateKey;
+import java.security.PublicKey;
 import java.time.OffsetDateTime;
 import java.util.Locale;
 
@@ -19,12 +21,14 @@ import org.webpki.json.JSONParser;
 
 import org.webpki.util.IO;
 
-import org.webpki.cbor.CBORDecoder;
+import org.webpki.cbor.CBORAsymKeyDecrypter;
 import org.webpki.cbor.CBORDiagnosticNotation;
 import org.webpki.cbor.CBORObject;
 import org.webpki.cbor.CBORString;
 
+import org.webpki.crypto.AsymSignatureAlgorithms;
 import org.webpki.crypto.ContentEncryptionAlgorithms;
+import org.webpki.crypto.CryptoException;
 import org.webpki.crypto.KeyEncryptionAlgorithms;
 
 public class TestWallet {
@@ -330,13 +334,38 @@ public class TestWallet {
 
             });
         
-        System.out.println(CBORDecoder.decode(authorizationResponseEncoder.encode()).toString());
+        CBORObject encoded = authorizationResponseEncoder.encode();
+        System.out.println(encoded.toString());
+        CBORObject decoded = new AuthorizationResponseDecoder().setEncryptionKeyLocator(
+                        new CBORAsymKeyDecrypter.KeyLocator() {
+
+            @Override
+            public PrivateKey locate(PublicKey optionalPublicKey,
+                                     CBORObject optionalKeyId,
+                                     KeyEncryptionAlgorithms keyEncryptionAlgorithm,
+                                     ContentEncryptionAlgorithms contentEncryptionAlgorithm) {
+                // Simplistic key data base...
+                if (!p256.getPublic().equals(optionalPublicKey)) {
+                    throw new CryptoException("pubkey mismatch");
+                }
+                if (keyEncryptionAlgorithm != CreateDocument.ENC_KEY_ALG || 
+                    contentEncryptionAlgorithm != CreateDocument.ENC_CONTENT_ALG) {
+                    throw new CryptoException("alg mismatch");
+                }
+                return p256.getPrivate();
+            }
+
+        }).decode(encoded);
+        System.out.println(decoded.toString());
     }
 
     @Test 
     public void encodeResponseTest() {
         oneResponeEncode(new AuthorizationResponseEncoder()
-            .setSignatureParameters(ed25519.getPrivate(), ed25519.getPublic())
+            .setSignatureParameters(ed25519.getPrivate(),
+                                    AsymSignatureAlgorithms.ED25519,
+                                    ed25519.getPublic(),
+                                    null)
             .setUnencryptedData(
                 new UnencryptedData(new PaymentRequest(
                     CreateDocument.PAYEE_NAME,
@@ -349,10 +378,10 @@ public class TestWallet {
                 CreateDocument.PAYEE_HOST))
             .setPlatformData(CreateDocument.PLATFORM, CreateDocument.PLATFORM_VERSION)
             .setWalletData(CreateDocument.WALLET, CreateDocument.WALLET_VERSION)
-            .setFixedInstanceKey(CreateDocument.INSTANCE_KEY)
+            .setInstanceKey(CreateDocument.INSTANCE_KEY)
             .setEncryptionParameters(p256.getPublic(), 
-                                     ContentEncryptionAlgorithms.A256GCM, 
-                                     KeyEncryptionAlgorithms.ECDH_ES_A256KW, null)
+                                     CreateDocument.ENC_CONTENT_ALG, 
+                                     CreateDocument.ENC_KEY_ALG, null)
             .setLocation(CreateDocument.LATITUDE, CreateDocument.LONGITUDE)
             .setSerialNumber(CreateDocument.SERIAL_NUMBER)
             .setAccountId(CreateDocument.PAYER_ACCOUNT)
