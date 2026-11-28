@@ -1,32 +1,13 @@
 package org.webpki.wallet_core;
 
-import java.security.PrivateKey;
-import java.security.PublicKey;
-import java.time.OffsetDateTime;
-
-import java.util.EnumSet;
-
 import static org.webpki.wallet_core.MessageCommon.*;
 
-import org.webpki.cbor.CBORArray;
 import org.webpki.cbor.CBORAsymKeyDecrypter;
-import org.webpki.cbor.CBORAsymKeyEncrypter;
-import org.webpki.cbor.CBORAsymKeySigner;
 import org.webpki.cbor.CBORAsymKeyValidator;
-import org.webpki.cbor.CBORBytes;
 import org.webpki.cbor.CBORCryptoUtils;
 import org.webpki.cbor.CBORDecoder;
-import org.webpki.cbor.CBORFloat;
-import org.webpki.cbor.CBORInt;
 import org.webpki.cbor.CBORMap;
 import org.webpki.cbor.CBORObject;
-import org.webpki.cbor.CBORString;
-import org.webpki.cbor.CBORTag;
-import org.webpki.cbor.CBORUtil;
-
-import org.webpki.crypto.ContentEncryptionAlgorithms;
-import org.webpki.crypto.CryptoException;
-import org.webpki.crypto.KeyEncryptionAlgorithms;
 
 public class AuthorizationResponseDecoder {
 
@@ -34,32 +15,51 @@ public class AuthorizationResponseDecoder {
         public void signedData(CBORObject cborObject);
     }
 
-    private LogSignedData logSignedData;
-
     private UnencryptedData unencryptedData;
 
     private String accountId;
+    public String getAccountId() {
+        return accountId;
+    }
+
     private String serialNumber;
+    public String getSerialNumber() {
+        return serialNumber;
+    }
 
-    private PrivateKey authzPrivateKey;
-    private PublicKey authzPublicKey;
+    public String getPayeeHost() {
+        return unencryptedData.payeeHost;
+    }
 
-    private PublicKey encPublicKey;
-    private ContentEncryptionAlgorithms encContentAlg;
-    private KeyEncryptionAlgorithms encKeyAlg;
-    private CBORObject encKeyId;
+    public String getLanguage() {
+        return unencryptedData.language;
+    }
 
-    private OffsetDateTime timeStamp;
+    public String getNetworkId() {
+        return unencryptedData.providerInfo.networkId;
+    }
 
-    private String platform;
-    private String platformVersion;
+    public String getServiceLocator() {
+        return unencryptedData.providerInfo.serviceLocator;
+    }
 
-    private String wallet;
-    private String walletVersion;
+    public String getCommonName() {
+        return unencryptedData.paymentRequest.commonName;
+    }
 
-    private byte[] instanceKey;
+    public String getAmount() {
+        return unencryptedData.paymentRequest.amount;
+    }
 
-    private CBORArray location;
+    public String getCurrency() {
+        return unencryptedData.paymentRequest.currency;
+    }
+
+    public String getReferenceId() {
+        return unencryptedData.paymentRequest.referenceId;
+    }
+
+
 
     private CBORAsymKeyValidator.KeyLocator signatureKeyLocator;
 
@@ -77,11 +77,6 @@ public class AuthorizationResponseDecoder {
     public AuthorizationResponseDecoder
         setEncryptionKeyLocator(CBORAsymKeyDecrypter.KeyLocator encryptionKeyLocator) {
             this.encryptionKeyLocator = encryptionKeyLocator;
-        return this;
-    }
-
-    public AuthorizationResponseDecoder setLogSignedData(LogSignedData logSignedData) {
-        this.logSignedData = logSignedData;
         return this;
     }
 
@@ -109,6 +104,9 @@ public class AuthorizationResponseDecoder {
         // Reassemble SignedAuthorization
         CBORMap signedAuthorization = new CBORMap().set(UNENCRYPTED_DATA_LBL, 
                 unencryptedData.mapObject).merge(decryptedData);
+        accountId = signedAuthorization.get(ACCOUNT_ID_LBL).getString();
+//        signedAuthorization.remove(TIME_STAMP_LBL);
+        new CBORAsymKeyValidator(signatureKeyLocator).validate(signedAuthorization);
         return signedAuthorization;
     }
 

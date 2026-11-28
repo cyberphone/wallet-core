@@ -4,6 +4,7 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 import static org.webpki.wallet_core.MessageCommon.SERIAL_NUMBER_LBL;
+import static org.webpki.wallet_core.MessageCommon.walletError;
 
 import java.io.File;
 
@@ -22,6 +23,7 @@ import org.webpki.json.JSONParser;
 import org.webpki.util.IO;
 
 import org.webpki.cbor.CBORAsymKeyDecrypter;
+import org.webpki.cbor.CBORAsymKeyValidator;
 import org.webpki.cbor.CBORDiagnosticNotation;
 import org.webpki.cbor.CBORObject;
 import org.webpki.cbor.CBORString;
@@ -135,10 +137,10 @@ public class TestWallet {
                 1: "Space Shop",
                 2: "600.00",
                 3: "EUR",
-                4: "20261113.00079"
+                4: "20261128.00079"
             },
             2: ["https://cardnetwork.com", "https://banknet2.org"],
-            3: "https://spaceshop.com/receipts/20261113.00079.MNloPyPahXxr43flXzufdQ"
+            3: "https://spaceshop.com/receipts/20261128.00079.MNloPyPahXxr43flXzufdQ"
             }])
             """, null);
 
@@ -148,7 +150,7 @@ public class TestWallet {
                 1: "Space Shop",
                 2: "600.00",
                 3: "EUR",
-                4: "20261113.00079"
+                4: "20261128.00079"
             },
             2: ["https://cardnetwork.com", "https://banknet2.org"]
             }])
@@ -160,7 +162,7 @@ public class TestWallet {
                 1: "Space Shop",
                 2: "600.00",
                 3: "EUR",
-                4: "20261113.00079"
+                4: "20261128.00079"
             },
             2: []                      # No payment methods
             }])
@@ -172,10 +174,10 @@ public class TestWallet {
                 1: "Space Shop ",      # Trailing space
                 2: "600.00",
                 3: "EUR",
-                4: "20261113.00079"
+                4: "20261128.00079"
             },
             2: ["https://cardnetwork.com", "https://banknet2.org"],
-            3: "https://spaceshop.com/receipts/20261113.00079.MNloPyPahXxr43flXzufdQ"
+            3: "https://spaceshop.com/receipts/20261128.00079.MNloPyPahXxr43flXzufdQ"
             }])
             """, "\"Space Shop \" does not match");
 
@@ -185,10 +187,10 @@ public class TestWallet {
                 1: "Space Shop",
      #           2: "600.00",
                 3: "EUR",
-                4: "20261113.00079"
+                4: "20261128.00079"
             },
             2: ["https://cardnetwork.com", "https://banknet2.org"],
-            3: "https://spaceshop.com/receipts/20261113.00079.MNloPyPahXxr43flXzufdQ"
+            3: "https://spaceshop.com/receipts/20261128.00079.MNloPyPahXxr43flXzufdQ"
             }])
             """, "Missing key: 2");
 
@@ -198,10 +200,10 @@ public class TestWallet {
                 1: "Space Shop",
                 2: "600.00",
                 3: "EUR",
-                4: "20261113.00079"
+                4: "20261128.00079"
             },
             2: ["https://cardnetwork.com", "https://banknet2.org"],
-            3: "https://spaceshop.com/receipts/20261113.00079.MNloPyPahXxr43flXzufdQ"
+            3: "https://spaceshop.com/receipts/20261128.00079.MNloPyPahXxr43flXzufdQ"
             }])
             """, "Unexpected COTX id: https://cyberpho");
 
@@ -211,11 +213,11 @@ public class TestWallet {
                 1: "Space Shop",
                 2: "600.00",
                 3: "EUR",
-                4: "20261113.00079",
+                4: "20261128.00079",
                 5: "here there should be an NDP"
             },
             2: ["https://cardnetwork.com", "https://banknet2.org"],
-            3: "https://spaceshop.com/receipts/20261113.00079.MNloPyPahXxr43flXzufdQ"
+            3: "https://spaceshop.com/receipts/20261128.00079.MNloPyPahXxr43flXzufdQ"
             }])
             """, "Is type: CBORString, requested: CBORTag");
     }
@@ -242,7 +244,7 @@ public class TestWallet {
                 1: "Space Shop",
                 2: "600.00",
                 3: "EUR",
-                4: "20261113.00079"
+                4: "20261128.00079"
             },
             2: {
                 1: "https://banknet2.org",
@@ -259,7 +261,7 @@ public class TestWallet {
                 1: "Space Shop",
                 2: "600.00",
                 3: "EUR",
-                4: "20261113.00079"
+                4: "20261128.00079"
             },
             2: {
                 1: "https://banknet2.org",
@@ -276,7 +278,7 @@ public class TestWallet {
                 1: "Space Shop",
                 2: "600.00",
                 3: "EUR",
-                4: "20261113.00079"
+                4: "20261128.00079"
             },
             2: {
                 1: "https://banknet2.org",
@@ -293,7 +295,7 @@ public class TestWallet {
                 1: "Space Shop",
                 2: "600.00",
                 3: "EUR",
-                4: "20261113.00079"
+                4: "20261128.00079"
             },
             2: {
                 1: "https://banknet2.org",
@@ -311,7 +313,7 @@ public class TestWallet {
                 1: "Space Shop",
                 2: "600.00",
                 3: "EUR",
-                4: "20261113.00079"
+                4: "20261128.00079"
             },
             2: {
         #       1: "https://banknet2.org",
@@ -323,19 +325,55 @@ public class TestWallet {
         """, "Missing key: 1");
     }
 
-    void oneResponeEncode(AuthorizationResponseEncoder authorizationResponseEncoder) {
-        authorizationResponseEncoder
-            .setLogSignedData(new AuthorizationResponseEncoder.LogSignedData() {
+    void oneResponeEncode(
+        AuthorizationResponseEncoder.LogSignedData logSignedData,
+        OffsetDateTime optionalTimeStamp,
+        Double latitude, Double longitude,
+        byte[] instanceKey,
+        String wallet, String walletVersion
+    ) {
+        AuthorizationResponseEncoder authorizationResponseEncoder =
+            new AuthorizationResponseEncoder()
+                .setSignatureParameters(ed25519.getPrivate(),
+                                        AsymSignatureAlgorithms.ED25519,
+                                        ed25519.getPublic(),
+                                        null)
+                .setUnencryptedData(
+                    new UnencryptedData(new PaymentRequest(
+                        CreateDocument.PAYEE_NAME,
+                        CreateDocument.AMOUNT,
+                        CreateDocument.CYRRENCY,
+                        CreateDocument.PAYEE_REFERENCE_ID,
+                        null),
+                    new ProviderInfo(CreateDocument.SELECTED_NETWORK, CreateDocument.PROVIDER),
+                    CreateDocument.LANGUAGE,
+                    CreateDocument.PAYEE_HOST))
+                .setPlatformData(CreateDocument.PLATFORM, CreateDocument.PLATFORM_VERSION)
+                .setEncryptionParameters(p256.getPublic(), 
+                                        CreateDocument.ENC_CONTENT_ALG, 
+                                        CreateDocument.ENC_KEY_ALG, null)
+                .setSerialNumber(CreateDocument.SERIAL_NUMBER)
+                .setAccountId(CreateDocument.PAYER_ACCOUNT)
+                .setLogSignedData(logSignedData);
 
-                @Override
-                public void signedData(CBORObject cborObject) {
-                    System.out.println(cborObject.toString());
-                }
+            if (optionalTimeStamp != null) {
+                authorizationResponseEncoder.setTimeStamp(optionalTimeStamp);
+            }
 
-            });
+            if (latitude != null) {
+                authorizationResponseEncoder.setLocation(latitude, longitude);
+            }
+
+            if (instanceKey != null) {
+                authorizationResponseEncoder.setInstanceKey(instanceKey);
+            }
+
+            if (wallet != null) {
+                authorizationResponseEncoder.setWalletData(wallet, walletVersion);
+            }
         
         CBORObject encoded = authorizationResponseEncoder.encode();
-        System.out.println(encoded.toString());
+      //  System.out.println(encoded.toString());
         CBORObject decoded = new AuthorizationResponseDecoder().setEncryptionKeyLocator(
                         new CBORAsymKeyDecrypter.KeyLocator() {
 
@@ -355,36 +393,65 @@ public class TestWallet {
                 return p256.getPrivate();
             }
 
+        }).setSignatureKeyLocator(new CBORAsymKeyValidator.KeyLocator() {
+
+            @Override
+            public PublicKey locate(PublicKey optionalPublicKey, 
+                                    CBORObject optionalKeyId, 
+                                    AsymSignatureAlgorithms algorithm) {
+                if (optionalPublicKey == null) {
+                    if (optionalKeyId == null) {
+                        walletError("Missing \"PublicKey\" and \"KeyId\"");
+                    }
+                }
+                return ed25519.getPublic();
+            }
+
         }).decode(encoded);
-        System.out.println(decoded.toString());
+     //   System.out.println(decoded.toString());
     }
 
     @Test 
     public void encodeResponseTest() {
-        oneResponeEncode(new AuthorizationResponseEncoder()
-            .setSignatureParameters(ed25519.getPrivate(),
-                                    AsymSignatureAlgorithms.ED25519,
-                                    ed25519.getPublic(),
-                                    null)
-            .setUnencryptedData(
-                new UnencryptedData(new PaymentRequest(
-                    CreateDocument.PAYEE_NAME,
-                    CreateDocument.AMOUNT,
-                    CreateDocument.CYRRENCY,
-                    CreateDocument.PAYEE_REFERENCE_ID,
-                    null),
-                new ProviderInfo(CreateDocument.SELECTED_NETWORK, CreateDocument.PROVIDER),
-                CreateDocument.LANGUAGE,
-                CreateDocument.PAYEE_HOST))
-            .setPlatformData(CreateDocument.PLATFORM, CreateDocument.PLATFORM_VERSION)
-            .setWalletData(CreateDocument.WALLET, CreateDocument.WALLET_VERSION)
-            .setInstanceKey(CreateDocument.INSTANCE_KEY)
-            .setEncryptionParameters(p256.getPublic(), 
-                                     CreateDocument.ENC_CONTENT_ALG, 
-                                     CreateDocument.ENC_KEY_ALG, null)
-            .setLocation(CreateDocument.LATITUDE, CreateDocument.LONGITUDE)
-            .setSerialNumber(CreateDocument.SERIAL_NUMBER)
-            .setAccountId(CreateDocument.PAYER_ACCOUNT)
-            .setTimeStamp(CreateDocument.TIME_STAMP));
+        oneResponeEncode(
+            new AuthorizationResponseEncoder.LogSignedData() {
+
+                @Override
+                public void signedData(CBORObject cborObject) {
+                    System.out.println(cborObject.toString());
+                }
+
+            },
+            CreateDocument.TIME_STAMP,
+            CreateDocument.LATITUDE, CreateDocument.LONGITUDE,
+            CreateDocument.INSTANCE_KEY,
+            CreateDocument.WALLET, CreateDocument.WALLET_VERSION         
+        );
+        oneResponeEncode(
+            null,
+            null,
+            CreateDocument.LATITUDE, CreateDocument.LONGITUDE,
+            null,
+            CreateDocument.WALLET, CreateDocument.WALLET_VERSION         
+        );
+        oneResponeEncode(
+            null,
+            CreateDocument.TIME_STAMP,
+            null, null,
+            CreateDocument.INSTANCE_KEY,
+            CreateDocument.WALLET, CreateDocument.WALLET_VERSION         
+        );
+        try {
+            oneResponeEncode(
+                null,
+                CreateDocument.TIME_STAMP,
+                CreateDocument.LATITUDE, CreateDocument.LONGITUDE,
+                CreateDocument.INSTANCE_KEY,
+                null, null         
+            );
+            fail("err");
+        } catch (Exception e) {
+            checkException(e, "Missing call to \"setWalletData\"");
+        }
     }
 }
