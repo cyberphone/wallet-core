@@ -3,15 +3,17 @@ package org.webpki.wallet_core;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
-import static org.webpki.wallet_core.MessageCommon.SERIAL_NUMBER_LBL;
-import static org.webpki.wallet_core.MessageCommon.walletError;
+
+import static org.webpki.wallet_core.MessageCommon.*;
 
 import java.io.File;
 
 import java.security.KeyPair;
 import java.security.PrivateKey;
 import java.security.PublicKey;
+
 import java.time.OffsetDateTime;
+
 import java.util.Locale;
 
 import org.junit.BeforeClass;
@@ -30,7 +32,6 @@ import org.webpki.cbor.CBORString;
 
 import org.webpki.crypto.AsymSignatureAlgorithms;
 import org.webpki.crypto.ContentEncryptionAlgorithms;
-import org.webpki.crypto.CryptoException;
 import org.webpki.crypto.KeyEncryptionAlgorithms;
 
 public class TestWallet {
@@ -382,13 +383,17 @@ public class TestWallet {
                                      CBORObject optionalKeyId,
                                      KeyEncryptionAlgorithms keyEncryptionAlgorithm,
                                      ContentEncryptionAlgorithms contentEncryptionAlgorithm) {
-                // Simplistic key data base...
-                if (!p256.getPublic().equals(optionalPublicKey)) {
-                    throw new CryptoException("pubkey mismatch");
-                }
+                // Simplistic issuer encryption key data base...
                 if (keyEncryptionAlgorithm != CreateDocument.ENC_KEY_ALG || 
                     contentEncryptionAlgorithm != CreateDocument.ENC_CONTENT_ALG) {
-                    throw new CryptoException("alg mismatch");
+                    walletError("alg mismatch");
+                }
+                if (optionalPublicKey == null) {
+                    if (optionalKeyId == null) {
+                        walletError("Missing \"PublicKey\" and \"KeyId\"");
+                    }
+                } else if (!p256.getPublic().equals(optionalPublicKey)) {
+                    walletError("pubkey mismatch");
                 }
                 return p256.getPrivate();
             }
@@ -399,10 +404,13 @@ public class TestWallet {
             public PublicKey locate(PublicKey optionalPublicKey, 
                                     CBORObject optionalKeyId, 
                                     AsymSignatureAlgorithms algorithm) {
+                // Simplistic user key data base...
                 if (optionalPublicKey == null) {
                     if (optionalKeyId == null) {
                         walletError("Missing \"PublicKey\" and \"KeyId\"");
                     }
+                } else if (!ed25519.getPublic().equals(optionalPublicKey)) {
+                    walletError("pubkey mismatch");
                 }
                 return ed25519.getPublic();
             }
