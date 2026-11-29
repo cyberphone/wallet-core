@@ -50,7 +50,7 @@ public class AuthorizationResponseEncoder {
 
     private void set(PARAMETERS parameter) {
         if (!found.add(parameter)) {
-            walletError("Already used \"%s\"", parameter);
+            walletError("Already used \"%s()\"", parameter);
         }
     }
 
@@ -174,7 +174,7 @@ public class AuthorizationResponseEncoder {
     public CBORObject encode() {
         for (PARAMETERS parameter : PARAMETERS.values()) {
             if (!found.contains(parameter) && parameter.mandatory) {
-                walletError("Missing call to \"%s\"", parameter);
+                walletError("Missing call to \"%s()\"", parameter);
             }
         }
         new CBORAsymKeySigner(authzPrivateKey, authzAlg)
@@ -187,12 +187,10 @@ public class AuthorizationResponseEncoder {
                                          OffsetDateTime.now() : timeStamp, false, false))
                 .set(PLATFORM_DATA_LBL, platformData.arrayObject)
                 .set(WALLET_DATA_LBL, walletData.arrayObject)
-                .set(RESPONSE_ENCRYPTION_LBL, new CBORMap()
-                    .set(ALGORITHM_LBL, new CBORInt(encContentAlg.getCoseAlgorithmId()))
-                    .set(INSTANCE_KEY_LBL, new CBORBytes(presetInstanceKey == null ?
-                                CryptoRandom.generateRandom(encContentAlg.getKeyLength()) 
-                                                                                   :
-                                presetInstanceKey)))
+                .set(RESPONSE_ENCRYPTION_LBL, 
+                    new ResponseEncryption(encContentAlg, presetInstanceKey == null ?
+                        CryptoRandom.generateRandom(encContentAlg.getKeyLength()) :
+                        presetInstanceKey).mapObject)
                 .setDynamic((wr) -> location == null ? wr : wr.set(LOCATION_LBL, location.arrayObject))
                 .set(SERIAL_NUMBER_LBL, new CBORString(serialNumber))
                 .set(ACCOUNT_ID_LBL, new CBORString(accountId)));

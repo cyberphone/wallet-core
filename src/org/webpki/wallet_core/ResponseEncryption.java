@@ -2,10 +2,47 @@ package org.webpki.wallet_core;
 
 import static org.webpki.wallet_core.MessageCommon.*;
 
-public class ResponseEncryption extends TableExecutor {
+import org.webpki.cbor.CBORBytes;
+import org.webpki.cbor.CBORInt;
+import org.webpki.cbor.CBORMap;
+import org.webpki.cbor.CBORObject;
+
+import org.webpki.crypto.ContentEncryptionAlgorithms;
+
+public class ResponseEncryption extends MapCommon {
 
     static final String ALGORITHM_NAME    = "algorithm";
     static final String INSTANCE_KEY_NAME = "instanceKey";
+
+    ResponseEncryption() {
+        super(null);
+    }
+
+    private byte[] instanceKey;
+    public byte[] getInstanceKey() {
+        return instanceKey;
+    }
+
+    private ContentEncryptionAlgorithms algorithm;
+    public ContentEncryptionAlgorithms getAlgorithm() {
+        return algorithm;
+    }
+
+    ResponseEncryption(CBORObject responseEncryption) {
+        super(responseEncryption);
+        algorithm = ContentEncryptionAlgorithms.getAlgorithmFromId(getObject(
+            ALGORITHM_LBL).getInt32());
+        instanceKey = getObject(INSTANCE_KEY_LBL).getBytes();
+        if (algorithm.getKeyLength() != instanceKey.length) {
+            walletError("Length and algorithm are incompatible");
+        }
+    }
+
+    public ResponseEncryption(ContentEncryptionAlgorithms algorithm, byte[] instanceKey) {
+        this(new CBORMap()
+            .set(ALGORITHM_LBL, new CBORInt(algorithm.getCoseAlgorithmId()))
+            .set(INSTANCE_KEY_LBL, new CBORBytes(instanceKey)));
+    }
 
     @Override
     String getTableString() {

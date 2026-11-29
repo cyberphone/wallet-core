@@ -3,6 +3,7 @@ package org.webpki.wallet_core;
 import static org.webpki.wallet_core.MessageCommon.*;
 
 import java.security.PublicKey;
+import java.time.OffsetDateTime;
 
 import org.webpki.cbor.CBORAsymKeyDecrypter;
 import org.webpki.cbor.CBORAsymKeyValidator;
@@ -15,10 +16,6 @@ import org.webpki.crypto.AsymSignatureAlgorithms;
 
 public class AuthorizationResponseDecoder {
 
-    public static interface LogSignedData {
-        public void signedData(CBORObject cborObject);
-    }
-
     private Object customObject;
     public Object getCustomObject() {
         return customObject;
@@ -30,9 +27,19 @@ public class AuthorizationResponseDecoder {
 
     private UnencryptedData unencryptedData;
 
+    private OffsetDateTime timeStamp;
+    public OffsetDateTime getTimeStamp() {
+        return timeStamp;
+    }
+
     private String accountId;
     public String getAccountId() {
         return accountId;
+    }
+
+    private Location location;
+    public Location getLocation() {
+        return location;
     }
 
     private WalletData walletData;
@@ -43,6 +50,11 @@ public class AuthorizationResponseDecoder {
     private PlatformData platformData;
     public PlatformData getPlatformData() {
         return platformData;
+    }
+
+    private ResponseEncryption responseEncryption;
+    public ResponseEncryption getResponseEncryption() {
+        return responseEncryption;
     }
 
     private String serialNumber;
@@ -58,28 +70,12 @@ public class AuthorizationResponseDecoder {
         return unencryptedData.language;
     }
 
-    public String getNetworkId() {
-        return unencryptedData.providerInfo.networkId;
+    public ProviderInfo getProviderInfo() {
+        return unencryptedData.providerInfo;
     }
 
-    public String getServiceLocator() {
-        return unencryptedData.providerInfo.serviceLocator;
-    }
-
-    public String getCommonName() {
-        return unencryptedData.paymentRequest.commonName;
-    }
-
-    public String getAmount() {
-        return unencryptedData.paymentRequest.amount;
-    }
-
-    public String getCurrency() {
-        return unencryptedData.paymentRequest.currency;
-    }
-
-    public String getReferenceId() {
-        return unencryptedData.paymentRequest.referenceId;
+    public PaymentRequest getPaymentRequest() {
+        return unencryptedData.paymentRequest;
     }
 
     public static interface CredentialRetrival {
@@ -142,7 +138,9 @@ public class AuthorizationResponseDecoder {
         serialNumber = signedAuthorization.get(SERIAL_NUMBER_LBL).getString();
         walletData = new WalletData(signedAuthorization.get(WALLET_DATA_LBL));
         platformData = new PlatformData(signedAuthorization.get(PLATFORM_DATA_LBL));
-        signedAuthorization.checkForUnread();
+        responseEncryption = new ResponseEncryption(signedAuthorization.get(INSTANCE_KEY_LBL));
+        location = new Location(signedAuthorization.get(LOCATION_LBL));
+        timeStamp = signedAuthorization.get(TIME_STAMP_LBL).getDateTime();
  //       signedAuthorization.remove(TIME_STAMP_LBL);
 
         // Since the data was successfully retrieved, we can now verify the signature.
@@ -170,6 +168,7 @@ public class AuthorizationResponseDecoder {
                                                  authorizationResponseDecoder);
             }
         }).validate(signedAuthorization);
+        signedAuthorization.checkForUnread();
         return signedAuthorization;
     }
 

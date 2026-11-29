@@ -22,18 +22,33 @@ public class PaymentRequest extends MapCommon {
     static final Pattern CURRENCY_PATTERN       = Pattern.compile("^[A-Z]{3}$");
     static final Pattern REFERENCE_ID_PATTERN   = Pattern.compile("^\\S{6,}$");
 
-    public final String commonName;
+    private String commonName;
+    public String getCommonName() {
+        return commonName;
+    }
+ 
+    private String amount;
+    public String getAmount() {
+        return amount;
+    }
 
-    public final String amount;
+    private String currency;
+    public String getCurrency() {
+        return currency;
+    }
 
-    public final String currency;
+    private String referenceId;
+    public String getReferenceId() {
+        return referenceId;
+    }
 
-    public final String referenceId;
-
-    public final CBORTag nonDirectPayment;
+    private CBORTag nonDirectPayment;
+    public CBORTag getNonDirectPayment() {
+        return nonDirectPayment;
+    }
 
     PaymentRequest() { // For documentation purposes only
-        this("N/A", "0.00", "USD", "333333334333", null);
+        super(null);
     }
 
     public PaymentRequest(String commonName,

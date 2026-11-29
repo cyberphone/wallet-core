@@ -18,7 +18,11 @@ abstract class MapCommon extends TableExecutor {
         return mapObject.encode();
     }
 
+    CBORObject getObject(CBORInt key) {
+        return mapObject.get(key);
+    }
+
     String getMapString(CBORInt key, Pattern pattern) {
-        return MessageCommon.checkString(mapObject.get(key).getString(), pattern);
+        return MessageCommon.checkString(getObject(key).getString(), pattern);
     }
 }

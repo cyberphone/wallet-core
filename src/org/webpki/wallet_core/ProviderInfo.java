@@ -11,12 +11,18 @@ public class ProviderInfo extends MapCommon {
     static final String NETWORK_ID_NAME      = "networkId";
     static final String SERVICE_LOCATOR_NAME = "serviceLocator";
 
-    public final String networkId;
+    private String networkId;
+    public String getNetworkId() {
+        return networkId;
+    }
 
-    public final String serviceLocator;
+    private String serviceLocator;
+    public String getServiceLocator() {
+        return serviceLocator;
+    }
 
-    ProviderInfo() { // For documentation purposes only
-        this("any", "any");
+    ProviderInfo() {
+        super(null);
     }
 
     public ProviderInfo(String networkId, String serviceLocator) {
@@ -48,5 +54,4 @@ public class ProviderInfo extends MapCommon {
     String getTitle() {
         return "Provider Info";
     }
-
 }
