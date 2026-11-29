@@ -47,8 +47,8 @@ public class PaymentRequest extends MapCommon {
         return nonDirectPayment;
     }
 
-    PaymentRequest() { // For documentation purposes only
-        super(null);
+    PaymentRequest() {
+        super(null);  // Only used for the document generator.
     }
 
     public PaymentRequest(String commonName,

@@ -22,7 +22,7 @@ public class ProviderInfo extends MapCommon {
     }
 
     ProviderInfo() {
-        super(null);
+        super(null);  // Only used for the document generator.
     }
 
     public ProviderInfo(String networkId, String serviceLocator) {

@@ -14,13 +14,14 @@ public class WalletData extends TwoArray{
         return walletVersion;
     }
 
+    public WalletData(String walletName, String walletVersion) {
+        this(putTwoStrings(walletName, walletVersion));
+    }
+
     WalletData(CBORObject cborObject) {
         super(cborObject);
         walletName = getString(0);
         walletVersion = getString(1);
     }
 
-    public WalletData(String walletName, String walletVersion) {
-        super(putTwoStrings(walletName, walletVersion));
-    }
 }

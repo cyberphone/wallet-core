@@ -15,7 +15,7 @@ public class ResponseEncryption extends MapCommon {
     static final String INSTANCE_KEY_NAME = "instanceKey";
 
     ResponseEncryption() {
-        super(null);
+        super(null);  // Only used for the document generator.
     }
 
     private byte[] instanceKey;

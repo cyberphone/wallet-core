@@ -21,8 +21,8 @@ public class UnencryptedData extends MapCommon {
 
     String payeeHost;
 
-    UnencryptedData() {  // For documentation purposes only
-        super(null);
+    UnencryptedData() {
+        super(null);  // Only used for the document generator.
     }
 
     public UnencryptedData(PaymentRequest paymentRequest,

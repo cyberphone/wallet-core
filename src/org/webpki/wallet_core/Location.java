@@ -20,14 +20,14 @@ public class Location extends TwoArray{
         return arrayObject.get(index).getFloat64();
     }
 
+    public Location(double latitude, double longitude) {
+        this(new CBORArray()
+            .add(new CBORFloat(latitude)).add(new CBORFloat(longitude)));
+    }
+
     Location(CBORObject cborObject) {
         super(cborObject);
         latitude = getFloat(0);
         longitude = getFloat(1);
-    }
-
-    public Location(double latitude, double longitude) {
-        super(new CBORArray()
-            .add(new CBORFloat(latitude)).add(new CBORFloat(longitude)));
     }
 }

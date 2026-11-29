@@ -34,6 +34,7 @@ public class AuthorizationResponseEncoder {
         setAccountId(true),
         setSerialNumber(true),
 
+        encode(false),
         setLocation(false),
         setTimeStamp(false);
 
@@ -170,6 +171,7 @@ public class AuthorizationResponseEncoder {
     }
 
     public CBORObject encode() {
+        set(PARAMETERS.encode);
         for (PARAMETERS parameter : PARAMETERS.values()) {
             if (!found.contains(parameter) && parameter.mandatory) {
                 walletError("Missing call to \"%s()\"", parameter);

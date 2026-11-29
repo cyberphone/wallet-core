@@ -14,13 +14,13 @@ public class PlatformData extends TwoArray{
         return platformVersion;
     }
 
+    public PlatformData(String platformName, String platformVersion) {
+        this(putTwoStrings(platformName, platformVersion));
+    }
+
     PlatformData(CBORObject cborObject) {
         super(cborObject);
         platformName = getString(0);
         platformVersion = getString(1);
-    }
-
-    public PlatformData(String platformName, String platformVersion) {
-        super(putTwoStrings(platformName, platformVersion));
     }
 }

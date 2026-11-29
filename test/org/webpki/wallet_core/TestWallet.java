@@ -26,6 +26,7 @@ import org.webpki.util.IO;
 
 import org.webpki.cbor.CBORAsymKeyDecrypter;
 import org.webpki.cbor.CBORDiagnosticNotation;
+import org.webpki.cbor.CBORMap;
 import org.webpki.cbor.CBORObject;
 import org.webpki.cbor.CBORString;
 
@@ -422,11 +423,13 @@ public class TestWallet {
 
         });
 
-        authorizationResponseDecoder.decode(encoded);
+        CBORMap signedData = authorizationResponseDecoder.decode(encoded);
 
         assertTrue("roundtrip", 
                    authorizationResponseDecoder.getCustomObject().equals(
                        CreateDocument.CUSTOM_OBJECT));
+
+        assertTrue("equal", authorizationResponseEncoder.getSignedData().equals(signedData));       
 
         return authorizationResponseEncoder;
     }
