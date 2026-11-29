@@ -11,9 +11,7 @@ import static org.webpki.wallet_core.MessageCommon.*;
 
 import org.webpki.cbor.CBORAsymKeyEncrypter;
 import org.webpki.cbor.CBORAsymKeySigner;
-import org.webpki.cbor.CBORBytes;
 import org.webpki.cbor.CBORCryptoUtils;
-import org.webpki.cbor.CBORInt;
 import org.webpki.cbor.CBORMap;
 import org.webpki.cbor.CBORObject;
 import org.webpki.cbor.CBORString;
