@@ -139,7 +139,8 @@ public class AuthorizationResponseDecoder {
         walletData = new WalletData(signedAuthorization.get(WALLET_DATA_LBL));
         platformData = new PlatformData(signedAuthorization.get(PLATFORM_DATA_LBL));
         responseEncryption = new ResponseEncryption(signedAuthorization.get(INSTANCE_KEY_LBL));
-        location = new Location(signedAuthorization.get(LOCATION_LBL));
+        location = signedAuthorization.containsKey(LOCATION_LBL) ?
+            new Location(signedAuthorization.get(LOCATION_LBL)) : null;
         timeStamp = signedAuthorization.get(TIME_STAMP_LBL).getDateTime();
  //       signedAuthorization.remove(TIME_STAMP_LBL);
 

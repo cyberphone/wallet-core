@@ -13,16 +13,16 @@ public class UnencryptedData extends MapCommon {
     static final String LANGUAGE_NAME         = "language";
     static final String PAYEE_HOST_NAME       = "payeeHost";
 
-    public final PaymentRequest paymentRequest;
+    PaymentRequest paymentRequest;
 
-    public final ProviderInfo providerInfo;
+    ProviderInfo providerInfo;
 
-    public final String language;
+    String language;
 
-    public final String payeeHost;
+    String payeeHost;
 
     UnencryptedData() {  // For documentation purposes only
-        this(new PaymentRequest(), new ProviderInfo(), "en", "example.com");
+        super(null);
     }
 
     public UnencryptedData(PaymentRequest paymentRequest,

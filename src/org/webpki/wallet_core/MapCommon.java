@@ -11,7 +11,9 @@ abstract class MapCommon extends TableExecutor {
     CBORMap mapObject;
 
     MapCommon(CBORObject cborObject) {
-        mapObject = cborObject.getMap();
+        if (cborObject != null) {
+            mapObject = cborObject.getMap();
+        }
     }
 
     public byte[] encode() {

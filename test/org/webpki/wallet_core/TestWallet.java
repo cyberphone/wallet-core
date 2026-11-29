@@ -463,7 +463,7 @@ public class TestWallet {
             );
             fail("wallet");
         } catch (Exception e) {
-            checkException(e, "Missing call to \"setWalletData\"");
+            checkException(e, "Missing call to \"setWalletData()\"");
         }
     }
 }
