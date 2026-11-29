@@ -2,6 +2,8 @@ package org.webpki.wallet_core;
 
 import static org.webpki.wallet_core.MessageCommon.*;
 
+import java.security.PublicKey;
+
 import org.webpki.cbor.CBORAsymKeyDecrypter;
 import org.webpki.cbor.CBORAsymKeyValidator;
 import org.webpki.cbor.CBORCryptoUtils;
@@ -9,10 +11,21 @@ import org.webpki.cbor.CBORDecoder;
 import org.webpki.cbor.CBORMap;
 import org.webpki.cbor.CBORObject;
 
+import org.webpki.crypto.AsymSignatureAlgorithms;
+
 public class AuthorizationResponseDecoder {
 
     public static interface LogSignedData {
         public void signedData(CBORObject cborObject);
+    }
+
+    private Object customObject;
+    public Object getCustomObject() {
+        return customObject;
+    }
+
+    public void setCustomObject(Object customObject) {
+        this.customObject = customObject;
     }
 
     private UnencryptedData unencryptedData;
@@ -59,18 +72,26 @@ public class AuthorizationResponseDecoder {
         return unencryptedData.paymentRequest.referenceId;
     }
 
+    public static interface CredentialRetrival {
+        public PublicKey lookup(PublicKey optionalPublicKey, 
+                                CBORObject optionalKeyId, 
+                                AsymSignatureAlgorithms algorithm,
+                                AuthorizationResponseDecoder authorizationResponseDecoder);
+    }
 
-
-    private CBORAsymKeyValidator.KeyLocator signatureKeyLocator;
+    private CredentialRetrival credentialRetrival;
 
     private CBORAsymKeyDecrypter.KeyLocator encryptionKeyLocator;
 
+    private AuthorizationResponseDecoder authorizationResponseDecoder;
+
     public AuthorizationResponseDecoder() {
+        authorizationResponseDecoder = this;
     }
 
     public AuthorizationResponseDecoder
-        setSignatureKeyLocator(CBORAsymKeyValidator.KeyLocator signatureKeyLocator) {
-            this.signatureKeyLocator = signatureKeyLocator;
+        setCredentialRetrival(CredentialRetrival credentialRetrival) {
+            this.credentialRetrival = credentialRetrival;
         return this;
     }
 
@@ -101,12 +122,42 @@ public class AuthorizationResponseDecoder {
                                 
         }).decrypt(authorizationResponse)).getMap();
 
-        // Reassemble SignedAuthorization
+        // Reassemble SignedAuthorization.
         CBORMap signedAuthorization = new CBORMap().set(UNENCRYPTED_DATA_LBL, 
                 unencryptedData.mapObject).merge(decryptedData);
+
+        // Retrieve all data.  Note that UnencryptedData is already decoded.
+
         accountId = signedAuthorization.get(ACCOUNT_ID_LBL).getString();
-//        signedAuthorization.remove(TIME_STAMP_LBL);
-        new CBORAsymKeyValidator(signatureKeyLocator).validate(signedAuthorization);
+        serialNumber = signedAuthorization.get(SERIAL_NUMBER_LBL).getString();
+  //      signedAuthorization.checkForUnread();
+ //       signedAuthorization.remove(TIME_STAMP_LBL);
+
+        // Since the data was successfully retrieved, we can now verify the signature.
+        // 
+        // Note: the signature-key belong to a specific user and account and must therefore
+        // be found through an external interface which in most cases would invoke a
+        // database.  This interface has access to all retrieved data and may also
+        // return a value to the decoder instance which can be used for the next steps
+        // where the payment request is actually processeed.
+        //
+        // However, for credentialling schemes using inline public keys, the external
+        // interface may only return the optionalPublicKey.
+        if (credentialRetrival == null) {
+            walletError("setCredentialRetrival() missing");
+        }
+        new CBORAsymKeyValidator(new CBORAsymKeyValidator.KeyLocator() {
+
+            @Override
+            public PublicKey locate(PublicKey optionalPublicKey, 
+                                    CBORObject optionalKeyId, 
+                                    AsymSignatureAlgorithms algorithm) {
+                return credentialRetrival.lookup(optionalPublicKey, 
+                                                 optionalKeyId,
+                                                 algorithm,
+                                                 authorizationResponseDecoder);
+            }
+        }).validate(signedAuthorization);
         return signedAuthorization;
     }
 

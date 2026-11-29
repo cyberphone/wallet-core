@@ -76,6 +76,8 @@ public class CreateDocument {
     static final double LATITUDE = 38.88820;
     static final double LONGITUDE = -77.01988;
 
+    static final String CUSTOM_OBJECT = "found a credential";
+
     static final String COPY_ATTRIBUTE =
         "Copy of the same attribute of the selected payment credential in " +
         "the ${href.credential-database}.";

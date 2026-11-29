@@ -25,7 +25,6 @@ import org.webpki.json.JSONParser;
 import org.webpki.util.IO;
 
 import org.webpki.cbor.CBORAsymKeyDecrypter;
-import org.webpki.cbor.CBORAsymKeyValidator;
 import org.webpki.cbor.CBORDiagnosticNotation;
 import org.webpki.cbor.CBORObject;
 import org.webpki.cbor.CBORString;
@@ -326,8 +325,7 @@ public class TestWallet {
         """, "Missing key: 1");
     }
 
-    void oneResponeEncode(
-        AuthorizationResponseEncoder.LogSignedData logSignedData,
+     AuthorizationResponseEncoder oneResponeEncode(
         OffsetDateTime optionalTimeStamp,
         Double latitude, Double longitude,
         byte[] instanceKey,
@@ -354,8 +352,7 @@ public class TestWallet {
                                         CreateDocument.ENC_CONTENT_ALG, 
                                         CreateDocument.ENC_KEY_ALG, null)
                 .setSerialNumber(CreateDocument.SERIAL_NUMBER)
-                .setAccountId(CreateDocument.PAYER_ACCOUNT)
-                .setLogSignedData(logSignedData);
+                .setAccountId(CreateDocument.PAYER_ACCOUNT);
 
             if (optionalTimeStamp != null) {
                 authorizationResponseEncoder.setTimeStamp(optionalTimeStamp);
@@ -374,8 +371,9 @@ public class TestWallet {
             }
         
         CBORObject encoded = authorizationResponseEncoder.encode();
-      //  System.out.println(encoded.toString());
-        CBORObject decoded = new AuthorizationResponseDecoder().setEncryptionKeyLocator(
+
+        AuthorizationResponseDecoder authorizationResponseDecoder =
+            new AuthorizationResponseDecoder().setEncryptionKeyLocator(
                         new CBORAsymKeyDecrypter.KeyLocator() {
 
             @Override
@@ -398,12 +396,13 @@ public class TestWallet {
                 return p256.getPrivate();
             }
 
-        }).setSignatureKeyLocator(new CBORAsymKeyValidator.KeyLocator() {
+        }).setCredentialRetrival(new AuthorizationResponseDecoder.CredentialRetrival() {
 
             @Override
-            public PublicKey locate(PublicKey optionalPublicKey, 
+            public PublicKey lookup(PublicKey optionalPublicKey, 
                                     CBORObject optionalKeyId, 
-                                    AsymSignatureAlgorithms algorithm) {
+                                    AsymSignatureAlgorithms algorithm,
+                                    AuthorizationResponseDecoder authorizationResponseDecoder) {
                 // Simplistic user key data base...
                 if (optionalPublicKey == null) {
                     if (optionalKeyId == null) {
@@ -412,46 +411,49 @@ public class TestWallet {
                 } else if (!ed25519.getPublic().equals(optionalPublicKey)) {
                     walletError("pubkey mismatch");
                 }
+                assertTrue("sn-check", 
+                           authorizationResponseDecoder.getSerialNumber().equals(
+                               CreateDocument.SERIAL_NUMBER));
+                authorizationResponseDecoder.setCustomObject(CreateDocument.CUSTOM_OBJECT);
                 return ed25519.getPublic();
             }
 
-        }).decode(encoded);
-     //   System.out.println(decoded.toString());
+        });
+
+        authorizationResponseDecoder.decode(encoded);
+
+        assertTrue("roundtrip", 
+                   authorizationResponseDecoder.getCustomObject().equals(
+                       CreateDocument.CUSTOM_OBJECT));
+
+        return authorizationResponseEncoder;
     }
 
     @Test 
     public void encodeResponseTest() {
-        oneResponeEncode(
-            new AuthorizationResponseEncoder.LogSignedData() {
-
-                @Override
-                public void signedData(CBORObject cborObject) {
-                    System.out.println(cborObject.toString());
-                }
-
-            },
+        System.out.println(oneResponeEncode(
             CreateDocument.TIME_STAMP,
             CreateDocument.LATITUDE, CreateDocument.LONGITUDE,
             CreateDocument.INSTANCE_KEY,
             CreateDocument.WALLET, CreateDocument.WALLET_VERSION         
-        );
+        ).getSignedData().toString());
+
         oneResponeEncode(
-            null,
             null,
             CreateDocument.LATITUDE, CreateDocument.LONGITUDE,
             null,
             CreateDocument.WALLET, CreateDocument.WALLET_VERSION         
         );
+
         oneResponeEncode(
-            null,
             CreateDocument.TIME_STAMP,
             null, null,
             CreateDocument.INSTANCE_KEY,
             CreateDocument.WALLET, CreateDocument.WALLET_VERSION         
         );
+
         try {
             oneResponeEncode(
-                null,
                 CreateDocument.TIME_STAMP,
                 CreateDocument.LATITUDE, CreateDocument.LONGITUDE,
                 CreateDocument.INSTANCE_KEY,

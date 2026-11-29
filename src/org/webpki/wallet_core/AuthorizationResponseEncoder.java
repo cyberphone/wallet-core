@@ -29,10 +29,6 @@ import org.webpki.crypto.CryptoRandom;
 
 public class AuthorizationResponseEncoder {
 
-    public static interface LogSignedData {
-        public void signedData(CBORObject cborObject);
-    }
-
     enum PARAMETERS {
         setUnencryptedData(true),
         setSignatureParameters(true),
@@ -52,7 +48,6 @@ public class AuthorizationResponseEncoder {
         }
     }
 
-    
     private EnumSet<PARAMETERS> found = EnumSet.noneOf(PARAMETERS.class);
 
     private void set(PARAMETERS parameter) {
@@ -61,9 +56,12 @@ public class AuthorizationResponseEncoder {
         }
     }
 
-    private CBORMap map= new CBORMap();
+    private CBORMap map = new CBORMap();
 
-    private LogSignedData logSignedData;
+    private CBORMap signedData;
+    public CBORMap getSignedData() {
+        return signedData;
+    }
 
     private UnencryptedData unencryptedData;
 
@@ -140,11 +138,6 @@ public class AuthorizationResponseEncoder {
         return this;
     }
 
-    public AuthorizationResponseEncoder setLogSignedData(LogSignedData logSignedData) {
-        this.logSignedData = logSignedData;
-        return this;
-    }
-
     public AuthorizationResponseEncoder setPlatformData(String platform, String platformVersion) {
         set(PARAMETERS.setPlatformData);
         this.platformData = createArray(platform, platformVersion);
@@ -191,7 +184,7 @@ public class AuthorizationResponseEncoder {
                 walletError("Missing call to \"%s\"", parameter);
             }
         }
-        CBORObject authorizationResponse = new CBORAsymKeySigner(authzPrivateKey, authzAlg)
+        new CBORAsymKeySigner(authzPrivateKey, authzAlg)
             .setPublicKey(authzPublicKey)
             .setKeyId(optionalAuthzKeyId)
             .sign(map
@@ -211,10 +204,8 @@ public class AuthorizationResponseEncoder {
                 .set(SERIAL_NUMBER_LBL, new CBORString(serialNumber))
                 .set(ACCOUNT_ID_LBL, new CBORString(accountId)));
 
-        // For debug purposes we need data in clear.
-        if (logSignedData != null) {
-            logSignedData.signedData(authorizationResponse);
-        }
+        // Save the SignedAuthorization before it gets manipulated.
+        signedData = map.clone().getMap();
 
         // Remove UnencryptedData from the object that is to be encrypted.
         map.remove(UNENCRYPTED_DATA_LBL);
