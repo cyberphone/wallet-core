@@ -35,6 +35,16 @@ public class AuthorizationResponseDecoder {
         return accountId;
     }
 
+    private WalletData walletData;
+    public WalletData getWalletData() {
+        return walletData;
+    }
+
+    private PlatformData platformData;
+    public PlatformData getPlatformData() {
+        return platformData;
+    }
+
     private String serialNumber;
     public String getSerialNumber() {
         return serialNumber;
@@ -130,7 +140,9 @@ public class AuthorizationResponseDecoder {
 
         accountId = signedAuthorization.get(ACCOUNT_ID_LBL).getString();
         serialNumber = signedAuthorization.get(SERIAL_NUMBER_LBL).getString();
-  //      signedAuthorization.checkForUnread();
+        walletData = new WalletData(signedAuthorization.get(WALLET_DATA_LBL));
+        platformData = new PlatformData(signedAuthorization.get(PLATFORM_DATA_LBL));
+        signedAuthorization.checkForUnread();
  //       signedAuthorization.remove(TIME_STAMP_LBL);
 
         // Since the data was successfully retrieved, we can now verify the signature.

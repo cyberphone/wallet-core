@@ -329,7 +329,7 @@ public class TestWallet {
         OffsetDateTime optionalTimeStamp,
         Double latitude, Double longitude,
         byte[] instanceKey,
-        String wallet, String walletVersion
+        boolean wantwalletData
     ) {
         AuthorizationResponseEncoder authorizationResponseEncoder =
             new AuthorizationResponseEncoder()
@@ -366,9 +366,11 @@ public class TestWallet {
                 authorizationResponseEncoder.setInstanceKey(instanceKey);
             }
 
-            if (wallet != null) {
-                authorizationResponseEncoder.setWalletData(wallet, walletVersion);
+            if (wantwalletData) {
+                authorizationResponseEncoder.setWalletData(
+                    new WalletData(CreateDocument.WALLET_NAME, CreateDocument.WALLET_VERSION));
             }
+
         
         CBORObject encoded = authorizationResponseEncoder.encode();
 
@@ -435,21 +437,21 @@ public class TestWallet {
             CreateDocument.TIME_STAMP,
             CreateDocument.LATITUDE, CreateDocument.LONGITUDE,
             CreateDocument.INSTANCE_KEY,
-            CreateDocument.WALLET, CreateDocument.WALLET_VERSION         
+            true   
         ).getSignedData().toString());
 
         oneResponeEncode(
             null,
             CreateDocument.LATITUDE, CreateDocument.LONGITUDE,
             null,
-            CreateDocument.WALLET, CreateDocument.WALLET_VERSION         
+            true        
         );
 
         oneResponeEncode(
             CreateDocument.TIME_STAMP,
             null, null,
             CreateDocument.INSTANCE_KEY,
-            CreateDocument.WALLET, CreateDocument.WALLET_VERSION         
+            true       
         );
 
         try {
@@ -457,9 +459,9 @@ public class TestWallet {
                 CreateDocument.TIME_STAMP,
                 CreateDocument.LATITUDE, CreateDocument.LONGITUDE,
                 CreateDocument.INSTANCE_KEY,
-                null, null         
+                false      
             );
-            fail("err");
+            fail("wallet");
         } catch (Exception e) {
             checkException(e, "Missing call to \"setWalletData\"");
         }

@@ -9,12 +9,10 @@ import java.util.EnumSet;
 
 import static org.webpki.wallet_core.MessageCommon.*;
 
-import org.webpki.cbor.CBORArray;
 import org.webpki.cbor.CBORAsymKeyEncrypter;
 import org.webpki.cbor.CBORAsymKeySigner;
 import org.webpki.cbor.CBORBytes;
 import org.webpki.cbor.CBORCryptoUtils;
-import org.webpki.cbor.CBORFloat;
 import org.webpki.cbor.CBORInt;
 import org.webpki.cbor.CBORMap;
 import org.webpki.cbor.CBORObject;
@@ -80,13 +78,13 @@ public class AuthorizationResponseEncoder {
 
     private OffsetDateTime timeStamp;
 
-    private CBORArray platformData;
+    private PlatformData platformData;
 
-    private CBORArray walletData;
+    private WalletData walletData;
 
     private byte[] presetInstanceKey;
 
-    private CBORArray location;
+    private Location location;
 
     public AuthorizationResponseEncoder() {
     }
@@ -102,8 +100,7 @@ public class AuthorizationResponseEncoder {
                                                                PublicKey authzPublicKey,
                                                                CBORObject optionalAuthzKeyId) {
         if (authzPublicKey == null) {
-            walletError("'%s' must not be null",
-                        CredentialDatabaseEntry.AUTHZ_PUBLIC_KEY_NAME);
+            walletError("'%s' must not be null", CredentialDatabaseEntry.AUTHZ_PUBLIC_KEY_NAME);
         }
         if (optionalAuthzKeyId != null) {
             authzPublicKey = null;
@@ -138,9 +135,9 @@ public class AuthorizationResponseEncoder {
         return this;
     }
 
-    public AuthorizationResponseEncoder setPlatformData(String platform, String platformVersion) {
+    public AuthorizationResponseEncoder setPlatformData(String platformName, String platformVersion) {
         set(PARAMETERS.setPlatformData);
-        this.platformData = createArray(platform, platformVersion);
+        this.platformData = new PlatformData(platformName, platformVersion);
         return this;
     }
 
@@ -156,15 +153,15 @@ public class AuthorizationResponseEncoder {
         return this;
     }
 
-    public AuthorizationResponseEncoder setWalletData(String wallet, String walletVersion) {
+    public AuthorizationResponseEncoder setWalletData(WalletData walletData) {
         set(PARAMETERS.setWalletData);
-        this.walletData = createArray(wallet, walletVersion);
+        this.walletData = walletData;
         return this;
     }
 
     public AuthorizationResponseEncoder setLocation(double latitude, double longitude) {
         set(PARAMETERS.setLocation);
-        this.location = new CBORArray().add(new CBORFloat(latitude)).add(new CBORFloat(longitude));
+        this.location = new Location(latitude, longitude);
         return this;
     }
 
@@ -172,10 +169,6 @@ public class AuthorizationResponseEncoder {
     AuthorizationResponseEncoder setInstanceKey(byte[] presetInstanceKey) {
         this.presetInstanceKey = presetInstanceKey;
         return this;
-    }
-
-    private CBORArray createArray(String first, String second) {
-        return new CBORArray().add(new CBORString(first)).add(new CBORString(second));
     }
 
     public CBORObject encode() {
@@ -192,25 +185,25 @@ public class AuthorizationResponseEncoder {
                 .set(TIME_STAMP_LBL, 
                     CBORUtil.createDateTime(timeStamp == null ?
                                          OffsetDateTime.now() : timeStamp, false, false))
-                .set(PLATFORM_DATA_LBL, platformData)
-                .set(WALLET_DATA_LBL, walletData)
+                .set(PLATFORM_DATA_LBL, platformData.arrayObject)
+                .set(WALLET_DATA_LBL, walletData.arrayObject)
                 .set(RESPONSE_ENCRYPTION_LBL, new CBORMap()
                     .set(ALGORITHM_LBL, new CBORInt(encContentAlg.getCoseAlgorithmId()))
                     .set(INSTANCE_KEY_LBL, new CBORBytes(presetInstanceKey == null ?
                                 CryptoRandom.generateRandom(encContentAlg.getKeyLength()) 
                                                                                    :
                                 presetInstanceKey)))
-                .setDynamic((wr) -> location == null ? wr : wr.set(LOCATION_LBL, location))
+                .setDynamic((wr) -> location == null ? wr : wr.set(LOCATION_LBL, location.arrayObject))
                 .set(SERIAL_NUMBER_LBL, new CBORString(serialNumber))
                 .set(ACCOUNT_ID_LBL, new CBORString(accountId)));
 
-        // Save the SignedAuthorization before it gets manipulated.
+        // Save SignedAuthorization before it gets manipulated.
         signedData = map.clone().getMap();
 
         // Remove UnencryptedData from the object that is to be encrypted.
         map.remove(UNENCRYPTED_DATA_LBL);
 
-        // Encrypt and create the final resuly.
+        // Encrypt and create the final result.
         return new CBORAsymKeyEncrypter(encPublicKey, 
                                         encKeyAlg,
                                         encContentAlg)
@@ -223,7 +216,6 @@ public class AuthorizationResponseEncoder {
                     return unencryptedData.mapObject;
                 }
                 
-            })
-            .encrypt(map.encode(), new CBORTag(AUTHZ_RESPONSE_ID, new CBORMap()));
+            }).encrypt(map.encode(), new CBORTag(AUTHZ_RESPONSE_ID, new CBORMap()));
     }
 }

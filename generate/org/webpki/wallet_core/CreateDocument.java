@@ -70,7 +70,7 @@ public class CreateDocument {
 
     static final String PROVIDER = "mybank.com";
 
-    static final String WALLET = "Saturn";
+    static final String WALLET_NAME = "Saturn";
     static final String WALLET_VERSION = "1.0.0";
 
     static final double LATITUDE = 38.88820;
@@ -226,7 +226,7 @@ public class CreateDocument {
             .add(new CBORString(PLATFORM_VERSION));
 
         CBORArray walletData = new CBORArray()
-            .add(new CBORString(WALLET))
+            .add(new CBORString(WALLET_NAME))
             .add(new CBORString(WALLET_VERSION));
         
         CBORArray location = new CBORArray()
