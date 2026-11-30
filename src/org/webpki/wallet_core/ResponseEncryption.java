@@ -34,7 +34,7 @@ public class ResponseEncryption extends MapCommon {
             ALGORITHM_LBL).getInt32());
         instanceKey = getObject(INSTANCE_KEY_LBL).getBytes();
         if (algorithm.getKeyLength() != instanceKey.length) {
-            walletError("Length and algorithm are incompatible");
+            walletError(ERROR_ALG_VERSUS_KEY_LENGTH);
         }
     }
 
@@ -85,4 +85,7 @@ public class ResponseEncryption extends MapCommon {
             "to provide additional information which could be needed for high-value " +
             "or &quot;suspicious&quot; transaction requests.</div>";
     }
+
+    static final String ERROR_ALG_VERSUS_KEY_LENGTH =
+        "Key length and algorithm are incompatible";
 }

@@ -1,7 +1,5 @@
 package org.webpki.wallet_core;
 
-import java.util.regex.Pattern;
-
 import static org.webpki.wallet_core.MessageCommon.*;
 
 import org.webpki.cbor.CBORMap;
@@ -16,11 +14,6 @@ public class PaymentRequest extends MapCommon {
     static final String CURRENCY_NAME           = "currency";
     static final String REFERENCE_ID_NAME       = "referenceId";
     static final String NON_DIRECT_PAYMENT_NAME = "nonDirectPayment";
-
-    static final Pattern COMMON_NAME_PATTERN    = Pattern.compile("^\\S+(\\s?\\S)*$");
-    static final Pattern AMOUNT_PATTERN         = Pattern.compile("^(0|[1-9]\\d{0,17})\\.\\d{2}$");
-    static final Pattern CURRENCY_PATTERN       = Pattern.compile("^[A-Z]{3}$");
-    static final Pattern REFERENCE_ID_PATTERN   = Pattern.compile("^\\S{6,}$");
 
     private String commonName;
     public String getCommonName() {

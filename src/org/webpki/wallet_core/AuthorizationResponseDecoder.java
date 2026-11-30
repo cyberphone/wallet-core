@@ -164,7 +164,7 @@ public class AuthorizationResponseDecoder extends TableExecutor {
         // However, for credentialling schemes using inline public keys, the external
         // interface may only return the optionalPublicKey.
         if (credentialRetrival == null) {
-            walletError("setCredentialRetrival() missing");
+            walletError(ERROR_MISSING_CALL, "setCredentialRetrival");
         }
         new CBORAsymKeyValidator(new CBORAsymKeyValidator.KeyLocator() {
 

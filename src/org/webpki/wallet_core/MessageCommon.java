@@ -1,6 +1,7 @@
 package org.webpki.wallet_core;
 
 import java.util.ArrayList;
+
 import java.util.regex.Pattern;
 
 import org.webpki.cbor.CBORArray;
@@ -52,9 +53,13 @@ class MessageCommon {
     static final CBORInt ALGORITHM_LBL           = new CBORInt(1);
     static final CBORInt INSTANCE_KEY_LBL        = new CBORInt(2);
 
-    static final Pattern URL_PATH_PATTERN        =  Pattern.compile("^https:\\/\\/\\S+\\/\\S+$");
-    static final Pattern ANY_STRING_PATTERN      =  Pattern.compile("^\\S+$");
-    static final Pattern LANGUAGE_PATTERN        =  Pattern.compile("^[a-z]{2,3}$");
+    static final Pattern URL_PATH_PATTERN        = Pattern.compile("^https:\\/\\/\\S+\\/\\S+$");
+    static final Pattern ANY_STRING_PATTERN      = Pattern.compile("^\\S+$");
+    static final Pattern LANGUAGE_PATTERN        = Pattern.compile("^[a-z]{2,3}$");
+    static final Pattern COMMON_NAME_PATTERN     = Pattern.compile("^\\S+(\\s?\\S)*$");
+    static final Pattern AMOUNT_PATTERN          = Pattern.compile("^(0|[1-9]\\d{0,17})\\.\\d{2}$");
+    static final Pattern CURRENCY_PATTERN        = Pattern.compile("^[A-Z]{3}$");
+    static final Pattern REFERENCE_ID_PATTERN    = Pattern.compile("^\\S{6,}$");
 
     static final int MAX_SUPPORTED_NETWORKS      = 20;
 
@@ -80,7 +85,7 @@ class MessageCommon {
 
     static String checkString(String string, Pattern pattern) {
         if (!pattern.matcher(string).matches()) {
-            MessageCommon.walletError("\"%s\" does not match: %s", string, pattern.toString());
+            MessageCommon.walletError(ERROR_STRING_BAD_PATTERN, string, pattern.toString());
         }
         return string;
     }
@@ -99,9 +104,23 @@ class MessageCommon {
     }
 
     static final String ERROR_UNEXPECTED_REQUEST_ID = 
-        "Unexpected request id: %s";
+        "Unexpected request id \"%s\"";
 
     static final String ERROR_ARRAY_SIZE_OUT_OF_RANGE = 
         "Array size out of range: %d";
 
+    static final String ERROR_STRING_BAD_PATTERN = 
+        "String \"%s\" does not match pattern \"%s\"";
+
+    static final String ERROR_MISSING_CALL =
+        "Missing call to \"%s()\"";
+
+    static final String ERROR_MULTIPLE_CALLS = 
+        "Multiple calls to \"%s()\"";
+
+    static final String RSA_ALGORITHMS_NOT_SUPPORTED = 
+        "RSA algorithms are not supported";
+
+    static final String ERROR_MUST_NOT_BE_NULL =
+        "\"%s\" must not be null";
 }

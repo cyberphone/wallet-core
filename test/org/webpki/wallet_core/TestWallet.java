@@ -97,7 +97,8 @@ public class TestWallet {
             new PaymentRequest("shop", amount, "USD", "656567", null);
             fail("Should not");
         } catch (Exception e) {
-            checkException(e, String.format("\"%s\" does not match", amount));
+            checkException(e, ERROR_STRING_BAD_PATTERN, 
+                           amount, AMOUNT_PATTERN.toString());
         }
     }
 
@@ -180,7 +181,7 @@ public class TestWallet {
             2: ["https://cardnetwork.com", "https://banknet2.org"],
             3: "https://spaceshop.com/receipts/20261128.00079.MNloPyPahXxr43flXzufdQ"
             }])
-            """, "\"Space Shop \" does not match");
+            """, "String \"Space Shop \" does not match");
 
         decodeRequest("""
         1010(["https://cyberphone.github.io/saturn/areq/v1", {
@@ -271,7 +272,7 @@ public class TestWallet {
             3: "EN",                   # Lowercase please
             4: "spaceshop.com"
         }
-        """, "\"EN\" does not match");
+        """, "String \"EN\" does not match");
 
         decodeUnencrypted("""
         {
@@ -288,7 +289,7 @@ public class TestWallet {
             3: "en",
             4: " spaceshop.com"        # Leading space
         }
-        """, "\" spaceshop.com\" does not match");
+        """, "String \" spaceshop.com\" does not match");
 
        decodeUnencrypted("""
         {
@@ -466,7 +467,19 @@ public class TestWallet {
             );
             fail("wallet");
         } catch (Exception e) {
-            checkException(e, "Missing call to \"setWalletData()\"");
+            checkException(e, ERROR_MISSING_CALL, "setWalletData");
+        }
+
+        try {
+            oneResponeEncode(
+                CreateDocument.TIME_STAMP,
+                CreateDocument.LATITUDE, CreateDocument.LONGITUDE,
+                CreateDocument.INSTANCE_KEY,
+                true      
+            ).encode();
+            fail("wallet");
+        } catch (Exception e) {
+            checkException(e, ERROR_MULTIPLE_CALLS, "encode");
         }
     }
 }

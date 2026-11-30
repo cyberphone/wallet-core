@@ -3,6 +3,8 @@ package org.webpki.wallet_core;
 import java.security.PrivateKey;
 import java.security.PublicKey;
 
+import java.security.interfaces.RSAKey;
+
 import java.time.OffsetDateTime;
 
 import java.util.EnumSet;
@@ -49,7 +51,7 @@ public class AuthorizationResponseEncoder {
 
     private void set(PARAMETERS parameter) {
         if (!found.add(parameter)) {
-            walletError("Already used \"%s()\"", parameter);
+            walletError(ERROR_MULTIPLE_CALLS, parameter);
         }
     }
 
@@ -60,13 +62,19 @@ public class AuthorizationResponseEncoder {
         return signedData;
     }
 
+    private void rsaTest(PublicKey publicKey) {
+        if (publicKey instanceof RSAKey) {
+            walletError(RSA_ALGORITHMS_NOT_SUPPORTED);
+        }
+    }
+
     private UnencryptedData unencryptedData;
 
     private String accountId;
     private String serialNumber;
 
     private PrivateKey authzPrivateKey;
-    AsymSignatureAlgorithms authzAlg;
+    private AsymSignatureAlgorithms authzAlg;
     private PublicKey authzPublicKey;
     private CBORObject optionalAuthzKeyId;
 
@@ -99,8 +107,9 @@ public class AuthorizationResponseEncoder {
                                                                PublicKey authzPublicKey,
                                                                CBORObject optionalAuthzKeyId) {
         if (authzPublicKey == null) {
-            walletError("'%s' must not be null", CredentialDatabaseEntry.AUTHZ_PUBLIC_KEY_NAME);
+            walletError(ERROR_MUST_NOT_BE_NULL, CredentialDatabaseEntry.AUTHZ_PUBLIC_KEY_NAME);
         }
+        rsaTest(authzPublicKey);
         if (optionalAuthzKeyId != null) {
             authzPublicKey = null;
         }
@@ -118,9 +127,7 @@ public class AuthorizationResponseEncoder {
                                 KeyEncryptionAlgorithms encKeyAlg,
                                 CBORObject optionalEncKeyId) {
         set(PARAMETERS.setEncryptionParameters);
-        if (encKeyAlg.isRsa()) {
-            walletError("RSA algorithms are not supported");
-        }
+        rsaTest(encPublicKey);
         this.encPublicKey = encPublicKey;
         this.encContentAlg = encContentAlg;
         this.encKeyAlg = encKeyAlg;
@@ -174,7 +181,7 @@ public class AuthorizationResponseEncoder {
         set(PARAMETERS.encode);
         for (PARAMETERS parameter : PARAMETERS.values()) {
             if (!found.contains(parameter) && parameter.mandatory) {
-                walletError("Missing call to \"%s()\"", parameter);
+                walletError(ERROR_MISSING_CALL, parameter);
             }
         }
         new CBORAsymKeySigner(authzPrivateKey, authzAlg)
