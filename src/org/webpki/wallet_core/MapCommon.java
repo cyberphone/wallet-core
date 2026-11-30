@@ -16,8 +16,13 @@ abstract class MapCommon extends TableExecutor {
         }
     }
 
-    public byte[] encode() {
-        return mapObject.encode();
+    /**
+     * Get the underlying <code>map</code> as CBOR.
+     * 
+     * @return {@link CBORMap}
+     */
+    public CBORMap getEncoded() {
+        return mapObject;
     }
 
     CBORObject getObject(CBORInt key) {

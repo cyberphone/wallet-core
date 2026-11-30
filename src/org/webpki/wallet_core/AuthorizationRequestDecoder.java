@@ -49,7 +49,7 @@ public class AuthorizationRequestDecoder extends TableExecutor{
     }
 
     @Override
-    public String getTableString() {
+    String getTableString() {
         return new Table()
 
             .add(PAYMENT_REQUEST_LBL, UnencryptedData.PAYMENT_REQUEST_NAME, Types.MAP,

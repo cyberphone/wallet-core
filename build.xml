@@ -9,11 +9,12 @@
   <property name="enc-key" location="keys/p256privatekey.jwk"/>
   <property name="doc.file" location="doc/index.html"/>
   <property name="docgen.dir" location="docgen"/>
+  <property name="javadoc.dir" location="javadoc"/>
 
   <property name="debug"  value="on"/>
 
   <target name="help">
-    <echo message="help build doc test"/>
+    <echo message="help build doc test javadoc"/>
   </target>
 
   <target name="build">
@@ -67,6 +68,94 @@
       </classpath>
       <sysproperty key="test.keys" value="${testdata.dir}/keys"/>
     </junit>
+  </target>
+
+  <target name="javadoc">
+  
+    <!-- Create temp directory -->
+    <delete dir="${temp.dir}"/>
+    <mkdir dir="${temp.dir}"/>
+
+      <!-- Create javadoc directory -->
+    <delete dir="${javadoc.dir}"/>
+    <mkdir dir="${javadoc.dir}"/>
+
+    <!-- Copy all source files  -->
+    <copy todir="${temp.dir}">
+      <fileset dir="src"/>
+    </copy>
+
+    <!-- Make documentation but first remove the previous version -->
+    <delete includeEmptyDirs="true">
+      <fileset dir="${javadoc.dir}">
+        <include name="**/*"/>
+        <exclude name="README*"/>
+        <exclude name="LICENSE*"/>
+        <exclude name="app-notes/**/*"/>
+        <exclude name=".gitattributes*"/>
+        <exclude name=".gitattributes*"/>
+        <exclude name=".gitignore*"/>
+      </fileset>
+    </delete>
+
+    <!--  -Xdoclint:none: https://github.com/AdoptOpenJDK/openjdk-support/issues/131 -->
+    <!--             
+             overview="${temp.dir}/overview.html"
+    -->
+    <javadoc destdir="${javadoc.dir}"
+
+             author="true"
+             version="true"
+             Package="false"
+             Use="false"
+             additionalparam="--allow-script-in-comments -Xdoclint:none -notimestamp"
+             nodeprecated="true"
+             nodeprecatedlist="true"
+             noindex="true"
+             windowtitle="WebPKI.org Support">
+      <classpath>
+        <pathelement path="${temp.dir}"/>
+        <fileset dir="${webpki.lib.dir}">
+          <include name="*.jar"/>
+        </fileset>
+      </classpath>
+      <packageset dir="${temp.dir}">
+        <include name="org/**"/>
+      </packageset>
+      <link href="https://docs.oracle.com/en/java/javase/21/docs/api/"/>
+      <link href="https://cyberphone.github.io/javaapi/"/>
+      <doctitle>&lt;h3&gt;WebPKI.org Support&lt;/h3&gt;</doctitle>
+      <bottom>${doc.bottom}</bottom>
+    </javadoc>
+    <concat destfile="${javadoc.dir}/stylesheet.css" append="true">
+      <filelist dir="../openkeystore/library/" files="javadoc-extrastyles.css"/>
+    </concat>
+<!--
+    <replaceregexp file="${doc_dir}/org/webpki/cbor/package-summary.html"
+      match="\&lt;hr\&gt;\n.*\&lt;\/div\&gt;\n"
+      replace="&lt;img style='max-width:50%' width='200pt' src='doc-files/cbor-core.svg' alt='logo' title='CBOR::Core logotype'&gt;"
+      flags="g"/>
+-->
+
+    <replaceregexp file="${javadoc.dir}/stylesheet.css"
+      match="\nsup \{.*\n.*\n.*\}"
+      replace=""
+      flags="g"/>
+    <copy todir="${javadoc.dir}/resources/fonts">
+      <fileset dir="../openkeystore/library/fonts"/>
+    </copy>
+
+     
+    <!-- HTML Doc task for CSF -->
+    <!--
+    <antcall target="_java2html">
+       <param name="doc.class" value="cbor_api_demo.SignatureDemo"/>
+       <param name="doc.file" value="${javadoc.dir}/org/webpki/cbor/doc-files/signatures.html"/>
+       <param name="file.base1" value="${src_generators}/cbor_api_demo/SignatureDemo.java"/>
+       <param name="file.base2" value=""/>
+       <param name="file.base3" value=""/>
+     </antcall>
+    -->
   </target>
 
 </project>

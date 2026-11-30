@@ -4,7 +4,7 @@ import static org.webpki.wallet_core.MessageCommon.*;
 
 import org.webpki.cbor.CBORCryptoConstants;
 
-public class SignedAuthorization extends TableExecutor {
+class SignedAuthorization extends TableExecutor {
 
     static final String UNENCRYPTED_DATA_NAME    = "unencryptedData";
     static final String RESPONSE_ENCRYPTION_NAME = "responseEncryption";
@@ -17,7 +17,7 @@ public class SignedAuthorization extends TableExecutor {
     static final String AUTHZ_SIGNATURE_NAME     = "authzSignature";
 
     @Override
-    public String getTableString() {
+    String getTableString() {
         return new Table()
 
             .add(UNENCRYPTED_DATA_LBL, UNENCRYPTED_DATA_NAME, Types.MAP,

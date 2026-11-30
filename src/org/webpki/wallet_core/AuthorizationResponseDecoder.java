@@ -16,6 +16,12 @@ import org.webpki.cbor.CBORObject;
 
 import org.webpki.crypto.AsymSignatureAlgorithms;
 
+/**
+ * AuthorizationResponseDecoder.
+ * <p>
+ * This class is intended for usage by banks.
+ * </p>
+ */
 public class AuthorizationResponseDecoder extends TableExecutor {
 
     static final String CUSTOM_DATA_NAME    = "customData";
@@ -26,6 +32,13 @@ public class AuthorizationResponseDecoder extends TableExecutor {
     static final String KEY_ENCRYPTION_NAME = "keyEncryption";
 
     private Object customObject;
+
+    /**
+     * Get custom object.
+     * 
+     * Get a custom object intended for usage after the call to {@link decode} has been executed.
+     * @return the <i>optional</i> data set by {@link setCustomObject}  
+     */
     public Object getCustomObject() {
         return customObject;
     }
@@ -116,6 +129,18 @@ public class AuthorizationResponseDecoder extends TableExecutor {
         return this;
     }
 
+    /**
+     * Decode authorization data.
+     * <p>
+     * After the {@link AuthorizationResponseDecoder} has been constructed and the mandatory
+     * methods {@link #setEncryptionKeyLocator(CBORAsymKeyDecrypter.KeyLocator)} and 
+     * {@link #setCredentialRetrival(CredentialRetrival)} has been
+     * called {@link #decode(CBORObject)} is called to activate the decoding process.
+     * </p>
+     * @throws WalletException, CBORException, CryptoException
+     * @param authorizationResponse The wallet authorization. 
+     * @return The decrypted signed data.  Mainly intended for debugging and logging.
+     */
     public CBORMap decode(CBORObject authorizationResponse) {
         CBORMap decryptedData = CBORDecoder.decode(new CBORAsymKeyDecrypter(encryptionKeyLocator)
             .setTagPolicy(CBORCryptoUtils.POLICY.MANDATORY, new CBORCryptoUtils.Collector() {
@@ -240,6 +265,4 @@ public class AuthorizationResponseDecoder extends TableExecutor {
     String getAfterText() {
         return "See also ${href.authorization-processing}.";
     }
-
-    static final String ERROR_MISSING_RETRIVAL = "setCredentialRetrival() missing";
 }

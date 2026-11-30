@@ -5,7 +5,7 @@ import java.util.TreeMap;
 import org.webpki.cbor.CBORObject;
 
 
-public class Table {
+class Table {
 
     interface TableExecutor {
 

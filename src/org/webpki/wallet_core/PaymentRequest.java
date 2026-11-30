@@ -7,6 +7,10 @@ import org.webpki.cbor.CBORObject;
 import org.webpki.cbor.CBORString;
 import org.webpki.cbor.CBORTag;
 
+/**
+ * The <code>PaymentRequest</code> object holds the transaction data of a request,
+ * Transactions are authorized by the <code>Payer</code> through a signature.
+ */
 public class PaymentRequest extends MapCommon {
 
     static final String AMOUNT_NAME             = "amount";
@@ -16,6 +20,10 @@ public class PaymentRequest extends MapCommon {
     static final String NON_DIRECT_PAYMENT_NAME = "nonDirectPayment";
 
     private String commonName;
+    /**
+     * Get common name of the requester (merchant).
+     * @return Name string
+     */
     public String getCommonName() {
         return commonName;
     }

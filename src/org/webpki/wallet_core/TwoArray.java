@@ -10,6 +10,15 @@ abstract class TwoArray {
 
     CBORArray arrayObject;
 
+    /**
+     * Get the underlying <code>array</code> as CBOR.
+     * 
+     * @return {@link CBORArray}
+     */
+    public CBORArray getEncoded() {
+        return arrayObject;
+    }
+
     TwoArray(CBORObject cborObject) {
         arrayObject = new CBORArray();
         for (CBORObject element : getArray(cborObject, 2)) {
