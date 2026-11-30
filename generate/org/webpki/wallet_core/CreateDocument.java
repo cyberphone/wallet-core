@@ -85,6 +85,9 @@ public class CreateDocument {
     static final byte[] INSTANCE_KEY = HexaDecimal.decode(
         "7fdd851a3b9d2dafc5f0d00030e22b9343900cd42ede4948568a4a2ee655291a");
 
+    static final String RECEIPT_URL = "https://" + PAYEE_HOST + 
+                    "/receipts/" + PAYEE_REFERENCE_ID + ".MNloPyPahXxr43flXzufdQ";
+
     static final ContentEncryptionAlgorithms ENC_CONTENT_ALG = ContentEncryptionAlgorithms.A256GCM;
     static final KeyEncryptionAlgorithms ENC_KEY_ALG = KeyEncryptionAlgorithms.ECDH_ES_A128KW;
 
@@ -185,7 +188,39 @@ public class CreateDocument {
   
     CBORObject createAuthz() {
 
-        // Create AuthorizationRequest
+        // Create AuthorizationRequest and send it to wallet
+        AuthorizationRequestEncoder authorizationRequestEncoder = 
+            new AuthorizationRequestEncoder(
+                new PaymentRequest(PAYEE_NAME,
+                                   AMOUNT,
+                                   CYRRENCY,
+                                   PAYEE_REFERENCE_ID,
+                                   null), 
+                new String[]{ALTERNATIVE_NETWORK, SELECTED_NETWORK},
+                RECEIPT_URL);
+        CBORObject payeeRequest = authorizationRequestEncoder.encode();
+
+        // Wallet decodes request.
+        AuthorizationRequestDecoder receivedPayeeRequest =
+            new AuthorizationRequestDecoder(payeeRequest);
+
+        // Now create a signed and partiallly encrypted response.
+        AuthorizationResponseEncoder walletResponse = new AuthorizationResponseEncoder()
+            .setUnencryptedData(
+                new UnencryptedData(receivedPayeeRequest.getPaymentRequest(),
+                                    new ProviderInfo(SELECTED_NETWORK, PROVIDER),
+                                    LANGUAGE, PAYEE_HOST))
+            .setSignatureParameters(authorizationKey.getPrivate(),
+                                    AsymSignatureAlgorithms.ED25519,
+                                    authorizationKey.getPublic(), 
+                                    null);
+         walletResponse.encode();   
+
+        
+
+
+
+
 
         PaymentRequest paymentRequest = new PaymentRequest(PAYEE_NAME,
                                                            AMOUNT,
@@ -208,9 +243,7 @@ public class CreateDocument {
                 .set(SUPPORTED_NETWORKS_LBL, new CBORArray()
                     .add(new CBORString(ALTERNATIVE_NETWORK))
                     .add(new CBORString(SELECTED_NETWORK)))
-                .set(RECEIPT_URL_LBL, new CBORString(
-                    "https://" + PAYEE_HOST + 
-                    "/receipts/" + PAYEE_REFERENCE_ID + ".MNloPyPahXxr43flXzufdQ")));
+                .set(RECEIPT_URL_LBL, new CBORString(RECEIPT_URL)));
         codeTable("authz-req.txt", authorizationRequest);
 
         // Create a signed authorization response
