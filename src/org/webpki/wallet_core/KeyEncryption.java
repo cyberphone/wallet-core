@@ -47,5 +47,4 @@ public class KeyEncryption extends TableExecutor {
     String getTitle() {
         return "Key Encryption";
     }
-
 }

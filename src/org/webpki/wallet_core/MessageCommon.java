@@ -93,9 +93,15 @@ class MessageCommon {
         CBORArray array = cborObject.getArray();
         if (array.size() == 0 || expectedElements < 0 ?
                      array.size() > -expectedElements : array.size() != expectedElements) {
-            walletError("Array size out of range: %d", array.size());
+            walletError(ERROR_ARRAY_SIZE_OUT_OF_RANGE, array.size());
         }
         return array.toArray();
     }
+
+    static final String ERROR_UNEXPECTED_REQUEST_ID = 
+        "Unexpected request id: %s";
+
+    static final String ERROR_ARRAY_SIZE_OUT_OF_RANGE = 
+        "Array size out of range: %d";
 
 }

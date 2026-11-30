@@ -115,7 +115,7 @@ public class AuthorizationResponseDecoder {
             public void foundData(CBORObject object) {
                 String id = object.getTag().getCOTX().id;
                 if (!id.equals(AUTHZ_RESPONSE_ID)) {
-                    walletError("Unknown authzObjectId: %s", id);
+                    walletError(ERROR_UNEXPECTED_REQUEST_ID, id);
                 }
             }
     
@@ -173,4 +173,5 @@ public class AuthorizationResponseDecoder {
         return signedAuthorization;
     }
 
+    static final String ERROR_MISSING_RETRIVAL = "setCredentialRetrival() missing";
 }

@@ -121,9 +121,9 @@ public class TestWallet {
             CBORObject cborObject = CBORDiagnosticNotation.convert(cborText);
             AuthorizationRequestDecoder authzReq = new AuthorizationRequestDecoder(cborObject);
             assertTrue("Dec/Enc", cborObject.equals(new AuthorizationRequestEncoder(
-                authzReq.paymentRequest,
-                authzReq.supportedNetworks,
-                authzReq.optionalReceiptUrl).authorizationRequest));
+                authzReq.getPaymentRequest(),
+                authzReq.getSupportedNetworks(),
+                authzReq.getOptionalReceiptUrl()).encode()));
             assertTrue("Must not", failTextOrNull == null);
         } catch (Exception e) {
             checkException(e, failTextOrNull);
@@ -206,7 +206,7 @@ public class TestWallet {
             2: ["https://cardnetwork.com", "https://banknet2.org"],
             3: "https://spaceshop.com/receipts/20261128.00079.MNloPyPahXxr43flXzufdQ"
             }])
-            """, "Unexpected COTX id: https://cyberpho");
+            """, ERROR_UNEXPECTED_REQUEST_ID);
 
         decodeRequest("""
         1010(["https://cyberphone.github.io/saturn/areq/v1", {

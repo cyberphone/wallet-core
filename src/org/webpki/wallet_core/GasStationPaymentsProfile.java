@@ -34,5 +34,4 @@ MessageCommon.NDP_GAS_ID +
 "<div class='webpkifloat'><img src='gas-payment-ui.svg' style='padding:0;width:28em' " + 
 "class='webpkibox' title='Partial Wallet UI'></div>";
     }
-
 }

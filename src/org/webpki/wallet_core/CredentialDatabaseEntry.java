@@ -134,5 +134,4 @@ public class CredentialDatabaseEntry {
  
         return table.append("</table></div>").toString();
     }
-
 }

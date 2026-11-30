@@ -10,25 +10,31 @@ import org.webpki.cbor.CBORTag;
 
 public class AuthorizationRequestDecoder {
 
-    final PaymentRequest paymentRequest;
+    private PaymentRequest paymentRequest;
+    public PaymentRequest getPaymentRequest() {
+        return paymentRequest;
+    }
 
-    final String[] supportedNetworks;
+    private String[] supportedNetworks;
+    public String[] getSupportedNetworks() {
+        return supportedNetworks;
+    }
 
-    final String optionalReceiptUrl;
+    private String optionalReceiptUrl;
+    public String getOptionalReceiptUrl() {
+        return optionalReceiptUrl;
+    }
 
     public AuthorizationRequestDecoder(CBORObject authorizationRequest) {
         CBORTag.COTX cotx = authorizationRequest.getTag().getCOTX();
         if (!cotx.id.equals(AUTHZ_REQUEST_ID)) {
-            walletError("Unexpected COTX id: %s", cotx.id);
+            walletError(ERROR_UNEXPECTED_REQUEST_ID, cotx.id);
         }
         CBORMap cborMap = cotx.getObject().getMap();
         paymentRequest = new PaymentRequest(cborMap.get(PAYMENT_REQUEST_LBL));
         ArrayList<CBORObject> array =
             getArray(cborMap.get(SUPPORTED_NETWORKS_LBL), -MAX_SUPPORTED_NETWORKS);
         supportedNetworks = new String[array.size()];
-        if (supportedNetworks.length == 0 || supportedNetworks.length > MAX_SUPPORTED_NETWORKS) {
-            walletError("Array size out of range: %d", supportedNetworks.length);           
-        }
         for (int i = 0; i < array.size(); i++) {
             supportedNetworks[i] = getAnyString(array.get(i));
         }

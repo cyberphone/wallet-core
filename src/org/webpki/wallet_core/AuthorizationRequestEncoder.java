@@ -10,7 +10,10 @@ import org.webpki.cbor.CBORTag;
 
 public class AuthorizationRequestEncoder {
 
-    final CBORObject authorizationRequest;
+    private CBORObject authorizationRequest;
+    public CBORObject encode() {
+        return authorizationRequest;
+    }
     
     public AuthorizationRequestEncoder(PaymentRequest paymentRequest,
                                        String[] supportedNetworks,
@@ -18,8 +21,7 @@ public class AuthorizationRequestEncoder {
         CBORMap cborMap = new CBORMap();
         cborMap.set(PAYMENT_REQUEST_LBL, paymentRequest.mapObject);
         if (supportedNetworks.length == 0 || supportedNetworks.length > MAX_SUPPORTED_NETWORKS) {
-            walletError("\"supportedNetworks\" array size out of range: %d",
-                        supportedNetworks.length);
+            walletError(ERROR_ARRAY_SIZE_OUT_OF_RANGE, supportedNetworks.length);
         }
         CBORArray array = new CBORArray();
         for (String network : supportedNetworks) {
@@ -31,9 +33,5 @@ public class AuthorizationRequestEncoder {
                         new CBORString(checkString(optionalReceiptUrl, URL_PATH_PATTERN)));
         }
         authorizationRequest = new CBORTag(AUTHZ_REQUEST_ID, cborMap);
-    }
-
-    public byte[] encode() {
-        return authorizationRequest.encode();
     }
 }

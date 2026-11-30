@@ -85,5 +85,4 @@ public class ResponseEncryption extends MapCommon {
             "to provide additional information which could be needed for high-value " +
             "or &quot;suspicious&quot; transaction requests.</div>";
     }
-
 }

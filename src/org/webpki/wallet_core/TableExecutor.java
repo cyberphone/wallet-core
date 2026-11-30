@@ -13,5 +13,4 @@ abstract class TableExecutor {
     String getAfterText() {
         return null;
     }
-
 }
