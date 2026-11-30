@@ -381,9 +381,9 @@ public class CreateDocument {
         addTocEntry("Message Reference");
   
         innerCount = 1;
-        replace(new AuthorizationRequest());
+        replace(new AuthorizationRequestDecoder());
         replace(new PaymentRequest());
-        replace(new AuthorizationResponse());
+        replace(new AuthorizationResponseDecoder());
         replace(new KeyEncryption());
         replace(new UnencryptedData());
         replace(new ProviderInfo());

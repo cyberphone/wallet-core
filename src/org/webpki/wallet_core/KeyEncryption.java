@@ -13,7 +13,7 @@ public class KeyEncryption extends TableExecutor {
         return new Table()
 
             .add(CBORCryptoConstants.CXF_ALGORITHM_LBL, 
-                AuthorizationResponse.ALGORITHM_NAME, Types.INT32, 
+                AuthorizationResponseDecoder.ALGORITHM_NAME, Types.INT32, 
                 "Copy of the <kbd>" +
                 CredentialDatabaseEntry.ENC_KEY_ALG_NAME +
                 "</kbd> attribute of the selected payment credential in the " +
@@ -36,7 +36,7 @@ public class KeyEncryption extends TableExecutor {
                 "</kbd> are <i>mutually exclusive</i>.</div>")
 
             .add(CBORCryptoConstants.CEF_CIPHER_TEXT_LBL, 
-                 AuthorizationResponse.CIPHER_TEXT_NAME, 
+                 AuthorizationResponseDecoder.CIPHER_TEXT_NAME, 
                  Types.BSTR,
                 "<i>Optional</i>: Encrypted key for <i>key&nbsp;wrapping</i> algorithms.")
 

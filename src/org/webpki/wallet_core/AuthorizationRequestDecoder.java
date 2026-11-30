@@ -8,7 +8,10 @@ import org.webpki.cbor.CBORMap;
 import org.webpki.cbor.CBORObject;
 import org.webpki.cbor.CBORTag;
 
-public class AuthorizationRequestDecoder {
+public class AuthorizationRequestDecoder extends TableExecutor{
+
+    static final String SUPPORTED_NETWORKS_NAME = "supportedNetworks";
+    static final String RECEIPT_URL_NAME        = "receiptUrl";
 
     private PaymentRequest paymentRequest;
     public PaymentRequest getPaymentRequest() {
@@ -24,6 +27,8 @@ public class AuthorizationRequestDecoder {
     public String getOptionalReceiptUrl() {
         return optionalReceiptUrl;
     }
+
+    AuthorizationRequestDecoder() {}
 
     public AuthorizationRequestDecoder(CBORObject authorizationRequest) {
         CBORTag.COTX cotx = authorizationRequest.getTag().getCOTX();
@@ -41,5 +46,51 @@ public class AuthorizationRequestDecoder {
         optionalReceiptUrl = cborMap.containsKey(RECEIPT_URL_LBL) ?
             checkString(cborMap.get(RECEIPT_URL_LBL).getString(), URL_PATH_PATTERN) : null;
         authorizationRequest.checkForUnread();
+    }
+
+    @Override
+    public String getTableString() {
+        return new Table()
+
+            .add(PAYMENT_REQUEST_LBL, UnencryptedData.PAYMENT_REQUEST_NAME, Types.MAP,
+                "${href.payment-request} is the core " +
+                "<code class='entity'>Payee</code> request object.")
+
+            .add(SUPPORTED_NETWORKS_LBL, SUPPORTED_NETWORKS_NAME, Types.ARRAY,
+                "Non-empty list of payment network/method identifiers " +
+                "that the <code class='entity'>Payee</code> supports. " +
+                "Network identifiers are expressed as CBOR strings (<code>tstr</code>)." +
+                "<div style='padding-top:0.5em'>" +
+                "See also <kbd>" + ProviderInfo.NETWORK_ID_NAME + "</kbd> in the " +
+                "${href.credential-database}.</div>")
+
+            .add(RECEIPT_URL_LBL, RECEIPT_URL_NAME, Types.TSTR,
+                "<i>Optional</i>: URL to a <code class='entity'>Payee</code> " +
+                "receipt service." +
+                "<div style='padding-top:0.5em'>See also ${href.receipts}.</div>")
+
+            .getTableString();
+    }
+
+    @Override
+    String getTitle() {
+        return "Authorization Request";
+    }
+
+    @Override
+    String getBeforeText() {
+        return "An " + getTitle() + " consists of a CBOR <code>map</code> object, " +
+            "embedded by a ${href.cotx} wrapper:" +
+            "<div class='webpkifloat'><div style='padding:1em 2em'>" +
+            "<code>1010([&quot;" + MessageCommon.AUTHZ_REQUEST_ID + "&quot;,&nbsp;{<br></code>" +
+            "<div style='padding:1em 0 1em 2em'><i>CBOR map...</i></div>" +
+            "<code>}])</code>" +
+            "</div></div>";
+    }
+ 
+    @Override
+    String getAfterText() {
+        return "The " + getTitle() + " represents the primary " +
+            "<code class='entity'>Payee</code> to <code class='entity'>Wallet</code> message.";
     }
 }
