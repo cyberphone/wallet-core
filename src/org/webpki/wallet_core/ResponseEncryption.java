@@ -28,7 +28,7 @@ public class ResponseEncryption extends MapCommon {
         return algorithm;
     }
 
-    ResponseEncryption(CBORObject responseEncryption) {
+    public ResponseEncryption(CBORObject responseEncryption) {
         super(responseEncryption);
         algorithm = ContentEncryptionAlgorithms.getAlgorithmFromId(getObject(
             ALGORITHM_LBL).getInt32());

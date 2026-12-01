@@ -349,7 +349,8 @@ public class TestWallet {
                     new ProviderInfo(CreateDocument.SELECTED_NETWORK, CreateDocument.PROVIDER),
                     CreateDocument.LANGUAGE,
                     CreateDocument.PAYEE_HOST))
-                .setPlatformData(CreateDocument.PLATFORM, CreateDocument.PLATFORM_VERSION)
+                .setPlatformData(new PlatformData(CreateDocument.PLATFORM_NAME,
+                                                  CreateDocument.PLATFORM_VERSION))
                 .setEncryptionParameters(p256.getPublic(), 
                                         CreateDocument.ENC_CONTENT_ALG, 
                                         CreateDocument.ENC_KEY_ALG, null)
@@ -357,15 +358,16 @@ public class TestWallet {
                 .setAccountId(CreateDocument.PAYER_ACCOUNT);
 
             if (optionalTimeStamp != null) {
-                authorizationResponseEncoder.setTimeStamp(optionalTimeStamp);
+                authorizationResponseEncoder.setDebugTimeStamp(optionalTimeStamp);
             }
 
             if (latitude != null) {
-                authorizationResponseEncoder.setLocation(latitude, longitude);
+                authorizationResponseEncoder.setOptionalLocation(
+                    new Location(CreateDocument.LATITUDE, CreateDocument.LONGITUDE));
             }
 
             if (instanceKey != null) {
-                authorizationResponseEncoder.setInstanceKey(instanceKey);
+                authorizationResponseEncoder.setDebugInstanceKey(instanceKey);
             }
 
             if (wantwalletData) {

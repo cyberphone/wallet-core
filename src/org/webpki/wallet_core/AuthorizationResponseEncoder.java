@@ -135,15 +135,15 @@ public class AuthorizationResponseEncoder {
         return this;
     }
 
-    public AuthorizationResponseEncoder setTimeStamp(OffsetDateTime timeStamp) {
+    public AuthorizationResponseEncoder setDebugTimeStamp(OffsetDateTime timeStamp) {
         set(PARAMETERS.setTimeStamp);
         this.timeStamp = timeStamp;
         return this;
     }
 
-    public AuthorizationResponseEncoder setPlatformData(String platformName, String platformVersion) {
+    public AuthorizationResponseEncoder setPlatformData(PlatformData platformDate) {
         set(PARAMETERS.setPlatformData);
-        this.platformData = new PlatformData(platformName, platformVersion);
+        this.platformData = platformDate;
         return this;
     }
 
@@ -165,14 +165,14 @@ public class AuthorizationResponseEncoder {
         return this;
     }
 
-    public AuthorizationResponseEncoder setLocation(double latitude, double longitude) {
+    public AuthorizationResponseEncoder setOptionalLocation(Location location) {
         set(PARAMETERS.setLocation);
-        this.location = new Location(latitude, longitude);
+        this.location = location;
         return this;
     }
 
     // For debug and testing only.
-    AuthorizationResponseEncoder setInstanceKey(byte[] presetInstanceKey) {
+    AuthorizationResponseEncoder setDebugInstanceKey(byte[] presetInstanceKey) {
         this.presetInstanceKey = presetInstanceKey;
         return this;
     }

@@ -65,7 +65,7 @@ public class CreateDocument {
 
     static final String LANGUAGE = "en";
 
-    static final String PLATFORM = "Android";
+    static final String PLATFORM_NAME = "Android";
     static final String PLATFORM_VERSION = "17";
 
     static final String PROVIDER = "mybank.com";
@@ -205,16 +205,30 @@ public class CreateDocument {
             new AuthorizationRequestDecoder(payeeRequest);
 
         // Now create a signed and partiallly encrypted response.
-        AuthorizationResponseEncoder walletResponse = new AuthorizationResponseEncoder()
-            .setUnencryptedData(
-                new UnencryptedData(receivedPayeeRequest.getPaymentRequest(),
-                                    new ProviderInfo(SELECTED_NETWORK, PROVIDER),
-                                    LANGUAGE, PAYEE_HOST))
-            .setSignatureParameters(authorizationKey.getPrivate(),
-                                    AsymSignatureAlgorithms.ED25519,
-                                    authorizationKey.getPublic(), 
-                                    null);
-         walletResponse.encode();   
+        AuthorizationResponseEncoder authorizationResponseEncoder = 
+            new AuthorizationResponseEncoder()
+                .setUnencryptedData(
+                    new UnencryptedData(receivedPayeeRequest.getPaymentRequest(),
+                                        new ProviderInfo(SELECTED_NETWORK, PROVIDER),
+                                        LANGUAGE, PAYEE_HOST))
+                .setPlatformData(new PlatformData(PLATFORM_NAME, PLATFORM_VERSION))
+                .setWalletData(new WalletData(WALLET_NAME, WALLET_VERSION))
+                .setAccountId(PAYER_ACCOUNT)
+                .setSerialNumber(SERIAL_NUMBER)
+                .setOptionalLocation(new Location(LATITUDE, LONGITUDE))
+                .setDebugTimeStamp(TIME_STAMP)
+                .setDebugInstanceKey(INSTANCE_KEY)
+                .setSignatureParameters(authorizationKey.getPrivate(),
+                                        AsymSignatureAlgorithms.ED25519,
+                                        authorizationKey.getPublic(), 
+                                        null)
+                .setEncryptionParameters(encryptionKey.getPublic(), 
+                                        ENC_CONTENT_ALG,
+                                        ENC_KEY_ALG,
+                                        null);
+        CBORObject walletResponse = authorizationResponseEncoder.encode();
+
+        System.out.println("Wallet=\n" + authorizationResponseEncoder.getSignedData());
 
         
 
@@ -255,7 +269,7 @@ public class CreateDocument {
             .set(PAYEE_HOST_LBL, new CBORString(PAYEE_HOST));
 
         CBORArray platformData = new CBORArray()
-            .add(new CBORString(PLATFORM))
+            .add(new CBORString(PLATFORM_NAME))
             .add(new CBORString(PLATFORM_VERSION));
 
         CBORArray walletData = new CBORArray()
