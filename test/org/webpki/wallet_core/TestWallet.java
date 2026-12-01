@@ -330,7 +330,7 @@ public class TestWallet {
      AuthorizationResponseEncoder oneResponeEncode(
         OffsetDateTime optionalTimeStamp,
         Double latitude, Double longitude,
-        byte[] instanceKey,
+        ResponseEncryption responseEncryption,
         boolean wantwalletData
     ) {
         AuthorizationResponseEncoder authorizationResponseEncoder =
@@ -366,8 +366,8 @@ public class TestWallet {
                     new Location(CreateDocument.LATITUDE, CreateDocument.LONGITUDE));
             }
 
-            if (instanceKey != null) {
-                authorizationResponseEncoder.setDebugInstanceKey(instanceKey);
+            if (responseEncryption != null) {
+                authorizationResponseEncoder.setDebugResponseEncryption(responseEncryption);
             }
 
             if (wantwalletData) {
@@ -439,10 +439,12 @@ public class TestWallet {
 
     @Test 
     public void encodeResponseTest() {
+        ResponseEncryption responseEncryption = 
+            new ResponseEncryption(CreateDocument.ENC_CONTENT_ALG, CreateDocument.INSTANCE_KEY);
         System.out.println(oneResponeEncode(
             CreateDocument.TIME_STAMP,
             CreateDocument.LATITUDE, CreateDocument.LONGITUDE,
-            CreateDocument.INSTANCE_KEY,
+            responseEncryption,
             true   
         ).getSignedData().toString());
 
@@ -456,7 +458,7 @@ public class TestWallet {
         oneResponeEncode(
             CreateDocument.TIME_STAMP,
             null, null,
-            CreateDocument.INSTANCE_KEY,
+            responseEncryption,
             true       
         );
 
@@ -464,7 +466,7 @@ public class TestWallet {
             oneResponeEncode(
                 CreateDocument.TIME_STAMP,
                 CreateDocument.LATITUDE, CreateDocument.LONGITUDE,
-                CreateDocument.INSTANCE_KEY,
+                responseEncryption,
                 false      
             );
             fail("wallet");
@@ -476,7 +478,7 @@ public class TestWallet {
             oneResponeEncode(
                 CreateDocument.TIME_STAMP,
                 CreateDocument.LATITUDE, CreateDocument.LONGITUDE,
-                CreateDocument.INSTANCE_KEY,
+                responseEncryption,
                 true      
             ).encode();
             fail("wallet");

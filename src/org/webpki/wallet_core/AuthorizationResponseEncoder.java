@@ -89,7 +89,7 @@ public class AuthorizationResponseEncoder {
 
     private WalletData walletData;
 
-    private byte[] presetInstanceKey;
+    private ResponseEncryption responseEncryption;
 
     private Location location;
 
@@ -172,8 +172,8 @@ public class AuthorizationResponseEncoder {
     }
 
     // For debug and testing only.
-    AuthorizationResponseEncoder setDebugInstanceKey(byte[] presetInstanceKey) {
-        this.presetInstanceKey = presetInstanceKey;
+    AuthorizationResponseEncoder setDebugResponseEncryption(ResponseEncryption responseEncryption) {
+        this.responseEncryption = responseEncryption;
         return this;
     }
 
@@ -183,6 +183,11 @@ public class AuthorizationResponseEncoder {
             if (!found.contains(parameter) && parameter.mandatory) {
                 walletError(ERROR_MISSING_CALL, parameter);
             }
+        }
+        if (responseEncryption == null) {
+            responseEncryption = 
+                new ResponseEncryption(encContentAlg,
+                                       CryptoRandom.generateRandom(encContentAlg.getKeyLength()));
         }
         new CBORAsymKeySigner(authzPrivateKey, authzAlg)
             .setPublicKey(authzPublicKey)
@@ -194,10 +199,7 @@ public class AuthorizationResponseEncoder {
                                          OffsetDateTime.now() : timeStamp, false, false))
                 .set(PLATFORM_DATA_LBL, platformData.arrayObject)
                 .set(WALLET_DATA_LBL, walletData.arrayObject)
-                .set(RESPONSE_ENCRYPTION_LBL, 
-                    new ResponseEncryption(encContentAlg, presetInstanceKey == null ?
-                        CryptoRandom.generateRandom(encContentAlg.getKeyLength()) :
-                        presetInstanceKey).mapObject)
+                .set(RESPONSE_ENCRYPTION_LBL, responseEncryption.mapObject)
                 .setDynamic((wr) -> location == null ? wr : wr.set(LOCATION_LBL, location.arrayObject))
                 .set(SERIAL_NUMBER_LBL, new CBORString(serialNumber))
                 .set(ACCOUNT_ID_LBL, new CBORString(accountId)));

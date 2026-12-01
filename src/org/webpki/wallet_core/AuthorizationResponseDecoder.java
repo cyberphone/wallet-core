@@ -142,6 +142,12 @@ public class AuthorizationResponseDecoder extends TableExecutor {
      * @return The decrypted signed data.  Mainly intended for debugging and logging.
      */
     public CBORMap decode(CBORObject authorizationResponse) {
+        if (encryptionKeyLocator == null) {
+            walletError(ERROR_MISSING_CALL, "setEncryptionKeyLocator");
+        }
+        if (credentialRetrival == null) {
+            walletError(ERROR_MISSING_CALL, "setCredentialRetrival");
+        }
         CBORMap decryptedData = CBORDecoder.decode(new CBORAsymKeyDecrypter(encryptionKeyLocator)
             .setTagPolicy(CBORCryptoUtils.POLICY.MANDATORY, new CBORCryptoUtils.Collector() {
 
@@ -188,9 +194,6 @@ public class AuthorizationResponseDecoder extends TableExecutor {
         //
         // However, for credentialling schemes using inline public keys, the external
         // interface may only return the optionalPublicKey.
-        if (credentialRetrival == null) {
-            walletError(ERROR_MISSING_CALL, "setCredentialRetrival");
-        }
         new CBORAsymKeyValidator(new CBORAsymKeyValidator.KeyLocator() {
 
             @Override

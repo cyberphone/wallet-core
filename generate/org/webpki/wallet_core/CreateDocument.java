@@ -217,7 +217,7 @@ public class CreateDocument {
                 .setSerialNumber(SERIAL_NUMBER)
                 .setOptionalLocation(new Location(LATITUDE, LONGITUDE))
                 .setDebugTimeStamp(TIME_STAMP)
-                .setDebugInstanceKey(INSTANCE_KEY)
+                .setDebugResponseEncryption(new ResponseEncryption(ENC_CONTENT_ALG, INSTANCE_KEY))
                 .setSignatureParameters(authorizationKey.getPrivate(),
                                         AsymSignatureAlgorithms.ED25519,
                                         authorizationKey.getPublic(), 
@@ -229,6 +229,33 @@ public class CreateDocument {
         CBORObject walletResponse = authorizationResponseEncoder.encode();
 
         System.out.println("Wallet=\n" + authorizationResponseEncoder.getSignedData());
+
+        // Finally, the bank(relying party) decodes the wallet response.
+
+        AuthorizationResponseDecoder authorizationRequestDecoder =
+            new AuthorizationResponseDecoder();
+        authorizationRequestDecoder.setEncryptionKeyLocator(new CBORAsymKeyDecrypter.KeyLocator() {
+
+            @Override
+            public PrivateKey locate(PublicKey optionalPublicKey,
+                                     CBORObject optionalKeyId,
+                                     KeyEncryptionAlgorithms keyEncryptionAlgorithm,
+                                     ContentEncryptionAlgorithms contentEncryptionAlgorithm) {
+                // TODO Auto-generated method stub
+                throw new UnsupportedOperationException("Unimplemented method 'locate'");
+            }
+            
+        }).setCredentialRetrival(new AuthorizationResponseDecoder.CredentialRetrival() {
+
+            @Override
+            public PublicKey lookup(PublicKey optionalPublicKey,
+                                    CBORObject optionalKeyId,
+                                    AsymSignatureAlgorithms algorithm,
+                                    AuthorizationResponseDecoder authorizationResponseDecoder) {
+                throw new UnsupportedOperationException("Unimplemented method 'lookup'");
+            }
+            
+        }).decode(walletResponse);
 
         
 
