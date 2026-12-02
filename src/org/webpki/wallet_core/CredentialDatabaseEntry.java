@@ -2,17 +2,17 @@ package org.webpki.wallet_core;
 
 public class CredentialDatabaseEntry {
 
-    static final String AUTH_METHOD_NAME       = "authzMethod";
-    static final String CURRENCIES             = "currencies";
-    static final String CARD_IMAGE_NAME        = "cardImage";
-    static final String AUTHZ_KEY_HANDLE_NAME  = "authzKeyHandle";
-    static final String AUTHZ_ALG_NAME         = "authzAlg";
-    static final String AUTHZ_PUBLIC_KEY_NAME  = "authzPublicKey";
-    static final String AUTHZ_KEY_ID_NAME      = "authzKeyId";
-    static final String ENC_CONTENT_ALG_NAME   = "encContentAlg";
-    static final String ENC_KEY_ALG_NAME       = "encKeyAlg";
-    static final String ENC_PUBLIC_KEY_NAME    = "encPublicKey";
-    static final String ENC_KEY_ID_NAME        = "encKeyId";
+    public static final String AUTH_METHOD_NAME       = "authzMethod";
+    public static final String CURRENCIES             = "currencies";
+    public static final String CARD_IMAGE_NAME        = "cardImage";
+    public static final String AUTHZ_KEY_HANDLE_NAME  = "authzKeyHandle";
+    public static final String AUTHZ_ALG_NAME         = "authzAlg";
+    public static final String AUTHZ_PUBLIC_KEY_NAME  = "authzPublicKey";
+    public static final String AUTHZ_KEY_ID_NAME      = "authzKeyId";
+    public static final String ENC_CONTENT_ALG_NAME   = "encContentAlg";
+    public static final String ENC_KEY_ALG_NAME       = "encKeyAlg";
+    public static final String ENC_PUBLIC_KEY_NAME    = "encPublicKey";
+    public static final String ENC_KEY_ID_NAME        = "encKeyId";
 
     CredentialDatabaseEntry() {}
 
@@ -22,13 +22,15 @@ public class CredentialDatabaseEntry {
                     "<th style='width:100%'>Description</th></tr>");
 
     void add(String name, Types type, String description) {
-        table.append("<tr><td><kbd>")
-            .append(name)
-            .append("</kbd></td><td style='text-align:center'><code>")
-            .append(type.getHTML())
-            .append("</code></td><td>")
-            .append(description)
-        .append("</td></tr>");
+        table.append("<tr id='db.")
+             .append(name)
+             .append("'><td><kbd>")
+             .append(name)
+             .append("</kbd></td><td style='text-align:center'><code>")
+             .append(type.getHTML())
+             .append("</code></td><td>")
+             .append(description)
+             .append("</td></tr>");
     }
 
     String getHtml() {

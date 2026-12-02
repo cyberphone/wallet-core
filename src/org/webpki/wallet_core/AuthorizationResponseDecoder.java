@@ -17,10 +17,8 @@ import org.webpki.cbor.CBORObject;
 import org.webpki.crypto.AsymSignatureAlgorithms;
 
 /**
- * AuthorizationResponseDecoder.
- * <p>
- * This class is intended for usage by banks.
- * </p>
+ * <code>AuthorizationResponseDecoder</code> represents the core
+ * class for dealing with wallet authorizations in banks.
  */
 public class AuthorizationResponseDecoder extends TableExecutor {
 
@@ -100,10 +98,24 @@ public class AuthorizationResponseDecoder extends TableExecutor {
         return unencryptedData.paymentRequest;
     }
 
+    private PublicKey authzPublicKey;
+    public PublicKey getAuthzPublicKey() {
+        return authzPublicKey;
+    }
+
     public static interface CredentialRetrival {
-        public PublicKey lookup(PublicKey optionalPublicKey, 
-                                CBORObject optionalKeyId, 
-                                AsymSignatureAlgorithms algorithm,
+        /** 
+         * Lookup of <code>{@value CredentialDatabaseEntry#AUTHZ_PUBLIC_KEY_NAME}</code>.
+         * 
+         * @param optionalAuthzPublicKey
+         * @param optionalAuthzKeyId
+         * @param signatureAlgorithm
+         * @param authorizationResponseDecoder
+         * @return
+         */
+        public PublicKey lookup(PublicKey optionalAuthzPublicKey, 
+                                CBORObject optionalAuthzKeyId, 
+                                AsymSignatureAlgorithms signatureAlgorithm,
                                 AuthorizationResponseDecoder authorizationResponseDecoder);
     }
 
@@ -136,6 +148,10 @@ public class AuthorizationResponseDecoder extends TableExecutor {
      * methods {@link #setEncryptionKeyLocator(CBORAsymKeyDecrypter.KeyLocator)} and 
      * {@link #setCredentialRetrival(CredentialRetrival)} has been
      * called {@link #decode(CBORObject)} is called to activate the decoding process.
+     * </p>
+     * <p>
+     * NOTE: the <code>get*()</code> methods must not be called before
+     * {@link #decode(CBORObject)} has been invoked.
      * </p>
      * @throws WalletException, CBORException, CryptoException
      * @param authorizationResponse The wallet authorization. 
@@ -197,12 +213,18 @@ public class AuthorizationResponseDecoder extends TableExecutor {
         new CBORAsymKeyValidator(new CBORAsymKeyValidator.KeyLocator() {
 
             @Override
-            public PublicKey locate(PublicKey optionalPublicKey, 
-                                    CBORObject optionalKeyId, 
-                                    AsymSignatureAlgorithms algorithm) {
-                return credentialRetrival.lookup(optionalPublicKey, 
-                                                 optionalKeyId,
-                                                 algorithm,
+            public PublicKey locate(PublicKey optionaAuthzPublicKey, 
+                                    CBORObject optionalAuthzKeyId, 
+                                    AsymSignatureAlgorithms SignatureAlgorithm) {
+                if (optionaAuthzPublicKey ==  null ^ optionalAuthzKeyId != null) {
+                    walletError("Signed data must specify either \"%s\" or \"%s\"",
+                                CredentialDatabaseEntry.AUTHZ_PUBLIC_KEY_NAME,
+                                CredentialDatabaseEntry.AUTHZ_KEY_ID_NAME);
+                }
+                authzPublicKey = optionaAuthzPublicKey;
+                return credentialRetrival.lookup(optionaAuthzPublicKey, 
+                                                 optionalAuthzKeyId,
+                                                 SignatureAlgorithm,
                                                  authorizationResponseDecoder);
             }
         }).validate(signedAuthorization);

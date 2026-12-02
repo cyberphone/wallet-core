@@ -19,6 +19,7 @@ import org.webpki.cbor.CBORAsymKeyEncrypter;
 import org.webpki.cbor.CBORAsymKeySigner;
 import org.webpki.cbor.CBORAsymKeyValidator;
 import org.webpki.cbor.CBORBytes;
+import org.webpki.cbor.CBORCryptoConstants;
 import org.webpki.cbor.CBORCryptoUtils;
 import org.webpki.cbor.CBORDecoder;
 import org.webpki.cbor.CBORDiagnosticNotation;
@@ -225,24 +226,30 @@ public class CreateDocument {
                 .setEncryptionParameters(encryptionKey.getPublic(), 
                                         ENC_CONTENT_ALG,
                                         ENC_KEY_ALG,
-                                        null);
+                                        new CBORString("hi!"));
         CBORObject walletResponse = authorizationResponseEncoder.encode();
 
         System.out.println("Wallet=\n" + authorizationResponseEncoder.getSignedData());
 
         // Finally, the bank(relying party) decodes the wallet response.
+/* 
+        walletResponse.getTag().getCOTX().getObject().getMap()
+            .get(CBORCryptoConstants.CEF_KEY_ENCRYPTION_LBL).getMap()
+            .set(CBORCryptoConstants.CXF_KEY_ID_LBL, new CBORString("h"));
+*/
+System.out.println(walletResponse.toString());
 
-        AuthorizationResponseDecoder authorizationRequestDecoder =
+        AuthorizationResponseDecoder authorizationResponseDecoder =
             new AuthorizationResponseDecoder();
-        authorizationRequestDecoder.setEncryptionKeyLocator(new CBORAsymKeyDecrypter.KeyLocator() {
+        authorizationResponseDecoder.setEncryptionKeyLocator(
+            new CBORAsymKeyDecrypter.KeyLocator() {
 
             @Override
             public PrivateKey locate(PublicKey optionalPublicKey,
                                      CBORObject optionalKeyId,
                                      KeyEncryptionAlgorithms keyEncryptionAlgorithm,
                                      ContentEncryptionAlgorithms contentEncryptionAlgorithm) {
-                // TODO Auto-generated method stub
-                throw new UnsupportedOperationException("Unimplemented method 'locate'");
+                return encryptionKey.getPrivate();
             }
             
         }).setCredentialRetrival(new AuthorizationResponseDecoder.CredentialRetrival() {
@@ -252,12 +259,11 @@ public class CreateDocument {
                                     CBORObject optionalKeyId,
                                     AsymSignatureAlgorithms algorithm,
                                     AuthorizationResponseDecoder authorizationResponseDecoder) {
-                throw new UnsupportedOperationException("Unimplemented method 'lookup'");
+
+                return optionalPublicKey;
             }
             
         }).decode(walletResponse);
-
-        
 
 
 
