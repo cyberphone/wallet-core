@@ -105,11 +105,12 @@ public class AuthorizationResponseDecoder extends TableExecutor {
 
     public static interface CredentialRetrival {
         /** 
-         * Lookup of <code>{@value CredentialDatabaseEntry#AUTHZ_PUBLIC_KEY_NAME}</code>.
+         * Lookup of credential data needed for valdating 
+         * the authorization.
          * 
-         * @param optionalAuthzPublicKey
+         * @param optionalAuthzPublicKey  Defined 
          * @param optionalAuthzKeyId
-         * @param signatureAlgorithm
+         * @param authzAlg
          * @param authorizationResponseDecoder
          * @return
          */

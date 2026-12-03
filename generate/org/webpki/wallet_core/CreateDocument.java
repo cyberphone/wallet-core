@@ -13,24 +13,13 @@ import java.time.OffsetDateTime;
 
 import java.util.ArrayList;
 
-import org.webpki.cbor.CBORArray;
 import org.webpki.cbor.CBORAsymKeyDecrypter;
-import org.webpki.cbor.CBORAsymKeyEncrypter;
-import org.webpki.cbor.CBORAsymKeySigner;
 import org.webpki.cbor.CBORAsymKeyValidator;
-import org.webpki.cbor.CBORBytes;
-import org.webpki.cbor.CBORCryptoConstants;
-import org.webpki.cbor.CBORCryptoUtils;
-import org.webpki.cbor.CBORDecoder;
 import org.webpki.cbor.CBORDiagnosticNotation;
-import org.webpki.cbor.CBORFloat;
-import org.webpki.cbor.CBORInt;
 import org.webpki.cbor.CBORKeyPair;
 import org.webpki.cbor.CBORMap;
 import org.webpki.cbor.CBORObject;
 import org.webpki.cbor.CBORString;
-import org.webpki.cbor.CBORTag;
-import org.webpki.cbor.CBORUtil;
 
 import org.webpki.crypto.AsymSignatureAlgorithms;
 import org.webpki.crypto.ContentEncryptionAlgorithms;
@@ -42,6 +31,7 @@ import org.webpki.json.JSONObjectReader;
 import org.webpki.json.JSONParser;
 
 import org.webpki.util.HexaDecimal;
+
 import org.webpki.util.IO;
 import org.webpki.util.UTF8;
 
@@ -53,7 +43,7 @@ public class CreateDocument {
 
     static final String PAYEE_HOST = "spaceshop.com";
 
-    static final OffsetDateTime TIME_STAMP = OffsetDateTime.parse("2026-11-28T13:28:02+01:00");
+    static final OffsetDateTime TIME_STAMP = OffsetDateTime.parse("2026-12-03T13:29:02+01:00");
 
     static final String PAYER_ACCOUNT = "FR7630002111110020050014382";
 
@@ -62,7 +52,7 @@ public class CreateDocument {
     static final String PAYEE_NAME = "Space Shop";
     static final String AMOUNT = "600.00";
     static final String CYRRENCY = "EUR";
-    static final String PAYEE_REFERENCE_ID = "20261128.00079";
+    static final String PAYEE_REFERENCE_ID = "20261203.00079";
 
     static final String LANGUAGE = "en";
 
@@ -186,10 +176,14 @@ public class CreateDocument {
     void codeTable(String holder, CBORObject object) {
         codeTable(holder, htmlize(object.toString()));
     }
-  
+
+    // Generating sample data using the actual API.
+
     CBORObject createAuthz() {
 
-        // Create AuthorizationRequest and send it to wallet
+        //==============================================================//
+        // Merchant creates AuthorizationRequest and sends it to wallet //
+        //==============================================================//
         AuthorizationRequestEncoder authorizationRequestEncoder = 
             new AuthorizationRequestEncoder(
                 new PaymentRequest(PAYEE_NAME,
@@ -199,13 +193,15 @@ public class CreateDocument {
                                    null), 
                 new String[]{ALTERNATIVE_NETWORK, SELECTED_NETWORK},
                 RECEIPT_URL);
-        CBORObject payeeRequest = authorizationRequestEncoder.encode();
+        CBORObject authorizationRequest = authorizationRequestEncoder.encode();
 
-        // Wallet decodes request.
+        codeTable("authz-req.txt", authorizationRequest);
+
+        //=======================================================//
+        // Wallet decodes request and returns it to the Merchant //
+        //=======================================================//
         AuthorizationRequestDecoder receivedPayeeRequest =
-            new AuthorizationRequestDecoder(payeeRequest);
-
-        // Now create a signed and partiallly encrypted response.
+            new AuthorizationRequestDecoder(authorizationRequest);
         AuthorizationResponseEncoder authorizationResponseEncoder = 
             new AuthorizationResponseEncoder()
                 .setUnencryptedData(
@@ -226,22 +222,19 @@ public class CreateDocument {
                 .setEncryptionParameters(encryptionKey.getPublic(), 
                                         ENC_CONTENT_ALG,
                                         ENC_KEY_ALG,
-                                        new CBORString("hi!"));
-        CBORObject walletResponse = authorizationResponseEncoder.encode();
+                                        null);
+        return authorizationResponseEncoder.encode();
 
-        System.out.println("Wallet=\n" + authorizationResponseEncoder.getSignedData());
+    }
 
-        // Finally, the bank(relying party) decodes the wallet response.
-/* 
-        walletResponse.getTag().getCOTX().getObject().getMap()
-            .get(CBORCryptoConstants.CEF_KEY_ENCRYPTION_LBL).getMap()
-            .set(CBORCryptoConstants.CXF_KEY_ID_LBL, new CBORString("h"));
-*/
-System.out.println(walletResponse.toString());
+    //==============================================================//
+    // Finally, the bank(relying party) decodes the wallet response //
+    //==============================================================//
+    CBORObject issuerDecrypt(CBORObject authorizationResponse, boolean update) {
 
         AuthorizationResponseDecoder authorizationResponseDecoder =
             new AuthorizationResponseDecoder();
-        authorizationResponseDecoder.setEncryptionKeyLocator(
+        CBORMap authorizationSignature = authorizationResponseDecoder.setEncryptionKeyLocator(
             new CBORAsymKeyDecrypter.KeyLocator() {
 
             @Override
@@ -263,145 +256,16 @@ System.out.println(walletResponse.toString());
                 return optionalPublicKey;
             }
             
-        }).decode(walletResponse);
-
-
-
-
-
-        PaymentRequest paymentRequest = new PaymentRequest(PAYEE_NAME,
-                                                           AMOUNT,
-                                                           CYRRENCY,
-                                                           PAYEE_REFERENCE_ID,
-                                                           null);
-        
-
-        CBORMap providerInfo = new CBORMap()
-            .set(NETWORK_ID_LBL, new CBORString(SELECTED_NETWORK))
-            .set(PROVIDER_INFO_LBL, new CBORString(PROVIDER));
-
-        CBORMap responseEncryption = new CBORMap()
-            .set(ALGORITHM_LBL, new CBORInt(ENC_CONTENT_ALG.getCoseAlgorithmId()))
-            .set(INSTANCE_KEY_LBL, new CBORBytes(INSTANCE_KEY));
-
-        CBORTag authorizationRequest = new CBORTag(MessageCommon.AUTHZ_REQUEST_ID,
-            new CBORMap()
-                .set(PAYMENT_REQUEST_LBL, paymentRequest.mapObject)
-                .set(SUPPORTED_NETWORKS_LBL, new CBORArray()
-                    .add(new CBORString(ALTERNATIVE_NETWORK))
-                    .add(new CBORString(SELECTED_NETWORK)))
-                .set(RECEIPT_URL_LBL, new CBORString(RECEIPT_URL)));
-        codeTable("authz-req.txt", authorizationRequest);
-
-        // Create a signed authorization response
-
-        CBORMap unencryptedData = new CBORMap()
-            .set(PAYMENT_REQUEST_LBL, paymentRequest.mapObject)
-            .set(PROVIDER_INFO_LBL, providerInfo)
-            .set(LANGUAGE_LBL, new CBORString(LANGUAGE))
-            .set(PAYEE_HOST_LBL, new CBORString(PAYEE_HOST));
-
-        CBORArray platformData = new CBORArray()
-            .add(new CBORString(PLATFORM_NAME))
-            .add(new CBORString(PLATFORM_VERSION));
-
-        CBORArray walletData = new CBORArray()
-            .add(new CBORString(WALLET_NAME))
-            .add(new CBORString(WALLET_VERSION));
-        
-        CBORArray location = new CBORArray()
-            .add(new CBORFloat(LATITUDE))
-            .add(new CBORFloat(LONGITUDE));
-
-
-        CBORMap signedAuthorization = new CBORAsymKeySigner(authorizationKey.getPrivate())
-            .setPublicKey(authorizationKey.getPublic())
-            .sign(new CBORMap()
-                .set(UNENCRYPTED_DATA_LBL, unencryptedData)
-                .set(RESPONSE_ENCRYPTION_LBL, responseEncryption)
-                .set(ACCOUNT_ID_LBL, new CBORString(PAYER_ACCOUNT))
-                .set(SERIAL_NUMBER_LBL, new CBORString(SERIAL_NUMBER))
-                .set(TIME_STAMP_LBL, CBORUtil.createDateTime(TIME_STAMP, false, false))
-                .set(PLATFORM_DATA_LBL, platformData)
-                .set(LOCATION_LBL, location)
-                .set(WALLET_DATA_LBL, walletData)).getMap();
-
-        codeTable("signed-authz.txt", signedAuthorization);
-
-        // Create the actual (encrypted) AuthorizationResponse
-
-        signedAuthorization.remove(UNENCRYPTED_DATA_LBL);
-
-        byte[] cbor = new CBORAsymKeyEncrypter(encryptionKey.getPublic(), 
-                                               ENC_KEY_ALG,
-                                               ENC_CONTENT_ALG)
-            .setCustomDataIntercepter(new CBORCryptoUtils.Intercepter() {
-                @Override
-                public CBORObject getData() {
-                    return unencryptedData;
-                }    
-            })
-            .setPublicKeyOption(true)
-            .encrypt(signedAuthorization.encode(), new CBORTag(AUTHZ_RESPONSE_ID, new CBORMap()))
-            .encode();
-        return CBORDecoder.decode(cbor);
-    }
-
-    CBORObject issuerDecrypt(CBORObject authorizationResponse, boolean update) {
-        CBORObject unencryptedData[] = new CBORObject[1];
-
-        CBORMap decryptedData = CBORDecoder.decode(new CBORAsymKeyDecrypter(
-            new CBORAsymKeyDecrypter.KeyLocator() {
-
-            @Override
-            public PrivateKey locate(PublicKey optionalPublicKey,
-                                     CBORObject optionalKeyId,
-                                     KeyEncryptionAlgorithms keyEncryptionAlgorithm,
-                                     ContentEncryptionAlgorithms contentEncryptionAlgorithm) {
-                // Simplistic key data base...
-                if (!encryptionKey.getPublic().equals(optionalPublicKey)) {
-                    throw new CryptoException("pubkey mismatch");
-                }
-                if (keyEncryptionAlgorithm != ENC_KEY_ALG || 
-                    contentEncryptionAlgorithm != ENC_CONTENT_ALG) {
-                    throw new CryptoException("alg mismatch");
-                }
-                return encryptionKey.getPrivate();
-            }
-
-        }).setTagPolicy(CBORCryptoUtils.POLICY.MANDATORY, new CBORCryptoUtils.Collector() {
-
-            @Override
-            public void foundData(CBORObject object) {
-                String id = object.getTag().getCOTX().id;
-                if (!id.equals(AUTHZ_RESPONSE_ID)) {
-                    throw new CryptoException("Unknown authzObjectId:" + id);
-                }
-            }
-    
-        }).setCustomDataPolicy(CBORCryptoUtils.POLICY.MANDATORY, new CBORCryptoUtils.Collector() {
-
-            @Override
-            public void foundData(CBORObject customData) {
-                // Creative reuse of label 0 saves 2 bytes.
-                unencryptedData[0] = customData;
-            }
-                                
-        }).decrypt(authorizationResponse)).getMap();
-        if (update) {
-            codeTable("unencrypted-data.txt", unencryptedData[0]);
-        }
-
-        // Restore signed message
+        }).decode(authorizationResponse);
 
         if (update) {
-            codeTable("restored.txt", decryptedData);
+            codeTable("signed-authz.txt", authorizationSignature);
+            CBORMap copy = authorizationSignature.clone().getMap();
+            codeTable("unencrypted-data.txt", copy.remove(UNENCRYPTED_DATA_LBL));
+            codeTable("restored.txt", copy);
         }
 
-        // It helps having a potent CBOR implementation...
-        
-        return new CBORMap().set(UNENCRYPTED_DATA_LBL, 
-                                 unencryptedData[0]).merge(decryptedData);
+        return authorizationSignature;
     }
 
     CBORObject verifyAuthz(CBORObject authorizationResponse, boolean update) {
@@ -496,12 +360,6 @@ System.out.println(walletResponse.toString());
 
         CBORObject authz = createAuthz();
 
-/* test verifying that the unencrypted data is protected by AEAD
-        authz.getTag().getTaggedObject().getArray().get(1).getMap()
-            .get(org.webpki.cbor.CBORCryptoConstants.CUSTOM_DATA_LABEL).getMap()
-            .get(PAYMENT_REQUEST_LABEL).getMap()
-            .remove(ACCOUNT_ID_LABEL);
-*/
         // To avoid updating index.html each time we run the doc builder
         // we keep a reference to a previous build.
         String refFile = docgenDirectory + AUTH_RESP_FILE;
@@ -558,7 +416,7 @@ System.out.println(walletResponse.toString());
         int macroPosition = template.indexOf("${");
         if (macroPosition > 0) {
             throw new RuntimeException("unresolved macro: " + 
-                template.substring(macroPosition, macroPosition + 20));
+                template.substring(macroPosition, template.indexOf('}', macroPosition) + 1));
         }
  
         IO.writeFile(documentFileName, template);
