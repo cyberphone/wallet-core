@@ -140,7 +140,9 @@
  <a href="https://cyberphone.github.io/javaapi/org/webpki/crypto/AsymSignatureAlgorithms.html" title="class or interface in org.webpki.crypto" class="external-link">AsymSignatureAlgorithms</a>&nbsp;authzAlg,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/PublicKey.html" title="class or interface in java.security" class="external-link">PublicKey</a>&nbsp;authzPublicKey,
  <a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORObject.html" title="class or interface in org.webpki.cbor" class="external-link">CBORObject</a>&nbsp;optionalAuthzKeyId)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Set authorization parameters.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="AuthorizationResponseEncoder.html" title="class in org.webpki.wallet_core">AuthorizationResponseEncoder</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setUnencryptedData(org.webpki.wallet_core.UnencryptedData)" class="member-name-link">setUnencryptedData</a><wbr>(<a href="UnencryptedData.html" title="class in org.webpki.wallet_core">UnencryptedData</a>&nbsp;unencryptedData)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
@@ -197,6 +199,12 @@
  <a href="https://cyberphone.github.io/javaapi/org/webpki/crypto/AsymSignatureAlgorithms.html" title="class or interface in org.webpki.crypto" class="external-link">AsymSignatureAlgorithms</a>&nbsp;authzAlg,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/PublicKey.html" title="class or interface in java.security" class="external-link">PublicKey</a>&nbsp;authzPublicKey,
  <a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORObject.html" title="class or interface in org.webpki.cbor" class="external-link">CBORObject</a>&nbsp;optionalAuthzKeyId)</span></div>
+<div class="block">Set authorization parameters.
+ <p>
+ This <i>mandatory</i> method must be called <i>before</i> calling <a href="#encode()"><code>encode()</code></a>.
+ </p>
+ If <a href='../../../../doc/index.html#credentialdatabaseentry.authzkeyid'><code>authzKeyId</code></a> is defined, the signature object will
+ not contain any <a href='../../../../doc/index.html#credentialdatabaseentry.authzpublickey'><code>authzPublicKey</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>authzPrivateKey</code> - See: <a href='../../../../doc/index.html#credentialdatabaseentry.authzkeyhandle'><code>authzKeyHandle</code></a></dd>

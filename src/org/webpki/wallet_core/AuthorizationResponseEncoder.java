@@ -103,14 +103,18 @@ public class AuthorizationResponseEncoder {
     }
 
     /**
-     * 
+     * Set authorization parameters.
+     * <p>
+     * This <i>mandatory</i> method must be called <i>before</i> calling {@link #encode()}.
+     * </p>
+     * If ${CredentialDatabaseEntry.AUTHZ_KEY_ID_NAME} is defined, the signature object will
+     * not contain any ${CredentialDatabaseEntry.AUTHZ_PUBLIC_KEY_NAME}.
      * @param authzPrivateKey See: ${CredentialDatabaseEntry.AUTHZ_KEY_HANDLE_NAME}
      * @param authzAlg See: ${CredentialDatabaseEntry.AUTHZ_ALG_NAME}
      * @param authzPublicKey See: ${CredentialDatabaseEntry.AUTHZ_PUBLIC_KEY_NAME}
      * @param optionalAuthzKeyId See: ${CredentialDatabaseEntry.AUTHZ_KEY_ID_NAME}
      * @return <code>this</code>
      */
-
     public AuthorizationResponseEncoder setSignatureParameters(PrivateKey authzPrivateKey,
                                                                AsymSignatureAlgorithms authzAlg,
                                                                PublicKey authzPublicKey,

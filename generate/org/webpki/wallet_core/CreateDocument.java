@@ -320,8 +320,11 @@ public class CreateDocument {
                     System.out.println((String)(field.get(null)));
                     String test = "${" + clazz.getSimpleName() +
                         "." + field.getName() + "}";
-                    int pos = template.indexOf(test);
-                    if (pos > 0) {
+                    while (true) {
+                        int pos = template.indexOf(test);
+                        if (pos < 0) {
+                            break;
+                        }
                         String name = (String) field.get(null);
                         System.out.println(template.substring(pos, pos + test.length()));
                         template = template.substring(0, pos) + 
