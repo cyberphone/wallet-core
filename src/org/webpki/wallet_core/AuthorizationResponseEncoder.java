@@ -104,11 +104,11 @@ public class AuthorizationResponseEncoder {
 
     /**
      * 
-     * @param authzPrivateKey
-     * @param authzAlg
-     * @param authzPublicKey See: <a href='../../../../doc/index.html#cred-db.authzpublickey' class='webpkilink'>authzPublicKey</a>
-     * @param optionalAuthzKeyId
-     * @return
+     * @param authzPrivateKey See: ${CredentialDatabaseEntry.AUTHZ_KEY_HANDLE_NAME}
+     * @param authzAlg See: ${CredentialDatabaseEntry.AUTHZ_ALG_NAME}
+     * @param authzPublicKey See: ${CredentialDatabaseEntry.AUTHZ_PUBLIC_KEY_NAME}
+     * @param optionalAuthzKeyId See: ${CredentialDatabaseEntry.AUTHZ_KEY_ID_NAME}
+     * @return <code>this</code>
      */
 
     public AuthorizationResponseEncoder setSignatureParameters(PrivateKey authzPrivateKey,

@@ -2,7 +2,7 @@ package org.webpki.wallet_core;
 
 public class CredentialDatabaseEntry {
 
-    public static final String AUTH_METHOD_NAME       = "authzMethod";
+    public static final String AUTHZ_METHOD_NAME      = "authzMethod";
     public static final String CURRENCIES             = "currencies";
     public static final String CARD_IMAGE_NAME        = "cardImage";
     public static final String AUTHZ_KEY_HANDLE_NAME  = "authzKeyHandle";
@@ -22,7 +22,7 @@ public class CredentialDatabaseEntry {
                     "<th style='width:100%'>Description</th></tr>");
 
     void add(String name, Types type, String description) {
-        table.append("<tr id='cred-db.")
+        table.append("<tr id='credentialdatabaseentry.")
              .append(name.toLowerCase())
              .append("'><td><kbd>")
              .append(name)
@@ -35,7 +35,7 @@ public class CredentialDatabaseEntry {
 
     String getHtml() {
 
-        add(AUTH_METHOD_NAME, Types.TSTR,
+        add(AUTHZ_METHOD_NAME, Types.TSTR,
             "Each credential is associated with a specific ${href.authorization-response} object " +
             "and method.  This specification covers: " +
             "<code style='white-space:nowrap'>" + MessageCommon.AUTHZ_RESPONSE_ID + "</code>.");

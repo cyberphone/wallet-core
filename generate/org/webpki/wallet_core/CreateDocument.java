@@ -4,7 +4,7 @@ import static org.webpki.wallet_core.MessageCommon.*;
 
 import java.io.File;
 import java.io.IOException;
-
+import java.lang.reflect.Field;
 import java.security.KeyPair;
 import java.security.PrivateKey;
 import java.security.PublicKey;
@@ -300,13 +300,56 @@ public class CreateDocument {
         return retVal;
     }
 
+    void oneJdocFile(String baseFileName, Object object) {
+    // <a href='../../../../doc/index.html#cred-db.authzpublickey' class='webpkilink'>authzPublicKey</a>
+        String documentFileName = updateJavaDoc + baseFileName + ".html";
+        template = UTF8.decode(IO.readFile(documentFileName));
+ /*
+        for (int pos = 0; (pos = template.indexOf("${")) > 0; ) {
+            int last = template.indexOf('}', pos);
+            if (pos > last) walletError("fuk");
+            template = template.substring(0, pos) + 
+                "<a href='../../../../doc/index.html#" +  + template.substring(++last);
+  */
+        Class<?> clazz = object.getClass();
+        System.out.println(clazz.getSimpleName());
+        for (Field field : clazz.getDeclaredFields()) {
+            if (field.getModifiers() == 25) {
+                System.out.println(field.getName());
+                try {
+                    System.out.println((String)(field.get(null)));
+                    String test = "${" + clazz.getSimpleName() +
+                        "." + field.getName() + "}";
+                    int pos = template.indexOf(test);
+                    if (pos > 0) {
+                        String name = (String) field.get(null);
+                        System.out.println(template.substring(pos, pos + test.length()));
+                        template = template.substring(0, pos) + 
+                            "<a href='../../../../doc/index.html#" + 
+                            clazz.getSimpleName().toLowerCase() +
+                            "." + name.toLowerCase() + "'><code>" + 
+                            name + "</code></a>" + template.substring(pos + test.length());
+
+                    }
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+        IO.writeFile(documentFileName, template);    
+    }
+
+    void updateLinks(Object object) {
+        oneJdocFile("AuthorizationResponseEncoder", object);
+    }
+
     CreateDocument(String templateFileName, 
                    String documentFileName,
                    String docgenDir,
                    String authKeyFile,
                    String encKeyFile,
-                   String updateJDoc) {
-        updateJavaDoc = updateJDoc.length() == 1 ? null : updateJDoc;
+                   String updjd) {
+        updateJavaDoc = updjd.length() == 1 ? null : updjd + File.separator;
         docgenDirectory = docgenDir + File.separator;
         template = UTF8.decode(IO.readFile(docgenDirectory + templateFileName));
         authorizationKey = getKeyPair("authorization-key", authKeyFile);
@@ -423,6 +466,12 @@ public class CreateDocument {
         }
  
         IO.writeFile(documentFileName, template);
+
+        if (updateJavaDoc == null) {
+            return;
+        }
+        System.out.println(updateJavaDoc);
+        updateLinks(new CredentialDatabaseEntry());
     }
   
     public static void main(String[] args) {

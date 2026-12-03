@@ -36,7 +36,7 @@
   </target>
 
   <target name="basedoc">
-    <condition property="javadoc" value="${javadoc.dir}" else=".">
+    <condition property="javadoc" value="${javadoc.dir}/org/webpki/wallet_core" else=".">
       <isset property="full"/>
     </condition>
     <antcall target="build"/>
