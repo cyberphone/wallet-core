@@ -116,7 +116,7 @@ public class AuthorizationResponseDecoder extends TableExecutor {
          */
         public PublicKey lookup(PublicKey optionalAuthzPublicKey, 
                                 CBORObject optionalAuthzKeyId, 
-                                AsymSignatureAlgorithms signatureAlgorithm,
+                                AsymSignatureAlgorithms authzAlg,
                                 AuthorizationResponseDecoder authorizationResponseDecoder);
     }
 

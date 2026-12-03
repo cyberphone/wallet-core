@@ -102,6 +102,15 @@ public class AuthorizationResponseEncoder {
         return this;
     }
 
+    /**
+     * 
+     * @param authzPrivateKey
+     * @param authzAlg
+     * @param authzPublicKey See: <a href='../../../../doc/index.html#cred-db.authzpublickey' class='webpkilink'>authzPublicKey</a>
+     * @param optionalAuthzKeyId
+     * @return
+     */
+
     public AuthorizationResponseEncoder setSignatureParameters(PrivateKey authzPrivateKey,
                                                                AsymSignatureAlgorithms authzAlg,
                                                                PublicKey authzPublicKey,

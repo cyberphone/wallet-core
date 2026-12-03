@@ -22,8 +22,8 @@ public class CredentialDatabaseEntry {
                     "<th style='width:100%'>Description</th></tr>");
 
     void add(String name, Types type, String description) {
-        table.append("<tr id='db.")
-             .append(name)
+        table.append("<tr id='cred-db.")
+             .append(name.toLowerCase())
              .append("'><td><kbd>")
              .append(name)
              .append("</kbd></td><td style='text-align:center'><code>")
