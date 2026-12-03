@@ -89,6 +89,8 @@ public class CreateDocument {
     String template;
     String docgenDirectory;
 
+    String updateJavaDoc;
+
     int outerCount = 0;
     int innerCount = 0;
 
@@ -302,7 +304,9 @@ public class CreateDocument {
                    String documentFileName,
                    String docgenDir,
                    String authKeyFile,
-                   String encKeyFile) {
+                   String encKeyFile,
+                   String updateJDoc) {
+        updateJavaDoc = updateJDoc.length() == 1 ? null : updateJDoc;
         docgenDirectory = docgenDir + File.separator;
         template = UTF8.decode(IO.readFile(docgenDirectory + templateFileName));
         authorizationKey = getKeyPair("authorization-key", authKeyFile);
@@ -422,6 +426,6 @@ public class CreateDocument {
     }
   
     public static void main(String[] args) {
-        new CreateDocument(args[0], args[1], args[2], args[3], args[4]);
+        new CreateDocument(args[0], args[1], args[2], args[3], args[4], args[5]);
     }
 }

@@ -36,6 +36,9 @@
   </target>
 
   <target name="basedoc">
+    <condition property="javadoc" value="${javadoc.dir}" else=".">
+      <isset property="full"/>
+    </condition>
     <antcall target="build"/>
     <java fork="yes"
       classname="org.webpki.wallet_core.CreateDocument"
@@ -46,7 +49,7 @@
           <include name="*.jar"/>
         </fileset>
       </classpath>
-      <arg line="document-template.html ${doc.file} ${docgen.dir} ${authz-key} ${enc-key}"/>
+      <arg line="document-template.html ${doc.file} ${docgen.dir} ${authz-key} ${enc-key} ${javadoc}"/>
     </java>
     <delete dir="${temp.dir}"/>
   </target>
@@ -156,7 +159,9 @@
      </antcall>
     -->
 
-    <antcall target="basedoc"/>
+    <antcall target="basedoc">
+      <param name="full" value="true"/>
+    </antcall>
 
   </target>
 
