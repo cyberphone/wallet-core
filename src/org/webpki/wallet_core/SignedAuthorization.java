@@ -33,8 +33,8 @@ class SignedAuthorization extends TableExecutor {
                 CreateDocument.COPY_ATTRIBUTE)
 
             .add(TIME_STAMP_LBL, TIME_STAMP_NAME, Types.TSTR,
-                "ISO date-time string [${href.rfc3339}] " +
-                "using UTC (T) or local time (Z) format." +
+                "ISO date-time string according to [${href.rfc3339}] " +
+                "using UTC (Z) or local time (with offset <code>&#xb1;hh:mm</code>)." +
                 "<div style='padding-top:0.5em'>" +
                 "The purpose of the <kbd>" + TIME_STAMP_NAME + "</kbd> attribute is to provide " +
                 "a means for an <code class='entity'>Issuer</code> to verify " +

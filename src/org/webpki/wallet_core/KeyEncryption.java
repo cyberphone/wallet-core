@@ -15,7 +15,7 @@ public class KeyEncryption extends TableExecutor {
             .add(CBORCryptoConstants.CXF_ALGORITHM_LBL, 
                 AuthorizationResponseDecoder.ALGORITHM_NAME, Types.INT32, 
                 "Copy of the <kbd>" +
-                CredentialDatabaseEntry.ENC_KEY_ALG_NAME +
+                CredentialDatabase.ENC_KEY_ALG_NAME +
                 "</kbd> attribute of the selected payment credential in the " +
                 "${href.credential-database}.")
 
@@ -23,12 +23,12 @@ public class KeyEncryption extends TableExecutor {
                 "Ephemeral ECDH public key.")
 
             .add(CBORCryptoConstants.CXF_KEY_ID_LBL, KEY_ID_NAME, Types.ANY,
-                "<i>Optional</i>: Copy of the <kbd>" + CredentialDatabaseEntry.ENC_KEY_ID_NAME +
+                "<i>Optional</i>: Copy of the <kbd>" + CredentialDatabase.ENC_KEY_ID_NAME +
                 "</kbd> attribute of the selected payment credential in the " +
                 "${href.credential-database}.")
 
             .add(CBORCryptoConstants.CXF_PUBLIC_KEY_LBL, PUBLIC_KEY_NAME, Types.MAP,
-                "<i>Optional</i>: Copy of the <kbd>" + CredentialDatabaseEntry.ENC_PUBLIC_KEY_NAME +
+                "<i>Optional</i>: Copy of the <kbd>" + CredentialDatabase.ENC_PUBLIC_KEY_NAME +
                 "</kbd> object of the selected payment credential in the " +
                 "${href.credential-database}." +
                 "<div style='padding-top:0.5em'>" +

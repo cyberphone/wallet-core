@@ -213,7 +213,7 @@ public class CreateDocument {
                 .setWalletData(new WalletData(WALLET_NAME, WALLET_VERSION))
                 .setAccountId(PAYER_ACCOUNT)
                 .setSerialNumber(SERIAL_NUMBER)
-                .setOptionalLocation(new Location(LATITUDE, LONGITUDE))
+                .setLocation(new Location(LATITUDE, LONGITUDE))
                 .setDebugTimeStamp(TIME_STAMP)
                 .setDebugResponseEncryption(new ResponseEncryption(ENC_CONTENT_ALG, INSTANCE_KEY))
                 .setSignatureParameters(authorizationKey.getPrivate(),
@@ -386,7 +386,7 @@ public class CreateDocument {
         innerCount = 0;
         addTocEntry("Credential Database");
         updateTemplate("credential-database-entry", 
-                       new CredentialDatabaseEntry().getHtml());
+                       new CredentialDatabase().getHtml());
         addTocEntry("Credential Enrollment");
         addTocEntry("Authorization Processing");
 
@@ -474,7 +474,7 @@ public class CreateDocument {
             return;
         }
         System.out.println(updateJavaDoc);
-        updateLinks(new CredentialDatabaseEntry());
+        updateLinks(new CredentialDatabase());
     }
   
     public static void main(String[] args) {

@@ -49,7 +49,7 @@ public class ResponseEncryption extends MapCommon {
         return new Table()
             .add(ALGORITHM_LBL, ALGORITHM_NAME, Types.INT32,
                 "Copy of the <kbd>" +
-                CredentialDatabaseEntry.ENC_CONTENT_ALG_NAME +
+                CredentialDatabase.ENC_CONTENT_ALG_NAME +
                 "</kbd> attribute of the selected payment credential in the " +
                 "${href.credential-database}.")
 

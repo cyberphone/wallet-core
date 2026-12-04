@@ -1,6 +1,6 @@
 package org.webpki.wallet_core;
 
-public class CredentialDatabaseEntry {
+public class CredentialDatabase {
 
     public static final String AUTHZ_METHOD_NAME      = "authzMethod";
     public static final String CURRENCIES             = "currencies";
@@ -14,7 +14,7 @@ public class CredentialDatabaseEntry {
     public static final String ENC_PUBLIC_KEY_NAME    = "encPublicKey";
     public static final String ENC_KEY_ID_NAME        = "encKeyId";
 
-    CredentialDatabaseEntry() {}
+    CredentialDatabase() {}
 
     StringBuilder table = new StringBuilder("<div class='webpkifloat'>" +
              "<table class='webpkitable' style='width:52em'>" +
@@ -22,7 +22,7 @@ public class CredentialDatabaseEntry {
                     "<th style='width:100%'>Description</th></tr>");
 
     void add(String name, Types type, String description) {
-        table.append("<tr id='credentialdatabaseentry.")
+        table.append("<tr id='credentialdatabase.")
              .append(name.toLowerCase())
              .append("'><td><kbd>")
              .append(name)

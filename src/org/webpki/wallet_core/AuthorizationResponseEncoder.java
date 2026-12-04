@@ -25,6 +25,10 @@ import org.webpki.crypto.ContentEncryptionAlgorithms;
 import org.webpki.crypto.KeyEncryptionAlgorithms;
 import org.webpki.crypto.CryptoRandom;
 
+/**
+ * The <code>AuthorizationResponseEncoder</code> class is used by the
+ * wallet for creating a Payer authorization object
+ */
 public class AuthorizationResponseEncoder {
 
     enum PARAMETERS {
@@ -58,7 +62,15 @@ public class AuthorizationResponseEncoder {
     private CBORMap map = new CBORMap();
 
     private CBORMap signedData;
+
+    /**
+     * Get unencrypted signature object.
+     * @return 
+     */
     public CBORMap getSignedData() {
+        if (signedData == null) {
+            walletError("\"getSignedData()\" must only be called after \"encode()\"");
+        }
         return signedData;
     }
 
@@ -93,6 +105,9 @@ public class AuthorizationResponseEncoder {
 
     private Location location;
 
+    /**
+     * Constructor.
+     */
     public AuthorizationResponseEncoder() {
     }
 
@@ -107,12 +122,12 @@ public class AuthorizationResponseEncoder {
      * <p>
      * This <i>mandatory</i> method must be called <i>before</i> calling {@link #encode()}.
      * </p>
-     * If ${CredentialDatabaseEntry.AUTHZ_KEY_ID_NAME} is defined, the signature object will
-     * not contain any ${CredentialDatabaseEntry.AUTHZ_PUBLIC_KEY_NAME}.
-     * @param authzPrivateKey See: ${CredentialDatabaseEntry.AUTHZ_KEY_HANDLE_NAME}
-     * @param authzAlg See: ${CredentialDatabaseEntry.AUTHZ_ALG_NAME}
-     * @param authzPublicKey See: ${CredentialDatabaseEntry.AUTHZ_PUBLIC_KEY_NAME}
-     * @param optionalAuthzKeyId See: ${CredentialDatabaseEntry.AUTHZ_KEY_ID_NAME}
+     * If ${CredentialDatabase.AUTHZ_KEY_ID_NAME} is defined (not <code>null</code>),
+     * the encoded signature object will not contain a ${CredentialDatabase.AUTHZ_PUBLIC_KEY_NAME}.
+     * @param authzPrivateKey See: ${CredentialDatabase.AUTHZ_KEY_HANDLE_NAME}
+     * @param authzAlg See: ${CredentialDatabase.AUTHZ_ALG_NAME}
+     * @param authzPublicKey See: ${CredentialDatabase.AUTHZ_PUBLIC_KEY_NAME}
+     * @param optionalAuthzKeyId See: ${CredentialDatabase.AUTHZ_KEY_ID_NAME}
      * @return <code>this</code>
      */
     public AuthorizationResponseEncoder setSignatureParameters(PrivateKey authzPrivateKey,
@@ -120,7 +135,7 @@ public class AuthorizationResponseEncoder {
                                                                PublicKey authzPublicKey,
                                                                CBORObject optionalAuthzKeyId) {
         if (authzPublicKey == null) {
-            walletError(ERROR_MUST_NOT_BE_NULL, CredentialDatabaseEntry.AUTHZ_PUBLIC_KEY_NAME);
+            walletError(ERROR_MUST_NOT_BE_NULL, CredentialDatabase.AUTHZ_PUBLIC_KEY_NAME);
         }
         rsaTest(authzPublicKey);
         if (optionalAuthzKeyId != null) {
@@ -134,6 +149,20 @@ public class AuthorizationResponseEncoder {
         return this;
     }
 
+    /**
+     * Set encryption parameters.
+     * <p>
+     * This <i>mandatory</i> method must be called <i>before</i> calling {@link #encode()}.
+     * </p>
+     * If ${CredentialDatabase.ENC_KEY_ID_NAME} is defined (not <code>null</code>),
+     * the ${CredentialDatabase.ENC_PUBLIC_KEY_NAME} will be not be featured in
+     * the encoded encryption object.
+     * @param encPublicKey See: ${CredentialDatabase.ENC_PUBLIC_KEY_NAME}
+     * @param encContentAlg See: ${CredentialDatabase.ENC_CONTENT_ALG_NAME}
+     * @param encKeyAlg See: ${CredentialDatabase.ENC_KEY_ALG_NAME}
+     * @param optionalEncKeyId See: ${CredentialDatabase.ENC_KEY_ID_NAME}
+     * @return <code>this</code>
+     */
     public AuthorizationResponseEncoder
         setEncryptionParameters(PublicKey encPublicKey,
                                 ContentEncryptionAlgorithms encContentAlg,
@@ -148,48 +177,101 @@ public class AuthorizationResponseEncoder {
         return this;
     }
 
+    /**
+     * Set a fixed timestamp for testing purposes.
+     * @param timeStamp
+     * @return <code>this</code>
+     */
     public AuthorizationResponseEncoder setDebugTimeStamp(OffsetDateTime timeStamp) {
         set(PARAMETERS.setTimeStamp);
         this.timeStamp = timeStamp;
         return this;
     }
 
-    public AuthorizationResponseEncoder setPlatformData(PlatformData platformDate) {
+    /**
+     * <p>
+     * This <i>mandatory</i> method must be called <i>before</i> calling {@link #encode()}.
+     * </p>
+     * @param platformData
+     * @return <code>this</code>
+     */
+    public AuthorizationResponseEncoder setPlatformData(PlatformData platformData) {
         set(PARAMETERS.setPlatformData);
-        this.platformData = platformDate;
+        this.platformData = platformData;
         return this;
     }
 
+    /**
+     * <p>
+     * This <i>mandatory</i> method must be called <i>before</i> calling {@link #encode()}.
+     * </p>
+     * @param accountId
+     * @return <code>this</code>
+     */
     public AuthorizationResponseEncoder setAccountId(String accountId) {
         set(PARAMETERS.setAccountId);
         this.accountId = accountId;
         return this;
     }
 
+    /**
+     * <p>
+     * This <i>mandatory</i> method must be called <i>before</i> calling {@link #encode()}.
+     * </p>
+     * @param serialNumber
+     * @return <code>this</code>
+     */
     public AuthorizationResponseEncoder setSerialNumber(String serialNumber) {
         set(PARAMETERS.setSerialNumber);
         this.serialNumber = serialNumber;
         return this;
     }
 
+    /**
+     * <p>
+     * This <i>mandatory</i> method must be called <i>before</i> calling {@link #encode()}.
+     * </p>
+     * @param walletData
+     * @return <code>this</code>
+     */
     public AuthorizationResponseEncoder setWalletData(WalletData walletData) {
         set(PARAMETERS.setWalletData);
         this.walletData = walletData;
         return this;
     }
 
-    public AuthorizationResponseEncoder setOptionalLocation(Location location) {
+    /**
+     * Set <i>optional</i> location data.
+     * @param optionalLocation
+     * <p>
+     * If <code>optionalLocation</code> is set to <code>null</code>,
+     * location data will be not be featured in the signature object. 
+     * </p>
+     * @return <code>this</code>
+     */
+    public AuthorizationResponseEncoder setLocation(Location optionalLocation) {
         set(PARAMETERS.setLocation);
-        this.location = location;
+        this.location = optionalLocation;
         return this;
     }
 
-    // For debug and testing only.
-    AuthorizationResponseEncoder setDebugResponseEncryption(ResponseEncryption responseEncryption) {
+    /**
+     * 
+     * @param responseEncryption
+     * @return <code>this</code>
+     */
+    public AuthorizationResponseEncoder setDebugResponseEncryption(ResponseEncryption responseEncryption) {
         this.responseEncryption = responseEncryption;
         return this;
     }
 
+    /**
+     * Create auth object.
+     * <p>
+     * This method must be called <i>after</i> the <code>set*</code> methods have been called.
+     * </p>
+     * @return
+     */
     public CBORObject encode() {
         set(PARAMETERS.encode);
         for (PARAMETERS parameter : PARAMETERS.values()) {

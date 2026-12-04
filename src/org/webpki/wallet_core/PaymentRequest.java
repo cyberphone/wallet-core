@@ -96,7 +96,7 @@ public class PaymentRequest extends MapCommon {
             .add(CURRENCY_LBL, CURRENCY_NAME, Types.TSTR,
                 "Currency expressed in the ${href.iso4217} <i>alphabetical</i> format." +
                 "<div style='padding-top:0.5em'>" +
-                "See also <kbd>" + CredentialDatabaseEntry.CURRENCIES + "</kbd> in the " +
+                "See also <kbd>" + CredentialDatabase.CURRENCIES + "</kbd> in the " +
                 "${href.credential-database}.</div>")
     
             .add(REFERENCE_ID_LBL, REFERENCE_ID_NAME, Types.TSTR,

@@ -362,7 +362,7 @@ public class TestWallet {
             }
 
             if (latitude != null) {
-                authorizationResponseEncoder.setOptionalLocation(
+                authorizationResponseEncoder.setLocation(
                     new Location(CreateDocument.LATITUDE, CreateDocument.LONGITUDE));
             }
 

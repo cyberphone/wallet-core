@@ -219,8 +219,8 @@ public class AuthorizationResponseDecoder extends TableExecutor {
                                     AsymSignatureAlgorithms SignatureAlgorithm) {
                 if (optionaAuthzPublicKey ==  null ^ optionalAuthzKeyId != null) {
                     walletError("Signed data must specify either \"%s\" or \"%s\"",
-                                CredentialDatabaseEntry.AUTHZ_PUBLIC_KEY_NAME,
-                                CredentialDatabaseEntry.AUTHZ_KEY_ID_NAME);
+                                CredentialDatabase.AUTHZ_PUBLIC_KEY_NAME,
+                                CredentialDatabase.AUTHZ_KEY_ID_NAME);
                 }
                 authzPublicKey = optionaAuthzPublicKey;
                 return credentialRetrival.lookup(optionaAuthzPublicKey, 
@@ -245,7 +245,7 @@ public class AuthorizationResponseDecoder extends TableExecutor {
 
             .add(CBORCryptoConstants.CXF_ALGORITHM_LBL, ALGORITHM_NAME, Types.INT32,
                 "Copy of the <kbd>" +
-                CredentialDatabaseEntry.ENC_CONTENT_ALG_NAME +
+                CredentialDatabase.ENC_CONTENT_ALG_NAME +
                 "</kbd> attribute of the selected payment credential in the " +
                 "${href.credential-database}.")
 
