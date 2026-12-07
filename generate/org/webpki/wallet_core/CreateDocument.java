@@ -300,10 +300,8 @@ public class CreateDocument {
         return retVal;
     }
 
-    void oneJdocFile(String baseFileName, Object object) {
+    void updateJavaInternalLinks(Class<?> clazz)  {
     // <a href='../../../../doc/index.html#cred-db.authzpublickey' class='webpkilink'>authzPublicKey</a>
-        String documentFileName = updateJavaDoc + baseFileName + ".html";
-        template = UTF8.decode(IO.readFile(documentFileName));
  /*
         for (int pos = 0; (pos = template.indexOf("${")) > 0; ) {
             int last = template.indexOf('}', pos);
@@ -311,39 +309,52 @@ public class CreateDocument {
             template = template.substring(0, pos) + 
                 "<a href='../../../../doc/index.html#" +  + template.substring(++last);
   */
-        Class<?> clazz = object.getClass();
         System.out.println(clazz.getSimpleName());
         for (Field field : clazz.getDeclaredFields()) {
-            if (field.getModifiers() == 25) {
-                System.out.println(field.getName());
+         //   System.out.println(field.getModifiers());
+            if (field.getModifiers() == 24 || field.getModifiers() == 25) {
+   //             System.out.println(field.getName());
                 try {
-                    System.out.println((String)(field.get(null)));
+              //      System.out.println((String)(field.get(null)));
                     String test = "${" + clazz.getSimpleName() +
                         "." + field.getName() + "}";
                     while (true) {
-                        int pos = template.indexOf(test);
-                        if (pos < 0) {
-                            break;
-                        }
+                        int start = template.indexOf(test);
+                        if (start < 0) break;
                         String name = (String) field.get(null);
-                        System.out.println(template.substring(pos, pos + test.length()));
-                        template = template.substring(0, pos) + 
+                        System.out.println(template.substring(start, start + test.length()));
+                        template = template.substring(0, start) + 
                             "<a href='../../../../doc/index.html#" + 
                             clazz.getSimpleName().toLowerCase() +
                             "." + name.toLowerCase() + "'><code>" + 
-                            name + "</code></a>" + template.substring(pos + test.length());
+                            name + "</code></a>" + template.substring(start + test.length());
 
                     }
                 } catch (Exception e) {
-                    e.printStackTrace();
+                    throw new RuntimeException(e);
                 }
             }
-        }
-        IO.writeFile(documentFileName, template);    
+        } 
     }
 
-    void updateLinks(Object object) {
-        oneJdocFile("AuthorizationResponseEncoder", object);
+    void updateJavaTOCLinks(Class<?> clazz) {
+        String documentFileName = updateJavaDoc + clazz.getSimpleName() + ".html";
+        template = UTF8.decode(IO.readFile(documentFileName));
+        for (TOCEntry tocEntry : tocEntries) {
+    //        System.out.println(tocEntry.id + " " + tocEntry.rawId + " " + tocEntry.name);
+            String test = "${" + tocEntry.rawId + "}";
+            while (true) {
+                int start = template.indexOf(test);
+                if (start < 0) break;
+                template = template.substring(0, start) + 
+                           "<a href='../../../../doc/index.html#" + 
+                           tocEntry.id + "'>" + tocEntry.name.replace("&nbsp; ", " ") + "</a>" +
+                           template.substring(start + test.length());
+            }
+        }
+        updateJavaInternalLinks(CredentialDatabase.class);
+        updateJavaInternalLinks(SignedAuthorization.class);
+        IO.writeFile(documentFileName, template);    
     }
 
     CreateDocument(String templateFileName, 
@@ -384,9 +395,12 @@ public class CreateDocument {
         replace(new SignedAuthorization());
 
         innerCount = 0;
+        replace(new CredentialDatabase());
+/* 
         addTocEntry("Credential Database");
         updateTemplate("credential-database-entry", 
                        new CredentialDatabase().getHtml());
+*/
         addTocEntry("Credential Enrollment");
         addTocEntry("Authorization Processing");
 
@@ -473,8 +487,9 @@ public class CreateDocument {
         if (updateJavaDoc == null) {
             return;
         }
-        System.out.println(updateJavaDoc);
-        updateLinks(new CredentialDatabase());
+        updateJavaTOCLinks(AuthorizationResponseEncoder.class);
+        updateJavaTOCLinks(AuthorizationResponseDecoder.class);
+
     }
   
     public static void main(String[] args) {

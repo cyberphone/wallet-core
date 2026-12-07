@@ -13,4 +13,12 @@ abstract class TableExecutor {
     String getAfterText() {
         return null;
     }
+
+    String getPrefix() {
+        return this.getClass().getSimpleName().toLowerCase() + ".";
+    }
+
+    TableExecutor() {
+        Table.current = this;
+    }
 }

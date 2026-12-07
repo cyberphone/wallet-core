@@ -1,6 +1,6 @@
 package org.webpki.wallet_core;
 
-public class CredentialDatabase {
+public class CredentialDatabase extends TableExecutor {
 
     public static final String AUTHZ_METHOD_NAME      = "authzMethod";
     public static final String CURRENCIES             = "currencies";
@@ -22,7 +22,8 @@ public class CredentialDatabase {
                     "<th style='width:100%'>Description</th></tr>");
 
     void add(String name, Types type, String description) {
-        table.append("<tr id='credentialdatabase.")
+        table.append("<tr id='")
+             .append(getPrefix())
              .append(name.toLowerCase())
              .append("'><td><kbd>")
              .append(name)
@@ -30,10 +31,11 @@ public class CredentialDatabase {
              .append(type.getHTML())
              .append("</code></td><td>")
              .append(description)
-             .append("</td></tr>");
+             .append("</td></tr>\n");
     }
 
-    String getHtml() {
+    @Override
+    String getTableString() {
 
         add(AUTHZ_METHOD_NAME, Types.TSTR,
             "Each credential is associated with a specific ${href.authorization-response} object " +
@@ -135,5 +137,28 @@ public class CredentialDatabase {
             ENC_PUBLIC_KEY_NAME + "</kbd>.");
  
         return table.append("</table></div>").toString();
+    }
+
+    @Override
+    String getBeforeText() {
+        return """
+A fundamental part of the <code class='entity'>Wallet</code> is a local database holding
+enrolled payment credentials.
+Note that although credential data types listed here are mainly expressed as CBOR,
+other representations may be used.
+The only requirement is that credential data types can be securely
+mapped back and forth to CBOR.
+<p>
+The data type <code>&quot;ps&quot;</code> denotes a platform-specific solution.
+</p>
+<p style='margin-bottom:0.5em;padding-bottom:0'>
+Each entry in the database contains a payment credential according
+to the following definition:
+</p>""";        
+    }
+
+    @Override
+    String getTitle() {
+        return "Credential Database";
     }
 }

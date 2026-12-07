@@ -27,7 +27,7 @@ import org.webpki.crypto.CryptoRandom;
 
 /**
  * The <code>AuthorizationResponseEncoder</code> class is used by the
- * wallet for creating a Payer authorization object
+ * wallet for creating a payer authorization object (${payer-authorization}).
  */
 public class AuthorizationResponseEncoder {
 
@@ -118,16 +118,19 @@ public class AuthorizationResponseEncoder {
     }
 
     /**
-     * Set authorization parameters.
+     * Set authorization signature parameters.
      * <p>
      * This <i>mandatory</i> method must be called <i>before</i> calling {@link #encode()}.
      * </p>
+     * <p>
      * If ${CredentialDatabase.AUTHZ_KEY_ID_NAME} is defined (not <code>null</code>),
-     * the encoded signature object will not contain a ${CredentialDatabase.AUTHZ_PUBLIC_KEY_NAME}.
+     * the encoded signature object (${signature-validation}) will not
+     * contain a ${CredentialDatabase.AUTHZ_PUBLIC_KEY_NAME}.
+     * </p>
      * @param authzPrivateKey See: ${CredentialDatabase.AUTHZ_KEY_HANDLE_NAME}
      * @param authzAlg See: ${CredentialDatabase.AUTHZ_ALG_NAME}
      * @param authzPublicKey See: ${CredentialDatabase.AUTHZ_PUBLIC_KEY_NAME}
-     * @param optionalAuthzKeyId See: ${CredentialDatabase.AUTHZ_KEY_ID_NAME}
+     * @param optionalAuthzKeyId See: ${CredentialDatabase.AUTHZ_KEY_ID_NAME} and {@link CBORCryptoUtils#getThumbPrint(PublicKey)}
      * @return <code>this</code>
      */
     public AuthorizationResponseEncoder setSignatureParameters(PrivateKey authzPrivateKey,
@@ -150,13 +153,13 @@ public class AuthorizationResponseEncoder {
     }
 
     /**
-     * Set encryption parameters.
+     * Set authorization encryption parameters.
      * <p>
      * This <i>mandatory</i> method must be called <i>before</i> calling {@link #encode()}.
      * </p>
      * If ${CredentialDatabase.ENC_KEY_ID_NAME} is defined (not <code>null</code>),
      * the ${CredentialDatabase.ENC_PUBLIC_KEY_NAME} will be not be featured in
-     * the encoded encryption object.
+     * the encoded encryption object (${authorization-response}).
      * @param encPublicKey See: ${CredentialDatabase.ENC_PUBLIC_KEY_NAME}
      * @param encContentAlg See: ${CredentialDatabase.ENC_CONTENT_ALG_NAME}
      * @param encKeyAlg See: ${CredentialDatabase.ENC_KEY_ALG_NAME}
@@ -202,10 +205,14 @@ public class AuthorizationResponseEncoder {
     }
 
     /**
+     * Set account identifier.
+     * <p>
+     * <code>accountId</code> is assigned to the set of data that is <i>encrypted</i>.
+     * </p>
      * <p>
      * This <i>mandatory</i> method must be called <i>before</i> calling {@link #encode()}.
      * </p>
-     * @param accountId
+     * @param accountId See: ${SignedAuthorization.ACCOUNT_ID_NAME}
      * @return <code>this</code>
      */
     public AuthorizationResponseEncoder setAccountId(String accountId) {
@@ -215,10 +222,14 @@ public class AuthorizationResponseEncoder {
     }
 
     /**
+     * Set serial number.
+     * <p>
+     * <code>serialNumber</code> is assigned to the set of data that is <i>encrypted</i>.
+     * </p>
      * <p>
      * This <i>mandatory</i> method must be called <i>before</i> calling {@link #encode()}.
      * </p>
-     * @param serialNumber
+     * @param serialNumber See: ${SignedAuthorization.SERIAL_NUMBER_NAME}
      * @return <code>this</code>
      */
     public AuthorizationResponseEncoder setSerialNumber(String serialNumber) {
@@ -266,11 +277,14 @@ public class AuthorizationResponseEncoder {
     }
 
     /**
-     * Create auth object.
+     * Create <code>Authorization Response</code> object.
      * <p>
      * This method must be called <i>after</i> the <code>set*</code> methods have been called.
      * </p>
-     * @return
+     * <p>
+     * See ${authorization-response}.
+     * </p>
+     * @return Response encoded as {@link CBORObject}
      */
     public CBORObject encode() {
         set(PARAMETERS.encode);

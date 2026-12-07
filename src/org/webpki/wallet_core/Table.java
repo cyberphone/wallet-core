@@ -7,21 +7,8 @@ import org.webpki.cbor.CBORObject;
 
 class Table {
 
-    interface TableExecutor {
+    static TableExecutor current;
 
-        String getTableString();
-
-        String getTitle();
-
-        default String getBeforeText() {
-            return null;
-        }
-
-        default String getAfterText() {
-            return null;
-        }
-
-    }
     static class TableElement {
         String name;
         String description;
@@ -49,7 +36,10 @@ class Table {
                     "<th style='width:100%'>Description</th></tr>");
         for (CBORObject key : elements.keySet()) {
             TableElement te = elements.get(key);
-            s.append("<tr><td><kbd>")
+            s.append("<tr id='")
+             .append(current.getPrefix())
+             .append(te.name.toLowerCase())
+             .append("'><td><kbd>")
              .append(te.name)
              .append("</kbd></td><td style='text-align:center'><code>")
              .append(key.toString())
@@ -57,7 +47,7 @@ class Table {
              .append(te.value.getHTML())
              .append("</code></td><td>")
              .append(te.description)
-             .append("</td></tr>");
+             .append("</td></tr>\n");
         }
         return s.append("</table></div>").toString();
     }

@@ -19,6 +19,7 @@ import org.webpki.crypto.AsymSignatureAlgorithms;
 /**
  * <code>AuthorizationResponseDecoder</code> represents the core
  * class for dealing with wallet authorizations in banks.
+ * See ${authorization-processing}.
  */
 public class AuthorizationResponseDecoder extends TableExecutor {
 

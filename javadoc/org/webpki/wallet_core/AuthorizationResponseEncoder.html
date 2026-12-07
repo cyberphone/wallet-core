@@ -82,7 +82,7 @@
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">AuthorizationResponseEncoder</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">The <code>AuthorizationResponseEncoder</code> class is used by the
- wallet for creating a Payer authorization object</div>
+ wallet for creating a payer authorization object (<a href='../../../../doc/index.html#2.4.payer-authorization'>2.4. Payer&nbsp;Authorization</a>).</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -115,7 +115,7 @@
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORObject.html" title="class or interface in org.webpki.cbor" class="external-link">CBORObject</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#encode()" class="member-name-link">encode</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Create auth object.</div>
+<div class="block">Create <code>Authorization Response</code> object.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORMap.html" title="class or interface in org.webpki.cbor" class="external-link">CBORMap</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSignedData()" class="member-name-link">getSignedData</a>()</code></div>
@@ -125,8 +125,7 @@
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="AuthorizationResponseEncoder.html" title="class in org.webpki.wallet_core">AuthorizationResponseEncoder</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setAccountId(java.lang.String)" class="member-name-link">setAccountId</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;accountId)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">
- This <i>mandatory</i> method must be called <i>before</i> calling <a href="#encode()"><code>encode()</code></a>.</div>
+<div class="block">Set account identifier.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="AuthorizationResponseEncoder.html" title="class in org.webpki.wallet_core">AuthorizationResponseEncoder</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setDebugResponseEncryption(org.webpki.wallet_core.ResponseEncryption)" class="member-name-link">setDebugResponseEncryption</a><wbr>(<a href="ResponseEncryption.html" title="class in org.webpki.wallet_core">ResponseEncryption</a>&nbsp;responseEncryption)</code></div>
@@ -142,7 +141,7 @@
  <a href="https://cyberphone.github.io/javaapi/org/webpki/crypto/KeyEncryptionAlgorithms.html" title="class or interface in org.webpki.crypto" class="external-link">KeyEncryptionAlgorithms</a>&nbsp;encKeyAlg,
  <a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORObject.html" title="class or interface in org.webpki.cbor" class="external-link">CBORObject</a>&nbsp;optionalEncKeyId)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Set encryption parameters.</div>
+<div class="block">Set authorization encryption parameters.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="AuthorizationResponseEncoder.html" title="class in org.webpki.wallet_core">AuthorizationResponseEncoder</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setLocation(org.webpki.wallet_core.Location)" class="member-name-link">setLocation</a><wbr>(<a href="Location.html" title="class in org.webpki.wallet_core">Location</a>&nbsp;optionalLocation)</code></div>
@@ -158,8 +157,7 @@
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="AuthorizationResponseEncoder.html" title="class in org.webpki.wallet_core">AuthorizationResponseEncoder</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSerialNumber(java.lang.String)" class="member-name-link">setSerialNumber</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;serialNumber)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">
- This <i>mandatory</i> method must be called <i>before</i> calling <a href="#encode()"><code>encode()</code></a>.</div>
+<div class="block">Set serial number.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="AuthorizationResponseEncoder.html" title="class in org.webpki.wallet_core">AuthorizationResponseEncoder</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSignatureParameters(java.security.PrivateKey,org.webpki.crypto.AsymSignatureAlgorithms,java.security.PublicKey,org.webpki.cbor.CBORObject)" class="member-name-link">setSignatureParameters</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/PrivateKey.html" title="class or interface in java.security" class="external-link">PrivateKey</a>&nbsp;authzPrivateKey,
@@ -167,7 +165,7 @@
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/PublicKey.html" title="class or interface in java.security" class="external-link">PublicKey</a>&nbsp;authzPublicKey,
  <a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORObject.html" title="class or interface in org.webpki.cbor" class="external-link">CBORObject</a>&nbsp;optionalAuthzKeyId)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Set authorization parameters.</div>
+<div class="block">Set authorization signature parameters.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="AuthorizationResponseEncoder.html" title="class in org.webpki.wallet_core">AuthorizationResponseEncoder</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setUnencryptedData(org.webpki.wallet_core.UnencryptedData)" class="member-name-link">setUnencryptedData</a><wbr>(<a href="UnencryptedData.html" title="class in org.webpki.wallet_core">UnencryptedData</a>&nbsp;unencryptedData)</code></div>
@@ -233,18 +231,21 @@
  <a href="https://cyberphone.github.io/javaapi/org/webpki/crypto/AsymSignatureAlgorithms.html" title="class or interface in org.webpki.crypto" class="external-link">AsymSignatureAlgorithms</a>&nbsp;authzAlg,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/PublicKey.html" title="class or interface in java.security" class="external-link">PublicKey</a>&nbsp;authzPublicKey,
  <a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORObject.html" title="class or interface in org.webpki.cbor" class="external-link">CBORObject</a>&nbsp;optionalAuthzKeyId)</span></div>
-<div class="block">Set authorization parameters.
+<div class="block">Set authorization signature parameters.
  <p>
  This <i>mandatory</i> method must be called <i>before</i> calling <a href="#encode()"><code>encode()</code></a>.
  </p>
+ <p>
  If <a href='../../../../doc/index.html#credentialdatabase.authzkeyid'><code>authzKeyId</code></a> is defined (not <code>null</code>),
- the encoded signature object will not contain a <a href='../../../../doc/index.html#credentialdatabase.authzpublickey'><code>authzPublicKey</code></a>.</div>
+ the encoded signature object (<a href='../../../../doc/index.html#6.2.signature-validation'>6.2. Signature&nbsp;Validation</a>) will not
+ contain a <a href='../../../../doc/index.html#credentialdatabase.authzpublickey'><code>authzPublicKey</code></a>.
+ </p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>authzPrivateKey</code> - See: <a href='../../../../doc/index.html#credentialdatabase.authzkeyhandle'><code>authzKeyHandle</code></a></dd>
 <dd><code>authzAlg</code> - See: <a href='../../../../doc/index.html#credentialdatabase.authzalg'><code>authzAlg</code></a></dd>
 <dd><code>authzPublicKey</code> - See: <a href='../../../../doc/index.html#credentialdatabase.authzpublickey'><code>authzPublicKey</code></a></dd>
-<dd><code>optionalAuthzKeyId</code> - See: <a href='../../../../doc/index.html#credentialdatabase.authzkeyid'><code>authzKeyId</code></a></dd>
+<dd><code>optionalAuthzKeyId</code> - See: <a href='../../../../doc/index.html#credentialdatabase.authzkeyid'><code>authzKeyId</code></a> and <a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORCryptoUtils.html#getThumbPrint(java.security.PublicKey)" title="class or interface in org.webpki.cbor" class="external-link"><code>CBORCryptoUtils.getThumbPrint(PublicKey)</code></a></dd>
 <dt>Returns:</dt>
 <dd><code>this</code></dd>
 </dl>
@@ -257,13 +258,13 @@
  <a href="https://cyberphone.github.io/javaapi/org/webpki/crypto/ContentEncryptionAlgorithms.html" title="class or interface in org.webpki.crypto" class="external-link">ContentEncryptionAlgorithms</a>&nbsp;encContentAlg,
  <a href="https://cyberphone.github.io/javaapi/org/webpki/crypto/KeyEncryptionAlgorithms.html" title="class or interface in org.webpki.crypto" class="external-link">KeyEncryptionAlgorithms</a>&nbsp;encKeyAlg,
  <a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORObject.html" title="class or interface in org.webpki.cbor" class="external-link">CBORObject</a>&nbsp;optionalEncKeyId)</span></div>
-<div class="block">Set encryption parameters.
+<div class="block">Set authorization encryption parameters.
  <p>
  This <i>mandatory</i> method must be called <i>before</i> calling <a href="#encode()"><code>encode()</code></a>.
  </p>
  If <a href='../../../../doc/index.html#credentialdatabase.enckeyid'><code>encKeyId</code></a> is defined (not <code>null</code>),
  the <a href='../../../../doc/index.html#credentialdatabase.encpublickey'><code>encPublicKey</code></a> will be not be featured in
- the encoded encryption object.</div>
+ the encoded encryption object (<a href='../../../../doc/index.html#3.3.authorization-response'>3.3. Authorization&nbsp;Response</a>).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>encPublicKey</code> - See: <a href='../../../../doc/index.html#credentialdatabase.encpublickey'><code>encPublicKey</code></a></dd>
@@ -307,12 +308,16 @@
 <section class="detail" id="setAccountId(java.lang.String)">
 <h3>setAccountId</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="AuthorizationResponseEncoder.html" title="class in org.webpki.wallet_core">AuthorizationResponseEncoder</a></span>&nbsp;<span class="element-name">setAccountId</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;accountId)</span></div>
-<div class="block"><p>
+<div class="block">Set account identifier.
+ <p>
+ <code>accountId</code> is assigned to the set of data that is <i>encrypted</i>.
+ </p>
+ <p>
  This <i>mandatory</i> method must be called <i>before</i> calling <a href="#encode()"><code>encode()</code></a>.
  </p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>accountId</code> - </dd>
+<dd><code>accountId</code> - See: <a href='../../../../doc/index.html#signedauthorization.accountid'><code>accountId</code></a></dd>
 <dt>Returns:</dt>
 <dd><code>this</code></dd>
 </dl>
@@ -322,12 +327,16 @@
 <section class="detail" id="setSerialNumber(java.lang.String)">
 <h3>setSerialNumber</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="AuthorizationResponseEncoder.html" title="class in org.webpki.wallet_core">AuthorizationResponseEncoder</a></span>&nbsp;<span class="element-name">setSerialNumber</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;serialNumber)</span></div>
-<div class="block"><p>
+<div class="block">Set serial number.
+ <p>
+ <code>serialNumber</code> is assigned to the set of data that is <i>encrypted</i>.
+ </p>
+ <p>
  This <i>mandatory</i> method must be called <i>before</i> calling <a href="#encode()"><code>encode()</code></a>.
  </p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>serialNumber</code> - </dd>
+<dd><code>serialNumber</code> - See: <a href='../../../../doc/index.html#signedauthorization.serialnumber'><code>serialNumber</code></a></dd>
 <dt>Returns:</dt>
 <dd><code>this</code></dd>
 </dl>
@@ -380,12 +389,16 @@
 <section class="detail" id="encode()">
 <h3>encode</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORObject.html" title="class or interface in org.webpki.cbor" class="external-link">CBORObject</a></span>&nbsp;<span class="element-name">encode</span>()</div>
-<div class="block">Create auth object.
+<div class="block">Create <code>Authorization Response</code> object.
  <p>
  This method must be called <i>after</i> the <code>set*</code> methods have been called.
+ </p>
+ <p>
+ See <a href='../../../../doc/index.html#3.3.authorization-response'>3.3. Authorization&nbsp;Response</a>.
  </p></div>
 <dl class="notes">
 <dt>Returns:</dt>
+<dd>Response encoded as <a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORObject.html" title="class or interface in org.webpki.cbor" class="external-link"><code>CBORObject</code></a></dd>
 </dl>
 </section>
 </li>
