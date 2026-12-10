@@ -94,6 +94,9 @@ ${authz-req.txt}
 Note that the <code class='entity'>Payee</code> service <b>must</b> set the
 HTTP <code style='white-space:nowrap'>Content-Type</code> header parameter
 to <code>application/cbor</code>.
+<p>
+Encoder reference implementation: ${AuthorizationRequestEncoder}.
+</p>
 ${wallet-request-ui}
 After receival of the ${href.authorization-request},
 the <code class='entity'>Wallet</code> should display a UI like the following:
@@ -118,6 +121,9 @@ ISO three-letter abbreviations (USD, EUR, SEK, etc.) rather than short-hand
 versions like <code>'$'</code> and <code>'&#x20ac;'</code>.
 See also ${href.payment-request}.
 </p>
+<p>
+Decoder reference implementation: ${AuthorizationRequestDecoder}.
+</p>
 ${payer-authorization}
 Assuming that the <code class='entity'>Payer</code> accepts and subsequently authorizes 
 the request (step #4 in the ${href.sequence-diagram}) using a biometric operation or PIN,
@@ -131,6 +137,9 @@ Note that the POST <b>must</b> be directed to the same URL as
 used by the GET in ${href.wallet-initiation}.
 In addition, the HTTP <code style='white-space:nowrap'>Content-Type</code>
 header parameter <b>must</b> be set to <code>application/cbor</code>.
+<p>
+Encoder reference implementation: ${AuthorizationResponseEncoder}.
+</p>
 ${payee-processing}
 After receiving the ${href.authorization-response}, the <code class='entity'>Payee</code>
 <b>must</b> perform a number of checks
@@ -190,6 +199,9 @@ This section describes how
 ${href.authorization-response} messages
 should be processed, using the ${href.payer-authorization} sample and
 associated ${href.test-vectors} as model data.
+<p>
+Decoder reference implementation: ${AuthorizationResponseDecoder}.
+</p>
 ${decryption}
 Firstly, the ${href.authorization-response}
 object needs to be <i>decrypted</i> using a private key associated with the 

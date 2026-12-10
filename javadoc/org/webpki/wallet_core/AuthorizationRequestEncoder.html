@@ -81,6 +81,8 @@
 <hr>
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">AuthorizationRequestEncoder</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
+<div class="block">The <code>AuthorizationRequestEncoder</code> class in used by the requester (merchant)
+ for invoking the wallet.  See <a href='../../../../doc/index.html#2.2.wallet-initiation'><code style='font-weight:bold'>2.2.&nbsp;Wallet&nbsp;Initiation</code></a>.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -95,7 +97,9 @@
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(org.webpki.wallet_core.PaymentRequest,java.lang.String%5B%5D,java.lang.String)" class="member-name-link">AuthorizationRequestEncoder</a><wbr>(<a href="PaymentRequest.html" title="class in org.webpki.wallet_core">PaymentRequest</a>&nbsp;paymentRequest,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]&nbsp;supportedNetworks,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;optionalReceiptUrl)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Constructor.</div>
+</div>
 </div>
 </section>
 </li>
@@ -112,7 +116,9 @@
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORObject.html" title="class or interface in org.webpki.cbor" class="external-link">CBORObject</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#encode()" class="member-name-link">encode</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Create <code>Authorization Request</code> object.</div>
+</div>
 </div>
 </div>
 </div>
@@ -136,6 +142,13 @@
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">AuthorizationRequestEncoder</span><wbr><span class="parameters">(<a href="PaymentRequest.html" title="class in org.webpki.wallet_core">PaymentRequest</a>&nbsp;paymentRequest,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]&nbsp;supportedNetworks,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;optionalReceiptUrl)</span></div>
+<div class="block">Constructor.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>paymentRequest</code> - See <a href='../../../../doc/index.html#authorizationrequestdecoder.paymentrequest'><code style='font-weight:bold'>paymentRequest</code></a>.</dd>
+<dd><code>supportedNetworks</code> - See <a href='../../../../doc/index.html#authorizationrequestdecoder.supportednetworks'><code style='font-weight:bold'>supportedNetworks</code></a>.</dd>
+<dd><code>optionalReceiptUrl</code> - See <a href='../../../../doc/index.html#authorizationrequestdecoder.receipturl'><code style='font-weight:bold'>receiptUrl</code></a>.</dd>
+</dl>
 </section>
 </li>
 </ul>
@@ -150,6 +163,11 @@
 <section class="detail" id="encode()">
 <h3>encode</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORObject.html" title="class or interface in org.webpki.cbor" class="external-link">CBORObject</a></span>&nbsp;<span class="element-name">encode</span>()</div>
+<div class="block">Create <code>Authorization Request</code> object.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>Request encoded as <a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORObject.html" title="class or interface in org.webpki.cbor" class="external-link"><code>CBORObject</code></a></dd>
+</dl>
 </section>
 </li>
 </ul>
@@ -161,7 +179,7 @@
 </main>
 <footer role="contentinfo">
 <hr>
-<p class="legal-copy"><small>${doc.bottom}</small></p>
+<p class="legal-copy"><small>Saturn Wallet - Java API</small></p>
 </footer>
 </div>
 </div>

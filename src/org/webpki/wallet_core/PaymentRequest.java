@@ -8,8 +8,7 @@ import org.webpki.cbor.CBORString;
 import org.webpki.cbor.CBORTag;
 
 /**
- * The <code>PaymentRequest</code> object holds the transaction data of a request,
- * Transactions are authorized by the <code>Payer</code> through a signature.
+ * The <code>PaymentRequest</code> class holds the transaction data of a request,
  */
 public class PaymentRequest extends MapCommon {
 
@@ -22,6 +21,9 @@ public class PaymentRequest extends MapCommon {
     private String commonName;
     /**
      * Get common name of the requester (merchant).
+     * <p>
+     * See ${PaymentRequest.COMMON_NAME_NAME}.
+     * </p>
      * @return Name string
      */
     public String getCommonName() {
@@ -29,21 +31,49 @@ public class PaymentRequest extends MapCommon {
     }
  
     private String amount;
+    /**
+     * Get requested amount.
+     * <p>
+     * See ${PaymentRequest.AMOUNT_NAME}.
+     * </p>
+     * @return Amount string
+     */
     public String getAmount() {
         return amount;
     }
 
     private String currency;
+    /**
+     * Get requested currency.
+     * <p>
+     * See ${PaymentRequest.CURRENCY_NAME}.
+     * </p>
+     * @return Currency string
+     */
     public String getCurrency() {
         return currency;
     }
 
     private String referenceId;
+    /**
+     * Get requester reference ID.
+     * <p>
+     * See ${PaymentRequest.REFERENCE_ID_NAME}.
+     * </p>
+     * @return Reference ID string
+     */
     public String getReferenceId() {
         return referenceId;
     }
 
     private CBORTag nonDirectPayment;
+    /**
+     * Get requested non-direct payment option.
+     * <p>
+     * See ${PaymentRequest.NON_DIRECT_PAYMENT_NAME}.
+     * </p>
+     * @return Non-direct option or <code>null</code>
+     */
     public CBORTag getNonDirectPayment() {
         return nonDirectPayment;
     }
@@ -51,6 +81,15 @@ public class PaymentRequest extends MapCommon {
     PaymentRequest() {
         super(null);  // Only used for the document generator.
     }
+
+    /**
+     * Constructor.
+     * @param commonName See ${PaymentRequest.COMMON_NAME_NAME}
+     * @param amount See ${PaymentRequest.AMOUNT_NAME}
+     * @param currency See ${PaymentRequest.CURRENCY_NAME}
+     * @param referenceId See ${PaymentRequest.REFERENCE_ID_NAME}
+     * @param nonDirectPayment See ${PaymentRequest.NON_DIRECT_PAYMENT_NAME}
+     */
 
     public PaymentRequest(String commonName,
                           String amount,
@@ -95,9 +134,10 @@ public class PaymentRequest extends MapCommon {
 
             .add(CURRENCY_LBL, CURRENCY_NAME, Types.TSTR,
                 "Currency expressed in the ${href.iso4217} <i>alphabetical</i> format." +
-                "<div style='padding-top:0.5em'>" +
-                "See also <kbd>" + CredentialDatabase.CURRENCIES + "</kbd> in the " +
-                "${href.credential-database}.</div>")
+                "<div style='padding-top:0.5em'>See also the " + 
+                CreateDocument.putAttribute(CredentialDatabase.class, 
+                                            CredentialDatabase.CURRENCIES) +
+                " attribute in the ${href.credential-database}.</div>")
     
             .add(REFERENCE_ID_LBL, REFERENCE_ID_NAME, Types.TSTR,
                 "<code class='entity'>Payee</code> reference Id. " +

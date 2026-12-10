@@ -109,6 +109,7 @@
              author="true"
              version="true"
              Package="false"
+             failonwarning="true"
              Use="false"
              additionalparam="--allow-script-in-comments -Xdoclint:none -notimestamp"
              nodeprecated="true"
@@ -127,7 +128,7 @@
       <link href="https://docs.oracle.com/en/java/javase/21/docs/api/"/>
       <link href="https://cyberphone.github.io/javaapi/"/>
       <doctitle>&lt;h3&gt;WebPKI.org Support&lt;/h3&gt;</doctitle>
-      <bottom>${doc.bottom}</bottom>
+      <bottom>Saturn Wallet - Java API</bottom>
     </javadoc>
     <concat destfile="${javadoc.dir}/stylesheet.css" append="true">
       <filelist dir="../openkeystore/library/" files="javadoc-extrastyles.css"/>

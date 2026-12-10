@@ -27,14 +27,14 @@ class SignedAuthorization extends TableExecutor {
                 "Holds the ${href.response-encryption} object.")
 
             .add(ACCOUNT_ID_LBL, ACCOUNT_ID_NAME, Types.TSTR,
-                CreateDocument.COPY_ATTRIBUTE)
+                CreateDocument.copyCredentialDatabaseAttribute(ACCOUNT_ID_NAME))
 
             .add(SERIAL_NUMBER_LBL, SERIAL_NUMBER_NAME, Types.TSTR,
-                CreateDocument.COPY_ATTRIBUTE)
+                CreateDocument.copyCredentialDatabaseAttribute(SERIAL_NUMBER_NAME))
 
             .add(TIME_STAMP_LBL, TIME_STAMP_NAME, Types.TSTR,
                 "ISO date-time string according to [${href.rfc3339}] " +
-                "using UTC (Z) or local time (with offset <code>&#xb1;hh:mm</code>)." +
+                "using UTC (Z) or local time (with UTC offset <code>&#xb1;hh:mm</code>)." +
                 "<div style='padding-top:0.5em'>" +
                 "The purpose of the <kbd>" + TIME_STAMP_NAME + "</kbd> attribute is to provide " +
                 "a means for an <code class='entity'>Issuer</code> to verify " +

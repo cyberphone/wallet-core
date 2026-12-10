@@ -83,7 +83,7 @@
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block"><code>AuthorizationResponseDecoder</code> represents the core
  class for dealing with wallet authorizations in banks.
- See <a href='../../../../doc/index.html#6.authorization-processing'>6. Authorization&nbsp;Processing</a>.</div>
+ See <a href='../../../../doc/index.html#6.authorization-processing'><code style='font-weight:bold'>6.&nbsp;Authorization&nbsp;Processing</code></a>.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -111,7 +111,9 @@
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">AuthorizationResponseDecoder</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Constructor.</div>
+</div>
 </div>
 </section>
 </li>
@@ -202,6 +204,11 @@
 <section class="detail" id="&lt;init&gt;()">
 <h3>AuthorizationResponseDecoder</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">AuthorizationResponseDecoder</span>()</div>
+<div class="block">Constructor.
+ <p>
+ Note that the <code>get*()</code> methods will throw <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link"><code>NullPointerException</code></a> if called 
+ before <a href="#decode(org.webpki.cbor.CBORObject)"><code>decode(CBORObject)</code></a> has been invoked.
+ </p></div>
 </section>
 </li>
 </ul>
@@ -347,7 +354,7 @@
 </main>
 <footer role="contentinfo">
 <hr>
-<p class="legal-copy"><small>${doc.bottom}</small></p>
+<p class="legal-copy"><small>Saturn Wallet - Java API</small></p>
 </footer>
 </div>
 </div>

@@ -82,7 +82,7 @@
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">AuthorizationResponseEncoder</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">The <code>AuthorizationResponseEncoder</code> class is used by the
- wallet for creating a payer authorization object (<a href='../../../../doc/index.html#2.4.payer-authorization'>2.4. Payer&nbsp;Authorization</a>).</div>
+ wallet for creating a payer authorization object (<a href='../../../../doc/index.html#2.4.payer-authorization'><code style='font-weight:bold'>2.4.&nbsp;Payer&nbsp;Authorization</code></a>).</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -236,16 +236,17 @@
  This <i>mandatory</i> method must be called <i>before</i> calling <a href="#encode()"><code>encode()</code></a>.
  </p>
  <p>
- If <a href='../../../../doc/index.html#credentialdatabase.authzkeyid'><code>authzKeyId</code></a> is defined (not <code>null</code>),
- the encoded signature object (<a href='../../../../doc/index.html#6.2.signature-validation'>6.2. Signature&nbsp;Validation</a>) will not
- contain a <a href='../../../../doc/index.html#credentialdatabase.authzpublickey'><code>authzPublicKey</code></a>.
+ If <a href='../../../../doc/index.html#credentialdatabase.authzkeyid'><code style='font-weight:bold'>authzKeyId</code></a> is defined (not <code>null</code>),
+ the encoded signature object (<a href='../../../../doc/index.html#6.2.signature-validation'><code style='font-weight:bold'>6.2.&nbsp;Signature&nbsp;Validation</code></a>) will not
+ contain a <a href='../../../../doc/index.html#credentialdatabase.authzpublickey'><code style='font-weight:bold'>authzPublicKey</code></a>.
  </p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>authzPrivateKey</code> - See: <a href='../../../../doc/index.html#credentialdatabase.authzkeyhandle'><code>authzKeyHandle</code></a></dd>
-<dd><code>authzAlg</code> - See: <a href='../../../../doc/index.html#credentialdatabase.authzalg'><code>authzAlg</code></a></dd>
-<dd><code>authzPublicKey</code> - See: <a href='../../../../doc/index.html#credentialdatabase.authzpublickey'><code>authzPublicKey</code></a></dd>
-<dd><code>optionalAuthzKeyId</code> - See: <a href='../../../../doc/index.html#credentialdatabase.authzkeyid'><code>authzKeyId</code></a> and <a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORCryptoUtils.html#getThumbPrint(java.security.PublicKey)" title="class or interface in org.webpki.cbor" class="external-link"><code>CBORCryptoUtils.getThumbPrint(PublicKey)</code></a></dd>
+<dd><code>authzPrivateKey</code> - See: <a href='../../../../doc/index.html#credentialdatabase.authzkeyhandle'><code style='font-weight:bold'>authzKeyHandle</code></a></dd>
+<dd><code>authzAlg</code> - See: <a href='../../../../doc/index.html#credentialdatabase.authzalg'><code style='font-weight:bold'>authzAlg</code></a></dd>
+<dd><code>authzPublicKey</code> - See: <a href='../../../../doc/index.html#credentialdatabase.authzpublickey'><code style='font-weight:bold'>authzPublicKey</code></a></dd>
+<dd><code>optionalAuthzKeyId</code> - See: <a href='../../../../doc/index.html#credentialdatabase.authzkeyid'><code style='font-weight:bold'>authzKeyId</code></a> and 
+ <a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORCryptoUtils.html#getThumbPrint(java.security.PublicKey)" title="class or interface in org.webpki.cbor" class="external-link"><code>CBORCryptoUtils.getThumbPrint(PublicKey)</code></a></dd>
 <dt>Returns:</dt>
 <dd><code>this</code></dd>
 </dl>
@@ -262,15 +263,15 @@
  <p>
  This <i>mandatory</i> method must be called <i>before</i> calling <a href="#encode()"><code>encode()</code></a>.
  </p>
- If <a href='../../../../doc/index.html#credentialdatabase.enckeyid'><code>encKeyId</code></a> is defined (not <code>null</code>),
- the <a href='../../../../doc/index.html#credentialdatabase.encpublickey'><code>encPublicKey</code></a> will be not be featured in
- the encoded encryption object (<a href='../../../../doc/index.html#3.3.authorization-response'>3.3. Authorization&nbsp;Response</a>).</div>
+ If <a href='../../../../doc/index.html#credentialdatabase.enckeyid'><code style='font-weight:bold'>encKeyId</code></a> is defined (not <code>null</code>),
+ the <a href='../../../../doc/index.html#credentialdatabase.encpublickey'><code style='font-weight:bold'>encPublicKey</code></a> will be not be featured in
+ the encoded encryption object (<a href='../../../../doc/index.html#3.3.authorization-response'><code style='font-weight:bold'>3.3.&nbsp;Authorization&nbsp;Response</code></a>).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>encPublicKey</code> - See: <a href='../../../../doc/index.html#credentialdatabase.encpublickey'><code>encPublicKey</code></a></dd>
-<dd><code>encContentAlg</code> - See: <a href='../../../../doc/index.html#credentialdatabase.enccontentalg'><code>encContentAlg</code></a></dd>
-<dd><code>encKeyAlg</code> - See: <a href='../../../../doc/index.html#credentialdatabase.enckeyalg'><code>encKeyAlg</code></a></dd>
-<dd><code>optionalEncKeyId</code> - See: <a href='../../../../doc/index.html#credentialdatabase.enckeyid'><code>encKeyId</code></a></dd>
+<dd><code>encPublicKey</code> - See: <a href='../../../../doc/index.html#credentialdatabase.encpublickey'><code style='font-weight:bold'>encPublicKey</code></a></dd>
+<dd><code>encContentAlg</code> - See: <a href='../../../../doc/index.html#credentialdatabase.enccontentalg'><code style='font-weight:bold'>encContentAlg</code></a></dd>
+<dd><code>encKeyAlg</code> - See: <a href='../../../../doc/index.html#credentialdatabase.enckeyalg'><code style='font-weight:bold'>encKeyAlg</code></a></dd>
+<dd><code>optionalEncKeyId</code> - See: <a href='../../../../doc/index.html#credentialdatabase.enckeyid'><code style='font-weight:bold'>encKeyId</code></a></dd>
 <dt>Returns:</dt>
 <dd><code>this</code></dd>
 </dl>
@@ -317,7 +318,7 @@
  </p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>accountId</code> - See: <a href='../../../../doc/index.html#signedauthorization.accountid'><code>accountId</code></a></dd>
+<dd><code>accountId</code> - See: <a href='../../../../doc/index.html#signedauthorization.accountid'><code style='font-weight:bold'>accountId</code></a></dd>
 <dt>Returns:</dt>
 <dd><code>this</code></dd>
 </dl>
@@ -336,7 +337,7 @@
  </p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>serialNumber</code> - See: <a href='../../../../doc/index.html#signedauthorization.serialnumber'><code>serialNumber</code></a></dd>
+<dd><code>serialNumber</code> - See: <a href='../../../../doc/index.html#signedauthorization.serialnumber'><code style='font-weight:bold'>serialNumber</code></a></dd>
 <dt>Returns:</dt>
 <dd><code>this</code></dd>
 </dl>
@@ -394,7 +395,7 @@
  This method must be called <i>after</i> the <code>set*</code> methods have been called.
  </p>
  <p>
- See <a href='../../../../doc/index.html#3.3.authorization-response'>3.3. Authorization&nbsp;Response</a>.
+ See <a href='../../../../doc/index.html#3.3.authorization-response'><code style='font-weight:bold'>3.3.&nbsp;Authorization&nbsp;Response</code></a>.
  </p></div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -411,7 +412,7 @@
 </main>
 <footer role="contentinfo">
 <hr>
-<p class="legal-copy"><small>${doc.bottom}</small></p>
+<p class="legal-copy"><small>Saturn Wallet - Java API</small></p>
 </footer>
 </div>
 </div>

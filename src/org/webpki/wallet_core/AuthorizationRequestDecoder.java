@@ -8,28 +8,52 @@ import org.webpki.cbor.CBORMap;
 import org.webpki.cbor.CBORObject;
 import org.webpki.cbor.CBORTag;
 
+/**
+ * The <code>AuthorizationRequestDecoder</code> class is used by the wallet for
+ * decoding merchant (Payee) authorization requests.
+ * After <i>sucessfull</i> decoding, the data is used by the wallet for
+ * UI generation, credential selection, and (after authorization by the Payer),
+ * for creating a matching authorization response object.  See ${wallet-request-ui}.
+ */
 public class AuthorizationRequestDecoder extends TableExecutor{
 
+    static final String PAYMENT_REQUEST_NAME    = "paymentRequest";
     static final String SUPPORTED_NETWORKS_NAME = "supportedNetworks";
     static final String RECEIPT_URL_NAME        = "receiptUrl";
 
     private PaymentRequest paymentRequest;
+    /**
+     * Get payment request.
+     * @return See ${AuthorizationRequestDecoder.PAYMENT_REQUEST_NAME}
+     */
     public PaymentRequest getPaymentRequest() {
         return paymentRequest;
     }
 
     private String[] supportedNetworks;
+    /**
+     * Get supported payment networks.
+     * @return See ${AuthorizationRequestDecoder.SUPPORTED_NETWORKS_NAME}
+     */
     public String[] getSupportedNetworks() {
         return supportedNetworks;
     }
 
     private String optionalReceiptUrl;
+    /**
+     * Get optional receipt URL.
+     * @return See ${AuthorizationRequestDecoder.RECEIPT_URL_NAME}
+     */
     public String getOptionalReceiptUrl() {
         return optionalReceiptUrl;
     }
 
     AuthorizationRequestDecoder() {}
 
+    /**
+     * Constructor.
+     * @param authorizationRequest See ${authorization-request}.
+     */
     public AuthorizationRequestDecoder(CBORObject authorizationRequest) {
         CBORTag.COTX cotx = authorizationRequest.getTag().getCOTX();
         if (!cotx.id.equals(AUTHZ_REQUEST_ID)) {
@@ -52,7 +76,7 @@ public class AuthorizationRequestDecoder extends TableExecutor{
     String getTableString() {
         return new Table()
 
-            .add(PAYMENT_REQUEST_LBL, UnencryptedData.PAYMENT_REQUEST_NAME, Types.MAP,
+            .add(PAYMENT_REQUEST_LBL, PAYMENT_REQUEST_NAME, Types.MAP,
                 "${href.payment-request} is the core " +
                 "<code class='entity'>Payee</code> request object.")
 

@@ -8,13 +8,28 @@ import org.webpki.cbor.CBORObject;
 import org.webpki.cbor.CBORString;
 import org.webpki.cbor.CBORTag;
 
+/**
+ * 
+ * The <code>AuthorizationRequestEncoder</code> class in used by the requester (merchant)
+ * for invoking the wallet.  See ${wallet-initiation}.
+ */
 public class AuthorizationRequestEncoder {
 
     private CBORObject authorizationRequest;
+    /**
+     * Create <code>Authorization Request</code> object.
+     * @return Request encoded as {@link CBORObject}
+     */
     public CBORObject encode() {
         return authorizationRequest;
     }
     
+    /**
+     * Constructor.
+     * @param paymentRequest See ${AuthorizationRequestDecoder.PAYMENT_REQUEST_NAME}.
+     * @param supportedNetworks See ${AuthorizationRequestDecoder.SUPPORTED_NETWORKS_NAME}.
+     * @param optionalReceiptUrl See ${AuthorizationRequestDecoder.RECEIPT_URL_NAME}.
+     */
     public AuthorizationRequestEncoder(PaymentRequest paymentRequest,
                                        String[] supportedNetworks,
                                        String optionalReceiptUrl) {

@@ -8,7 +8,6 @@ import org.webpki.cbor.CBORString;
 
 public class UnencryptedData extends MapCommon {
 
-    static final String PAYMENT_REQUEST_NAME  = "paymentRequest";
     static final String PROVIDER_INFO_NAME    = "providerInfo";
     static final String LANGUAGE_NAME         = "language";
     static final String PAYEE_HOST_NAME       = "payeeHost";
@@ -49,7 +48,7 @@ public class UnencryptedData extends MapCommon {
     String getTableString() {
         return new Table()
 
-            .add(PAYMENT_REQUEST_LBL, PAYMENT_REQUEST_NAME, Types.MAP,
+            .add(PAYMENT_REQUEST_LBL, AuthorizationRequestDecoder.PAYMENT_REQUEST_NAME, Types.MAP,
                 "Through the inclusion of a copy of the ${href.payment-request} " +
                 "in the <code class='entity'>Payer</code> authorization, " +
                 "this object remains <i>authoritative</i> " +

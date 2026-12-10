@@ -42,10 +42,10 @@ public class ProviderInfo extends MapCommon {
         return new Table()
 
             .add(NETWORK_ID_LBL, NETWORK_ID_NAME, Types.TSTR,
-                CreateDocument.COPY_ATTRIBUTE)
+                CreateDocument.copyCredentialDatabaseAttribute(NETWORK_ID_NAME))
 
             .add(SERVICE_LOCATOR_LBL, SERVICE_LOCATOR_NAME, Types.TSTR,
-                CreateDocument.COPY_ATTRIBUTE)
+                CreateDocument.copyCredentialDatabaseAttribute(SERVICE_LOCATOR_NAME))
 
             .getTableString();
     }

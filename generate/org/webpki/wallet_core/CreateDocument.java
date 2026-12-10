@@ -68,9 +68,16 @@ public class CreateDocument {
 
     static final String CUSTOM_OBJECT = "found a credential";
 
-    static final String COPY_ATTRIBUTE =
-        "Copy of the same attribute of the selected payment credential in " +
+    static String putAttribute(Class<?> clazz, String attribute) {
+        return "<a href='#" + clazz.getSimpleName().toLowerCase() + "." 
+        + attribute.toLowerCase() + "'>" + attribute + "</a>";
+    }
+
+    static String copyCredentialDatabaseAttribute(String attribute) {
+        return "Copy of the " + putAttribute(CredentialDatabase.class, attribute) +
+        " attribute of the selected payment credential in " +
         "the ${href.credential-database}.";
+    }
 
     static final byte[] INSTANCE_KEY = HexaDecimal.decode(
         "7fdd851a3b9d2dafc5f0d00030e22b9343900cd42ede4948568a4a2ee655291a");
@@ -301,32 +308,24 @@ public class CreateDocument {
     }
 
     void updateJavaInternalLinks(Class<?> clazz)  {
-    // <a href='../../../../doc/index.html#cred-db.authzpublickey' class='webpkilink'>authzPublicKey</a>
- /*
-        for (int pos = 0; (pos = template.indexOf("${")) > 0; ) {
-            int last = template.indexOf('}', pos);
-            if (pos > last) walletError("fuk");
-            template = template.substring(0, pos) + 
-                "<a href='../../../../doc/index.html#" +  + template.substring(++last);
-  */
-        System.out.println(clazz.getSimpleName());
+//        System.out.println(clazz.getSimpleName());
         for (Field field : clazz.getDeclaredFields()) {
-         //   System.out.println(field.getModifiers());
+//            System.out.println(field.getModifiers());
             if (field.getModifiers() == 24 || field.getModifiers() == 25) {
-   //             System.out.println(field.getName());
+//                System.out.println(field.getName());
                 try {
-              //      System.out.println((String)(field.get(null)));
+//                    System.out.println((String)(field.get(null)));
                     String test = "${" + clazz.getSimpleName() +
                         "." + field.getName() + "}";
                     while (true) {
                         int start = template.indexOf(test);
                         if (start < 0) break;
                         String name = (String) field.get(null);
-                        System.out.println(template.substring(start, start + test.length()));
+//                        System.out.println(template.substring(start, start + test.length()));
                         template = template.substring(0, start) + 
                             "<a href='../../../../doc/index.html#" + 
                             clazz.getSimpleName().toLowerCase() +
-                            "." + name.toLowerCase() + "'><code>" + 
+                            "." + name.toLowerCase() + "'><code style='font-weight:bold'>" + 
                             name + "</code></a>" + template.substring(start + test.length());
 
                     }
@@ -335,6 +334,19 @@ public class CreateDocument {
                 }
             }
         } 
+    }
+
+    void javaDocReference(Class<?> clazz) {
+        String name = clazz.getSimpleName();
+        String test = "${" + name + "}";
+        int start = template.indexOf(test);
+        if (start < 0) {
+            throw new RuntimeException("Not found: " + test);
+        }
+        template = template.substring(0, start) + 
+                    "<a href='../javadoc/org/webpki/wallet_core/" + 
+                    name + ".html'>" + name + "</a>" +
+                    template.substring(start + test.length());
     }
 
     void updateJavaTOCLinks(Class<?> clazz) {
@@ -348,13 +360,29 @@ public class CreateDocument {
                 if (start < 0) break;
                 template = template.substring(0, start) + 
                            "<a href='../../../../doc/index.html#" + 
-                           tocEntry.id + "'>" + tocEntry.name.replace("&nbsp; ", " ") + "</a>" +
+                           tocEntry.id + "'><code style='font-weight:bold'>" + 
+                           tocEntry.name.replace("&nbsp; ", "&nbsp;") + "</code></a>" +
                            template.substring(start + test.length());
             }
         }
         updateJavaInternalLinks(CredentialDatabase.class);
         updateJavaInternalLinks(SignedAuthorization.class);
+        updateJavaInternalLinks(PaymentRequest.class);
+        updateJavaInternalLinks(AuthorizationRequestDecoder.class);
+
+        checkForMissingMacros();
+
         IO.writeFile(documentFileName, template);    
+    }
+
+    void checkForMissingMacros() {
+        int start = template.indexOf("${");
+        if (start > 0) {
+            int end = template.indexOf("}", start);
+            if (end > 0 && end - start < 70)
+            throw new RuntimeException("unresolved macro: " + 
+                template.substring(start, end + 1));
+        }
     }
 
     CreateDocument(String templateFileName, 
@@ -474,13 +502,15 @@ public class CreateDocument {
             }
             s.append('\n');
         }
+
+        javaDocReference(AuthorizationRequestEncoder.class);
+        javaDocReference(AuthorizationRequestDecoder.class);
+        javaDocReference(AuthorizationResponseEncoder.class);
+        javaDocReference(AuthorizationResponseDecoder.class);
+
         updateTemplate("toc", s.toString());
-        
-        int macroPosition = template.indexOf("${");
-        if (macroPosition > 0) {
-            throw new RuntimeException("unresolved macro: " + 
-                template.substring(macroPosition, template.indexOf('}', macroPosition) + 1));
-        }
+
+        checkForMissingMacros();
  
         IO.writeFile(documentFileName, template);
 
@@ -489,7 +519,10 @@ public class CreateDocument {
         }
         updateJavaTOCLinks(AuthorizationResponseEncoder.class);
         updateJavaTOCLinks(AuthorizationResponseDecoder.class);
-
+        updateJavaTOCLinks(PaymentRequest.class);
+        updateJavaTOCLinks(AuthorizationRequestEncoder.class);
+        updateJavaTOCLinks(AuthorizationRequestDecoder.class);
+        updateJavaTOCLinks(UnencryptedData.class);
     }
   
     public static void main(String[] args) {

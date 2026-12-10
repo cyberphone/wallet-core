@@ -127,6 +127,13 @@ public class AuthorizationResponseDecoder extends TableExecutor {
 
     private AuthorizationResponseDecoder authorizationResponseDecoder;
 
+    /**
+     * Constructor.
+     * <p>
+     * Note that the <code>get*()</code> methods will throw {@link NullPointerException} if called 
+     * before {@link #decode(CBORObject)} has been invoked.
+     * </p>
+     */
     public AuthorizationResponseDecoder() {
         authorizationResponseDecoder = this;
     }

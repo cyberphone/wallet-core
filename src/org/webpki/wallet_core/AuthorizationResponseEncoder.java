@@ -31,7 +31,7 @@ import org.webpki.crypto.CryptoRandom;
  */
 public class AuthorizationResponseEncoder {
 
-    enum PARAMETERS {
+    static enum PARAMETERS {
         setUnencryptedData(true),
         setSignatureParameters(true),
         setEncryptionParameters(true),
@@ -130,7 +130,8 @@ public class AuthorizationResponseEncoder {
      * @param authzPrivateKey See: ${CredentialDatabase.AUTHZ_KEY_HANDLE_NAME}
      * @param authzAlg See: ${CredentialDatabase.AUTHZ_ALG_NAME}
      * @param authzPublicKey See: ${CredentialDatabase.AUTHZ_PUBLIC_KEY_NAME}
-     * @param optionalAuthzKeyId See: ${CredentialDatabase.AUTHZ_KEY_ID_NAME} and {@link CBORCryptoUtils#getThumbPrint(PublicKey)}
+     * @param optionalAuthzKeyId See: ${CredentialDatabase.AUTHZ_KEY_ID_NAME} and 
+     * {@link CBORCryptoUtils#getThumbPrint(PublicKey)}
      * @return <code>this</code>
      */
     public AuthorizationResponseEncoder setSignatureParameters(PrivateKey authzPrivateKey,

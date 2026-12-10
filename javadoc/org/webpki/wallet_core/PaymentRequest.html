@@ -81,8 +81,7 @@
 <hr>
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">PaymentRequest</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">The <code>PaymentRequest</code> object holds the transaction data of a request,
- Transactions are authorized by the <code>Payer</code> through a signature.</div>
+<div class="block">The <code>PaymentRequest</code> class holds the transaction data of a request,</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -99,7 +98,9 @@
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;currency,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;referenceId,
  <a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORObject.html" title="class or interface in org.webpki.cbor" class="external-link">CBORObject</a>&nbsp;nonDirectPayment)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Constructor.</div>
+</div>
 <div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(org.webpki.cbor.CBORObject)" class="member-name-link">PaymentRequest</a><wbr>(<a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORObject.html" title="class or interface in org.webpki.cbor" class="external-link">CBORObject</a>&nbsp;paymentRequest)</code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
 </div>
@@ -118,7 +119,9 @@
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAmount()" class="member-name-link">getAmount</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Get requested amount.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCommonName()" class="member-name-link">getCommonName</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -126,7 +129,9 @@
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCurrency()" class="member-name-link">getCurrency</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Get requested currency.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORMap.html" title="class or interface in org.webpki.cbor" class="external-link">CBORMap</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEncoded()" class="member-name-link">getEncoded</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -134,10 +139,14 @@
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORTag.html" title="class or interface in org.webpki.cbor" class="external-link">CBORTag</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getNonDirectPayment()" class="member-name-link">getNonDirectPayment</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Get requested non-direct payment option.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getReferenceId()" class="member-name-link">getReferenceId</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Get requester reference ID.</div>
+</div>
 </div>
 </div>
 </div>
@@ -163,6 +172,15 @@
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;currency,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;referenceId,
  <a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORObject.html" title="class or interface in org.webpki.cbor" class="external-link">CBORObject</a>&nbsp;nonDirectPayment)</span></div>
+<div class="block">Constructor.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>commonName</code> - See <a href='../../../../doc/index.html#paymentrequest.commonname'><code style='font-weight:bold'>commonName</code></a></dd>
+<dd><code>amount</code> - See <a href='../../../../doc/index.html#paymentrequest.amount'><code style='font-weight:bold'>amount</code></a></dd>
+<dd><code>currency</code> - See <a href='../../../../doc/index.html#paymentrequest.currency'><code style='font-weight:bold'>currency</code></a></dd>
+<dd><code>referenceId</code> - See <a href='../../../../doc/index.html#paymentrequest.referenceid'><code style='font-weight:bold'>referenceId</code></a></dd>
+<dd><code>nonDirectPayment</code> - See <a href='../../../../doc/index.html#paymentrequest.nondirectpayment'><code style='font-weight:bold'>nonDirectPayment</code></a></dd>
+</dl>
 </section>
 </li>
 <li>
@@ -183,7 +201,10 @@
 <section class="detail" id="getCommonName()">
 <h3>getCommonName</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getCommonName</span>()</div>
-<div class="block">Get common name of the requester (merchant).</div>
+<div class="block">Get common name of the requester (merchant).
+ <p>
+ See <a href='../../../../doc/index.html#paymentrequest.commonname'><code style='font-weight:bold'>commonName</code></a>.
+ </p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>Name string</dd>
@@ -194,24 +215,56 @@
 <section class="detail" id="getAmount()">
 <h3>getAmount</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getAmount</span>()</div>
+<div class="block">Get requested amount.
+ <p>
+ See <a href='../../../../doc/index.html#paymentrequest.amount'><code style='font-weight:bold'>amount</code></a>.
+ </p></div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>Amount string</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="getCurrency()">
 <h3>getCurrency</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getCurrency</span>()</div>
+<div class="block">Get requested currency.
+ <p>
+ See <a href='../../../../doc/index.html#paymentrequest.currency'><code style='font-weight:bold'>currency</code></a>.
+ </p></div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>Currency string</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="getReferenceId()">
 <h3>getReferenceId</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getReferenceId</span>()</div>
+<div class="block">Get requester reference ID.
+ <p>
+ See <a href='../../../../doc/index.html#paymentrequest.referenceid'><code style='font-weight:bold'>referenceId</code></a>.
+ </p></div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>Reference ID string</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="getNonDirectPayment()">
 <h3>getNonDirectPayment</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORTag.html" title="class or interface in org.webpki.cbor" class="external-link">CBORTag</a></span>&nbsp;<span class="element-name">getNonDirectPayment</span>()</div>
+<div class="block">Get requested non-direct payment option.
+ <p>
+ See <a href='../../../../doc/index.html#paymentrequest.nondirectpayment'><code style='font-weight:bold'>nonDirectPayment</code></a>.
+ </p></div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>Non-direct option or <code>null</code></dd>
+</dl>
 </section>
 </li>
 <li>
@@ -234,7 +287,7 @@
 </main>
 <footer role="contentinfo">
 <hr>
-<p class="legal-copy"><small>${doc.bottom}</small></p>
+<p class="legal-copy"><small>Saturn Wallet - Java API</small></p>
 </footer>
 </div>
 </div>
