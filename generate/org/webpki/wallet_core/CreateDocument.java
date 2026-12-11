@@ -242,7 +242,7 @@ public class CreateDocument {
 
         AuthorizationResponseDecoder authorizationResponseDecoder =
             new AuthorizationResponseDecoder();
-        CBORMap authorizationSignature = authorizationResponseDecoder.setEncryptionKeyLocator(
+        CBORMap authorizationSignature = authorizationResponseDecoder.setDecryptionKeyLocator(
             new CBORAsymKeyDecrypter.KeyLocator() {
 
             @Override

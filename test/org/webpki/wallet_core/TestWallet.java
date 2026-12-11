@@ -379,7 +379,7 @@ public class TestWallet {
         CBORObject encoded = authorizationResponseEncoder.encode();
 
         AuthorizationResponseDecoder authorizationResponseDecoder =
-            new AuthorizationResponseDecoder().setEncryptionKeyLocator(
+            new AuthorizationResponseDecoder().setDecryptionKeyLocator(
                         new CBORAsymKeyDecrypter.KeyLocator() {
 
             @Override

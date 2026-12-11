@@ -35,13 +35,18 @@ public class AuthorizationResponseDecoder extends TableExecutor {
     /**
      * Get custom object.
      * 
-     * Get a custom object intended for usage after the call to {@link decode} has been executed.
-     * @return the <i>optional</i> data set by {@link setCustomObject}  
+     * Get a custom object intended for usage after the call to {@link #decode(CBORObject)} has been executed.
+     * @return the <i>optional</i> data set by {@link #setCustomObject(Object)}  
      */
     public Object getCustomObject() {
         return customObject;
     }
 
+    /**
+     * Set custom object.
+     * @param customObject Any Java object as well as <code>null</code>.
+     * @see getCustomObject
+     */
     public void setCustomObject(Object customObject) {
         this.customObject = customObject;
     }
@@ -104,6 +109,10 @@ public class AuthorizationResponseDecoder extends TableExecutor {
         return authzPublicKey;
     }
 
+    /**
+     * <code>CredentialRetrival</code> provides an interface for
+     * retrieving credentials.
+     */
     public static interface CredentialRetrival {
         /** 
          * Lookup of credential data needed for valdating 
@@ -123,30 +132,39 @@ public class AuthorizationResponseDecoder extends TableExecutor {
 
     private CredentialRetrival credentialRetrival;
 
-    private CBORAsymKeyDecrypter.KeyLocator encryptionKeyLocator;
+    private CBORAsymKeyDecrypter.KeyLocator decryptionKeyLocator;
 
     private AuthorizationResponseDecoder authorizationResponseDecoder;
 
     /**
      * Constructor.
-     * <p>
+     *
      * Note that the <code>get*()</code> methods will throw {@link NullPointerException} if called 
      * before {@link #decode(CBORObject)} has been invoked.
-     * </p>
      */
     public AuthorizationResponseDecoder() {
         authorizationResponseDecoder = this;
     }
 
+    /**
+     * Set credential retrieval interface.
+     * @param credentialRetrival Interface.
+     * @return <code>this</code>
+     */
     public AuthorizationResponseDecoder
         setCredentialRetrival(CredentialRetrival credentialRetrival) {
             this.credentialRetrival = credentialRetrival;
         return this;
     }
 
+    /**
+     * Set decryption key locator interface.
+     * @param decryptionKeyLocator Interface.
+     * @return <code>this</code>
+     */
     public AuthorizationResponseDecoder
-        setEncryptionKeyLocator(CBORAsymKeyDecrypter.KeyLocator encryptionKeyLocator) {
-            this.encryptionKeyLocator = encryptionKeyLocator;
+        setDecryptionKeyLocator(CBORAsymKeyDecrypter.KeyLocator decryptionKeyLocator) {
+            this.decryptionKeyLocator = decryptionKeyLocator;
         return this;
     }
 
@@ -154,9 +172,9 @@ public class AuthorizationResponseDecoder extends TableExecutor {
      * Decode authorization data.
      * <p>
      * After the {@link AuthorizationResponseDecoder} has been constructed and the mandatory
-     * methods {@link #setEncryptionKeyLocator(CBORAsymKeyDecrypter.KeyLocator)} and 
+     * methods {@link #setDecryptionKeyLocator(CBORAsymKeyDecrypter.KeyLocator)} and 
      * {@link #setCredentialRetrival(CredentialRetrival)} has been
-     * called {@link #decode(CBORObject)} is called to activate the decoding process.
+     * called, {@link #decode(CBORObject)} is called to activate the decoding process.
      * </p>
      * <p>
      * NOTE: the <code>get*()</code> methods must not be called before
@@ -167,13 +185,13 @@ public class AuthorizationResponseDecoder extends TableExecutor {
      * @return The decrypted signed data.  Mainly intended for debugging and logging.
      */
     public CBORMap decode(CBORObject authorizationResponse) {
-        if (encryptionKeyLocator == null) {
+        if (decryptionKeyLocator == null) {
             walletError(ERROR_MISSING_CALL, "setEncryptionKeyLocator");
         }
         if (credentialRetrival == null) {
             walletError(ERROR_MISSING_CALL, "setCredentialRetrival");
         }
-        CBORMap decryptedData = CBORDecoder.decode(new CBORAsymKeyDecrypter(encryptionKeyLocator)
+        CBORMap decryptedData = CBORDecoder.decode(new CBORAsymKeyDecrypter(decryptionKeyLocator)
             .setTagPolicy(CBORCryptoUtils.POLICY.MANDATORY, new CBORCryptoUtils.Collector() {
 
             @Override
@@ -252,9 +270,10 @@ public class AuthorizationResponseDecoder extends TableExecutor {
                 "<div style='padding-top:0.5em'>See also ${href.decryption}.</div>")
 
             .add(CBORCryptoConstants.CXF_ALGORITHM_LBL, ALGORITHM_NAME, Types.INT32,
-                "Copy of the <kbd>" +
-                CredentialDatabase.ENC_CONTENT_ALG_NAME +
-                "</kbd> attribute of the selected payment credential in the " +
+                "Copy of the " +
+                CreateDocument.putAttribute(CredentialDatabase.class,
+                                            CredentialDatabase.ENC_CONTENT_ALG_NAME) +
+                " attribute of the selected payment credential in the " +
                 "${href.credential-database}.")
 
             .add(CBORCryptoConstants.CEF_IV_LBL, IV_NAME, Types.BSTR,

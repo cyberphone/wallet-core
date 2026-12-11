@@ -93,23 +93,32 @@ public class CredentialDatabase extends TableExecutor {
             "a size of <code>300&times;180</code> pixels.</div>");
 
         add(AUTHZ_ALG_NAME, Types.INT32,
-            "COSE signature algorithm to use for creating " +
-            "${href.signed-authorization} objects.");
+            "COSE signature algorithm to use for creating the " +
+            CreateDocument.putAttribute(SignedAuthorization.class,
+                                        SignedAuthorization.AUTHZ_SIGNATURE_NAME) + 
+            " object of the ${href.signed-authorization}");
 
         add(AUTHZ_KEY_HANDLE_NAME, Types.PS,
-            "Local handle to the private key to use for creating " +
-            "${href.signed-authorization} objects.");
+            "Local handle to the private key to use for creating the " +
+            CreateDocument.putAttribute(SignedAuthorization.class,
+                                        SignedAuthorization.AUTHZ_SIGNATURE_NAME) + 
+            " object of the ${href.signed-authorization}");
 
         add(AUTHZ_PUBLIC_KEY_NAME, Types.PS,
-            "Authorization public key for inclusion in " +
-            "${href.signed-authorization} objects.");
+            "Authorization public key for <i>optional</i> inclusion in the " +
+            CreateDocument.putAttribute(SignedAuthorization.class, 
+                                        SignedAuthorization.AUTHZ_SIGNATURE_NAME) +
+            " object of the ${href.signed-authorization}.");
         
         add(AUTHZ_KEY_ID_NAME, Types.INT32,
             "<i>Optional</i>: If the <kbd>" +
             AUTHZ_KEY_ID_NAME +
             "</kbd> attribute is defined, it <b>must</b> be " +
-            "featured in ${href.signed-authorization} objects instead of <kbd>" +
-            AUTHZ_PUBLIC_KEY_NAME + "</kbd>.");
+            "featured in the "  +
+            CreateDocument.putAttribute(SignedAuthorization.class,
+                                        SignedAuthorization.AUTHZ_SIGNATURE_NAME) + 
+            " object of the ${href.signed-authorization} " +
+            "instead of <kbd>" + AUTHZ_PUBLIC_KEY_NAME + "</kbd>.");
 
         add(ENC_CONTENT_ALG_NAME, Types.INT32,
             "COSE content encryption algorithm to use for creating " +
