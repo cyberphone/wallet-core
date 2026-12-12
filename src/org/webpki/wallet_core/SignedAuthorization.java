@@ -4,7 +4,12 @@ import static org.webpki.wallet_core.MessageCommon.*;
 
 import org.webpki.cbor.CBORCryptoConstants;
 
-class SignedAuthorization extends TableExecutor {
+/**
+ * The <code>SignedAuthorization</code> class is only used for documentation purposes.
+ * See {@link AuthorizationResponseDecoder#getSignedAuthorization()} and
+ * {@link AuthorizationResponseEncoder#getSignedAuthorization()}.
+ */
+public class SignedAuthorization extends TableExecutor {
 
     static final String UNENCRYPTED_DATA_NAME    = "unencryptedData";
     static final String RESPONSE_ENCRYPTION_NAME = "responseEncryption";
@@ -15,6 +20,8 @@ class SignedAuthorization extends TableExecutor {
     static final String WALLET_DATA_NAME         = "walletData";
     static final String LOCATION_NAME            = "location";
     static final String AUTHZ_SIGNATURE_NAME     = "authzSignature";
+ 
+    SignedAuthorization() {}
 
     @Override
     String getTableString() {

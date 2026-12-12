@@ -33,6 +33,7 @@ import org.webpki.util.HexaDecimal;
 
 import org.webpki.util.IO;
 import org.webpki.util.UTF8;
+import org.webpki.wallet_core.AuthorizationResponseDecoder.CredentialRetrival;
 
 public class CreateDocument {
 
@@ -379,7 +380,15 @@ public class CreateDocument {
     }
 
     void updateJavaTOCLinks(Class<?> clazz) {
-        String documentFileName = updateJavaDoc + clazz.getSimpleName() + ".html";
+        updateJavaTOCLinks(clazz, null);
+    }
+
+    void updateJavaTOCLinks(Class<?> primary, Class<?> secondary) {
+        String documentFileName = updateJavaDoc + primary.getSimpleName();
+        if (secondary != null) {
+            documentFileName += "." + secondary.getSimpleName();
+        }
+        documentFileName += ".html";
         template = UTF8.decode(IO.readFile(documentFileName));
         for (TOCEntry tocEntry : tocEntries) {
     //        System.out.println(tocEntry.id + " " + tocEntry.rawId + " " + tocEntry.name);
@@ -398,7 +407,8 @@ public class CreateDocument {
         updateJavaInternalLinks(SignedAuthorization.class);
         updateJavaInternalLinks(PaymentRequest.class);
         updateJavaInternalLinks(AuthorizationRequestDecoder.class);
-
+        updateJavaInternalLinks(UnencryptedData.class);
+ 
         checkForMissingMacros();
 
         IO.writeFile(documentFileName, template);    
@@ -537,6 +547,7 @@ public class CreateDocument {
         javaDocReference(AuthorizationRequestDecoder.class);
         javaDocReference(AuthorizationResponseEncoder.class);
         javaDocReference(AuthorizationResponseDecoder.class);
+ //       javaDocReference(UnencryptedData.class);
 
         updateTableLinks(UnencryptedData.class);
         updateTableLinks(SignedAuthorization.class);
@@ -558,6 +569,7 @@ public class CreateDocument {
         updateJavaTOCLinks(PaymentRequest.class);
         updateJavaTOCLinks(AuthorizationRequestEncoder.class);
         updateJavaTOCLinks(AuthorizationRequestDecoder.class);
+        updateJavaTOCLinks(AuthorizationResponseDecoder.class, CredentialRetrival.class);
         updateJavaTOCLinks(UnencryptedData.class);
     }
   

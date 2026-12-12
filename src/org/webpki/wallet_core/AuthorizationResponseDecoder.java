@@ -24,7 +24,7 @@ import org.webpki.crypto.AsymSignatureAlgorithms;
 public class AuthorizationResponseDecoder extends TableExecutor {
 
     static final String CUSTOM_DATA_NAME    = "customData";
-    static final String ALGORITHM_NAME      = "algorithm";
+    static final String ALGORITHM_NAME      = Signature.ALGORITHM_NAME;
     static final String CIPHER_TEXT_NAME    = "cipherText";
     static final String IV_NAME             = "iv";
     static final String TAG_NAME            = "tag";
@@ -54,59 +54,100 @@ public class AuthorizationResponseDecoder extends TableExecutor {
     private UnencryptedData unencryptedData;
 
     private OffsetDateTime timeStamp;
+    /**
+     * Get time-stamp.
+     * @return ${SignedAuthorization.TIME_STAMP_NAME}
+     */
     public OffsetDateTime getTimeStamp() {
         return timeStamp;
     }
 
     private String accountId;
+    /**
+     * Get account ID.
+     * @return ${SignedAuthorization.ACCOUNT_ID_NAME}
+     */
     public String getAccountId() {
         return accountId;
     }
 
     private Location location;
+    /**
+     * Get location.
+     * 
+     * Optional location information.
+     * @return ${SignedAuthorization.LOCATION_NAME}
+     */
     public Location getLocation() {
         return location;
     }
 
     private WalletData walletData;
+    /**
+     * Get wallet data.
+     * @return ${SignedAuthorization.WALLET_DATA_NAME}
+     */
     public WalletData getWalletData() {
         return walletData;
     }
 
     private PlatformData platformData;
+    /**
+     * Get platform data.
+     * @return ${SignedAuthorization.PLATFORM_DATA_NAME}
+     */
     public PlatformData getPlatformData() {
         return platformData;
     }
 
     private ResponseEncryption responseEncryption;
+    /**
+     * Get response encryption.
+     * @return ${SignedAuthorization.RESPONSE_ENCRYPTION_NAME}
+     */
     public ResponseEncryption getResponseEncryption() {
         return responseEncryption;
     }
 
     private String serialNumber;
+    /**
+     * Get serial number.
+     * @return ${SignedAuthorization.SERIAL_NUMBER_NAME}
+     */
     public String getSerialNumber() {
         return serialNumber;
     }
 
+    /**
+     * Get payee host.
+     * @return ${UnencryptedData.PAYEE_HOST_NAME}
+     */
     public String getPayeeHost() {
         return unencryptedData.payeeHost;
     }
 
+    /**
+     * Get language.
+     * @return ${UnencryptedData.LANGUAGE_NAME}
+     */
     public String getLanguage() {
         return unencryptedData.language;
     }
 
+    /**
+     * Get provider information.
+     * @return ${UnencryptedData.PROVIDER_INFO_NAME}
+     */
     public ProviderInfo getProviderInfo() {
         return unencryptedData.providerInfo;
     }
 
+    /**
+     * Get payment request.
+     * @return ${UnencryptedData.PAYMENT_REQUEST_NAME}
+     */
     public PaymentRequest getPaymentRequest() {
         return unencryptedData.paymentRequest;
-    }
-
-    private PublicKey authzPublicKey;
-    public PublicKey getAuthzPublicKey() {
-        return authzPublicKey;
     }
 
     /**
@@ -118,11 +159,13 @@ public class AuthorizationResponseDecoder extends TableExecutor {
          * Lookup of credential data needed for valdating 
          * the authorization.
          * 
-         * @param optionalAuthzPublicKey  Defined 
-         * @param optionalAuthzKeyId
-         * @param authzAlg
-         * @param authorizationResponseDecoder
-         * @return
+         * @param optionalAuthzPublicKey ${CredentialDatabase.AUTHZ_PUBLIC_KEY_NAME} or
+         * <code>null</code> if ${CredentialDatabase.AUTHZ_KEY_ID_NAME} is defined.
+         * @param optionalAuthzKeyId ${CredentialDatabase.AUTHZ_KEY_ID_NAME}.
+         * May be <code>null</code>.
+         * @param authzAlg ${CredentialDatabase.AUTHZ_ALG_NAME}.
+         * @param authorizationResponseDecoder Parent object.
+         * @return Public key needed for verifying the ${signed-authorization}.
          */
         public PublicKey lookup(PublicKey optionalAuthzPublicKey, 
                                 CBORObject optionalAuthzKeyId, 
@@ -146,6 +189,19 @@ public class AuthorizationResponseDecoder extends TableExecutor {
         authorizationResponseDecoder = this;
     }
 
+    private CBORMap signedAuthorization;
+    /**
+     * Get authorization signature object.
+     * 
+     * See ${signed-authorization}.
+     * @return {@link CBORMap}.
+     */
+    public CBORMap getSignedAuthorization() {
+        if (signedAuthorization == null) {
+            walletError("\"getSignedAuthorization()\" must only be called after \"decode()\"");
+        }
+        return signedAuthorization;
+    }
     /**
      * Set credential retrieval interface.
      * @param credentialRetrival Interface.
@@ -212,7 +268,7 @@ public class AuthorizationResponseDecoder extends TableExecutor {
         }).decrypt(authorizationResponse)).getMap();
 
         // Reassemble SignedAuthorization.
-        CBORMap signedAuthorization = new CBORMap().set(UNENCRYPTED_DATA_LBL, 
+        signedAuthorization = new CBORMap().set(UNENCRYPTED_DATA_LBL, 
                 unencryptedData.mapObject).merge(decryptedData);
 
         // Retrieve all data.  Note that UnencryptedData is already decoded.
@@ -248,7 +304,6 @@ public class AuthorizationResponseDecoder extends TableExecutor {
                                 CredentialDatabase.AUTHZ_PUBLIC_KEY_NAME,
                                 CredentialDatabase.AUTHZ_KEY_ID_NAME);
                 }
-                authzPublicKey = optionaAuthzPublicKey;
                 return credentialRetrival.lookup(optionaAuthzPublicKey, 
                                                  optionalAuthzKeyId,
                                                  SignatureAlgorithm,

@@ -4,6 +4,7 @@ import org.webpki.cbor.CBORCryptoConstants;
 
 public class Signature extends TableExecutor {
 
+    static final String ALGORITHM_NAME       = "algorithm";
     static final String KEY_ID_NAME          = KeyEncryption.KEY_ID_NAME;
     static final String PUBLIC_KEY_NAME      = KeyEncryption.PUBLIC_KEY_NAME;
     static final String SIGNATURE_VALUE_NAME = "signatureValue";
@@ -12,8 +13,7 @@ public class Signature extends TableExecutor {
     String getTableString() {
         return new Table()
 
-            .add(CBORCryptoConstants.CXF_ALGORITHM_LBL, 
-                AuthorizationResponseDecoder.ALGORITHM_NAME, Types.INT32, 
+            .add(CBORCryptoConstants.CXF_ALGORITHM_LBL, ALGORITHM_NAME, Types.INT32, 
                 "Copy of the " + 
                 CreateDocument.putAttribute(CredentialDatabase.class,
                                             CredentialDatabase.AUTHZ_ALG_NAME) +

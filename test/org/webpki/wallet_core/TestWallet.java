@@ -432,7 +432,7 @@ public class TestWallet {
                    authorizationResponseDecoder.getCustomObject().equals(
                        CreateDocument.CUSTOM_OBJECT));
 
-        assertTrue("equal", authorizationResponseEncoder.getSignedData().equals(signedData));       
+        assertTrue("equal", authorizationResponseEncoder.getSignedAuthorization().equals(signedData));       
 
         return authorizationResponseEncoder;
     }
@@ -446,7 +446,7 @@ public class TestWallet {
             CreateDocument.LATITUDE, CreateDocument.LONGITUDE,
             responseEncryption,
             true   
-        ).getSignedData().toString());
+        ).getSignedAuthorization().toString());
 
         oneResponeEncode(
             null,

@@ -27,7 +27,8 @@ import org.webpki.crypto.CryptoRandom;
 
 /**
  * The <code>AuthorizationResponseEncoder</code> class is used by the
- * wallet for creating a payer authorization object (${payer-authorization}).
+ * <code>wallet</code> for creating a payer authorization object.
+ * See (${payer-authorization}).
  */
 public class AuthorizationResponseEncoder {
 
@@ -61,17 +62,19 @@ public class AuthorizationResponseEncoder {
 
     private CBORMap map = new CBORMap();
 
-    private CBORMap signedData;
+    private CBORMap signedAuthorization;
 
     /**
-     * Get unencrypted signature object.
-     * @return 
+     * Get authorization signature object.
+     * 
+     * See ${signed-authorization}.
+     * @return {@link CBORMap}.
      */
-    public CBORMap getSignedData() {
-        if (signedData == null) {
-            walletError("\"getSignedData()\" must only be called after \"encode()\"");
+    public CBORMap getSignedAuthorization() {
+        if (signedAuthorization == null) {
+            walletError("\"getSignedAuthorization()\" must only be called after \"encode()\"");
         }
-        return signedData;
+        return signedAuthorization;
     }
 
     private void rsaTest(PublicKey publicKey) {
@@ -120,7 +123,7 @@ public class AuthorizationResponseEncoder {
     /**
      * Set authorization signature parameters.
      * <p>
-     * This <i>mandatory</i> method must be called <i>before</i> calling {@link #encode()}.
+     * This <i>mandatory</i> method must be called <i>before</i> invoking {@link #encode()}.
      * </p>
      * <p>
      * If ${CredentialDatabase.AUTHZ_KEY_ID_NAME} is defined (not <code>null</code>),
@@ -156,7 +159,7 @@ public class AuthorizationResponseEncoder {
     /**
      * Set authorization encryption parameters.
      * <p>
-     * This <i>mandatory</i> method must be called <i>before</i> calling {@link #encode()}.
+     * This <i>mandatory</i> method must be called <i>before</i> invoking {@link #encode()}.
      * </p>
      * If ${CredentialDatabase.ENC_KEY_ID_NAME} is defined (not <code>null</code>),
      * the ${CredentialDatabase.ENC_PUBLIC_KEY_NAME} will be not be featured in
@@ -315,7 +318,7 @@ public class AuthorizationResponseEncoder {
                 .set(ACCOUNT_ID_LBL, new CBORString(accountId)));
 
         // Save SignedAuthorization before it gets manipulated.
-        signedData = map.clone().getMap();
+        signedAuthorization = map.clone().getMap();
 
         // Remove UnencryptedData from the object that is to be encrypted.
         map.remove(UNENCRYPTED_DATA_LBL);
