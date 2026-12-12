@@ -48,9 +48,10 @@ public class ResponseEncryption extends MapCommon {
     String getTableString() {
         return new Table()
             .add(ALGORITHM_LBL, ALGORITHM_NAME, Types.INT32,
-                "Copy of the <kbd>" +
-                CredentialDatabase.ENC_CONTENT_ALG_NAME +
-                "</kbd> attribute of the selected payment credential in the " +
+                "Copy of the " +
+                CreateDocument.putAttribute(CredentialDatabase.class,
+                                            CredentialDatabase.ENC_CONTENT_ALG_NAME) +
+                " attribute of the selected payment credential in the " +
                 "${href.credential-database}.")
 
             .add(INSTANCE_KEY_LBL, INSTANCE_KEY_NAME, Types.BSTR,

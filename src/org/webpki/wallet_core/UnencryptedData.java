@@ -8,9 +8,10 @@ import org.webpki.cbor.CBORString;
 
 public class UnencryptedData extends MapCommon {
 
-    static final String PROVIDER_INFO_NAME    = "providerInfo";
-    static final String LANGUAGE_NAME         = "language";
-    static final String PAYEE_HOST_NAME       = "payeeHost";
+    static final String PAYMENT_REQUEST_NAME = AuthorizationRequestDecoder.PAYMENT_REQUEST_NAME;
+    static final String PROVIDER_INFO_NAME   = "providerInfo";
+    static final String LANGUAGE_NAME        = "language";
+    static final String PAYEE_HOST_NAME      = "payeeHost";
 
     PaymentRequest paymentRequest;
 

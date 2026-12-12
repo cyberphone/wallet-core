@@ -335,6 +335,35 @@ public class CreateDocument {
             }
         } 
     }
+    
+    void updateTableLinks(Class<?> clazz)  {
+//        System.out.println(clazz.getSimpleName());
+        for (Field field : clazz.getDeclaredFields()) {
+//            System.out.println(field.getModifiers());
+            if (field.getModifiers() == 24 || field.getModifiers() == 25) {
+//                System.out.println(field.getName());
+                try {
+//                    System.out.println((String)(field.get(null)));
+                    String test = "${" + clazz.getSimpleName() +
+                        "." + field.getName() + "}";
+                    while (true) {
+                        int start = template.indexOf(test);
+                        if (start < 0) break;
+                        String name = (String) field.get(null);
+//                        System.out.println(template.substring(start, start + test.length()));
+                        template = template.substring(0, start) + 
+                            "<a href='#" + 
+                            clazz.getSimpleName().toLowerCase() +
+                            "." + name.toLowerCase() + "'>" + 
+                            name + "</a>" + template.substring(start + test.length());
+
+                    }
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        } 
+    }
 
     void javaDocReference(Class<?> clazz) {
         String name = clazz.getSimpleName();
@@ -421,6 +450,7 @@ public class CreateDocument {
         replace(new ProviderInfo());
         replace(new ResponseEncryption());
         replace(new SignedAuthorization());
+        replace(new Signature());
 
         innerCount = 0;
         replace(new CredentialDatabase());
@@ -507,6 +537,12 @@ public class CreateDocument {
         javaDocReference(AuthorizationRequestDecoder.class);
         javaDocReference(AuthorizationResponseEncoder.class);
         javaDocReference(AuthorizationResponseDecoder.class);
+
+        updateTableLinks(UnencryptedData.class);
+        updateTableLinks(SignedAuthorization.class);
+        updateTableLinks(ProviderInfo.class);
+        updateTableLinks(AuthorizationRequestDecoder.class);
+        updateTableLinks(Signature.class);
 
         updateTemplate("toc", s.toString());
 

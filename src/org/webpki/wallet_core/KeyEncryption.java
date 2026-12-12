@@ -31,8 +31,10 @@ public class KeyEncryption extends TableExecutor {
                 "${href.credential-database}.")
 
             .add(CBORCryptoConstants.CXF_PUBLIC_KEY_LBL, PUBLIC_KEY_NAME, Types.MAP,
-                "<i>Optional</i>: Copy of the <kbd>" + CredentialDatabase.ENC_PUBLIC_KEY_NAME +
-                "</kbd> object of the selected payment credential in the " +
+                "<i>Optional</i>: Copy of the " + 
+                CreateDocument.putAttribute(CredentialDatabase.class,
+                                            CredentialDatabase.ENC_PUBLIC_KEY_NAME) +
+                " object of the selected payment credential in the " +
                 "${href.credential-database}." +
                 "<div style='padding-top:0.5em'>" +
                 "Note that <kbd>" + KEY_ID_NAME + "</kbd> and <kbd>" + PUBLIC_KEY_NAME +
@@ -45,7 +47,13 @@ public class KeyEncryption extends TableExecutor {
 
             .getTableString();
     }
-
+ 
+    @Override
+    String getBeforeText() {
+        return "The CEF key encryption <code>map</code> labels used by this specification " +
+               "are as follows:</div>";
+    }
+ 
     @Override
     String getTitle() {
         return "Key Encryption";

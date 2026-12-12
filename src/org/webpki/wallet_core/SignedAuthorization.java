@@ -74,7 +74,7 @@ class SignedAuthorization extends TableExecutor {
                 "privacy settings.</div>")
 
             .add(CBORCryptoConstants.CSF_CONTAINER_LBL, AUTHZ_SIGNATURE_NAME, Types.MAP,
-                "Authorization signature using a ${href.csf} object.")
+                "Holds a CSF ${href.signature} object.")
     
             .getTableString();
     }
@@ -87,7 +87,7 @@ class SignedAuthorization extends TableExecutor {
 
     @Override
     String getBeforeText() {
-        return "A " + getTitle() + " consists of a CBOR <code>map</code> with the following keys:";
+        return "A " + getTitle() + " consists of a CBOR <code>map</code> with the following labels:";
     }
 
     @Override
