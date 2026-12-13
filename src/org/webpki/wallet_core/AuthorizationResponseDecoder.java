@@ -365,7 +365,7 @@ public class AuthorizationResponseDecoder extends TableExecutor {
             "Note that the COTX wrapper is included in the encryption process by " +
             "constituting a part of the Additional Authentication Data (AAD)." +
             "<div style='padding-top:0.5em'>" +
-            "The CEF container <code>map</code> keys are as follows:</div>";
+            "The CEF container <code>map</code> labels are as follows:</div>";
     }
 
     @Override
