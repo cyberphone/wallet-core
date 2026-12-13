@@ -62,7 +62,6 @@ Copyright Notice: this document is furnished under an <a href='https://github.co
 <div style='padding: 0 0 0.4em 2em'><img alt='n/a' src='empty.svg' style='height:1em;margin-right:1em'><a href='#10.test-vectors'>10.&nbsp; Test&nbsp;Vectors</a></div>
 <div style='padding: 0 0 0.4em 2em'><img alt='n/a' src='empty.svg' style='height:1em;margin-right:1em'><a href='#11.version'>11.&nbsp; Version</a></div>
 
-</div></div>
 <h3 id='1.introduction'>1.&nbsp; Introduction</h3>
 This document describes the core components of the Saturn wallet.
 Note that Saturn is a <i>payment authorization </i> system for end-users,
@@ -124,10 +123,10 @@ This operation should return an <a href='#3.1.authorization-request'>Authorizati
 <div class='webpkifloat'><div class='webpkibox' id='authz-req.txt' style='width:50em'>1010([&quot;https://cyberphone.github.io/saturn/areq/v1&quot;,&nbsp;{<br>&nbsp;&nbsp;1:&nbsp;{<br>&nbsp;&nbsp;&nbsp;&nbsp;1:&nbsp;&quot;Space&nbsp;Shop&quot;,<br>&nbsp;&nbsp;&nbsp;&nbsp;2:&nbsp;&quot;600.00&quot;,<br>&nbsp;&nbsp;&nbsp;&nbsp;3:&nbsp;&quot;EUR&quot;,<br>&nbsp;&nbsp;&nbsp;&nbsp;4:&nbsp;&quot;20261203.00079&quot;<br>&nbsp;&nbsp;},<br>&nbsp;&nbsp;2:&nbsp;[&quot;https://cardnetwork.com&quot;,&nbsp;&quot;https://banknet2.org&quot;],<br>&nbsp;&nbsp;3:&nbsp;&quot;https://spaceshop.com/receipts/20261203.00079.MNloPyPahXxr43flXzufdQ&quot;<br>}])</div></div>
 Note that the <code class='entity'>Payee</code> service <b>must</b> set the
 HTTP <code style='white-space:nowrap'>Content-Type</code> header parameter
-to <code>application/cbor</code>.<br>
-<div class='webpkirefapi'>
+to <code>application/cbor</code>.
+<div class='webpkifloat'><div class='webpkirefapi'>
 Encoder reference implementation: <a href='../javadoc/org/webpki/wallet_core/AuthorizationRequestEncoder.html'>AuthorizationRequestEncoder</a>
-</div>
+</div></div>
 <h5 id='2.3.wallet-request-ui'>2.3.&nbsp; Wallet&nbsp;Request&nbsp;UI</h5>
 After receival of the <a href='#3.1.authorization-request'>Authorization&nbsp;Request</a>,
 the <code class='entity'>Wallet</code> should display a UI like the following:
@@ -149,10 +148,10 @@ If the requested currency differs from the default (as defined by the
 locale settings of the operating system), it is <i>recommended</i> displaying
 ISO three-letter abbreviations (USD, EUR, SEK, etc.) rather than short-hand
 versions like <code>'$'</code> and <code>'&#x20ac;'</code>.
-See also <a href='#3.2.payment-request'>Payment&nbsp;Request</a>.<br>
-<div class='webpkirefapi'>
+See also <a href='#3.2.payment-request'>Payment&nbsp;Request</a>.
+<div class='webpkifloat'><div class='webpkirefapi'>
 Decoder reference implementation: <a href='../javadoc/org/webpki/wallet_core/AuthorizationRequestDecoder.html'>AuthorizationRequestDecoder</a>
-</div>
+</div></div>
 <h5 id='2.4.payer-authorization'>2.4.&nbsp; Payer&nbsp;Authorization</h5>
 Assuming that the <code class='entity'>Payer</code> accepts and subsequently authorizes 
 the request (step #4 in the <a href='#2.1.sequence-diagram'>Sequence&nbsp;Diagram</a>) using a biometric operation or PIN,
@@ -165,10 +164,10 @@ object like the following:
 Note that the POST <b>must</b> be directed to the same URL as
 used by the GET in <a href='#2.2.wallet-initiation'>Wallet&nbsp;Initiation</a>.
 In addition, the HTTP <code style='white-space:nowrap'>Content-Type</code>
-header parameter <b>must</b> be set to <code>application/cbor</code>.<br>
-<div class='webpkirefapi'>
+header parameter <b>must</b> be set to <code>application/cbor</code>.
+<div class='webpkifloat'><div class='webpkirefapi'>
 Encoder reference implementation: <a href='../javadoc/org/webpki/wallet_core/AuthorizationResponseEncoder.html'>AuthorizationResponseEncoder</a>
-</div>
+</div></div>
 <h5 id='2.5.payee-processing'>2.5.&nbsp; Payee&nbsp;Processing</h5>
 After receiving the <a href='#3.3.authorization-response'>Authorization&nbsp;Response</a>, the <code class='entity'>Payee</code>
 <b>must</b> perform a number of checks
@@ -298,10 +297,10 @@ TBD.
 This section describes how
 <a href='#3.3.authorization-response'>Authorization&nbsp;Response</a> messages
 should be processed, using the <a href='#2.4.payer-authorization'>Payer&nbsp;Authorization</a> sample and
-associated <a href='#10.test-vectors'>Test&nbsp;Vectors</a> as model data.<br>
-<div class='webpkirefapi'>
+associated <a href='#10.test-vectors'>Test&nbsp;Vectors</a> as model data.
+<div class='webpkifloat'><div class='webpkirefapi'>
 Decoder reference implementation: <a href='../javadoc/org/webpki/wallet_core/AuthorizationResponseDecoder.html'>AuthorizationResponseDecoder</a>
-</div>
+</div></div>
 <h5 id='6.1.decryption'>6.1.&nbsp; Decryption</h5>
 Firstly, the <a href='#3.3.authorization-response'>Authorization&nbsp;Response</a>
 object needs to be <i>decrypted</i> using a private key associated with the 

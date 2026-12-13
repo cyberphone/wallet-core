@@ -31,7 +31,6 @@ Copyright Notice: this document is furnished under an ${href.license}.
 <h3>Table of Contents</h3>
 <div class='webpkifloat'><div>
 ${toc}
-</div></div>
 ${introduction}
 This document describes the core components of the Saturn wallet.
 Note that Saturn is a <i>payment authorization </i> system for end-users,
@@ -93,10 +92,10 @@ This operation should return an ${href.authorization-request} object
 ${authz-req.txt}
 Note that the <code class='entity'>Payee</code> service <b>must</b> set the
 HTTP <code style='white-space:nowrap'>Content-Type</code> header parameter
-to <code>application/cbor</code>.<br>
-<div class='webpkirefapi'>
+to <code>application/cbor</code>.
+<div class='webpkifloat'><div class='webpkirefapi'>
 Encoder reference implementation: ${AuthorizationRequestEncoder}
-</div>
+</div></div>
 ${wallet-request-ui}
 After receival of the ${href.authorization-request},
 the <code class='entity'>Wallet</code> should display a UI like the following:
@@ -118,10 +117,10 @@ If the requested currency differs from the default (as defined by the
 locale settings of the operating system), it is <i>recommended</i> displaying
 ISO three-letter abbreviations (USD, EUR, SEK, etc.) rather than short-hand
 versions like <code>'$'</code> and <code>'&#x20ac;'</code>.
-See also ${href.payment-request}.<br>
-<div class='webpkirefapi'>
+See also ${href.payment-request}.
+<div class='webpkifloat'><div class='webpkirefapi'>
 Decoder reference implementation: ${AuthorizationRequestDecoder}
-</div>
+</div></div>
 ${payer-authorization}
 Assuming that the <code class='entity'>Payer</code> accepts and subsequently authorizes 
 the request (step #4 in the ${href.sequence-diagram}) using a biometric operation or PIN,
@@ -134,10 +133,10 @@ ${authz-res.txt}
 Note that the POST <b>must</b> be directed to the same URL as
 used by the GET in ${href.wallet-initiation}.
 In addition, the HTTP <code style='white-space:nowrap'>Content-Type</code>
-header parameter <b>must</b> be set to <code>application/cbor</code>.<br>
-<div class='webpkirefapi'>
+header parameter <b>must</b> be set to <code>application/cbor</code>.
+<div class='webpkifloat'><div class='webpkirefapi'>
 Encoder reference implementation: ${AuthorizationResponseEncoder}
-</div>
+</div></div>
 ${payee-processing}
 After receiving the ${href.authorization-response}, the <code class='entity'>Payee</code>
 <b>must</b> perform a number of checks
@@ -200,10 +199,10 @@ ${authorization-processing}
 This section describes how
 ${href.authorization-response} messages
 should be processed, using the ${href.payer-authorization} sample and
-associated ${href.test-vectors} as model data.<br>
-<div class='webpkirefapi'>
+associated ${href.test-vectors} as model data.
+<div class='webpkifloat'><div class='webpkirefapi'>
 Decoder reference implementation: ${AuthorizationResponseDecoder}
-</div>
+</div></div>
 ${decryption}
 Firstly, the ${href.authorization-response}
 object needs to be <i>decrypted</i> using a private key associated with the 
