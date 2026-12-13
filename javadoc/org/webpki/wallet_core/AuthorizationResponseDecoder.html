@@ -82,7 +82,7 @@
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">AuthorizationResponseDecoder</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block"><code>AuthorizationResponseDecoder</code> represents the core
- class for dealing with wallet authorizations by issuers.
+ class for relying parties consuming wallet authorizations.
  See: <a href='../../../../doc/index.html#6.authorization-processing'><code>6.&nbsp;Authorization&nbsp;Processing</code></a>.</div>
 </section>
 <section class="summary">
@@ -239,7 +239,7 @@
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">AuthorizationResponseDecoder</span>()</div>
 <div class="block">Constructor.
 
- Note that the <code>get*()</code> methods will throw <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link"><code>NullPointerException</code></a> if called 
+ Note that the <code>get*()</code> methods will return <code>null</code> if called 
  before <a href="#decode(org.webpki.cbor.CBORObject)"><code>decode(CBORObject)</code></a> has been invoked.</div>
 </section>
 </li>

@@ -18,7 +18,7 @@ import org.webpki.crypto.AsymSignatureAlgorithms;
 
 /**
  * <code>AuthorizationResponseDecoder</code> represents the core
- * class for dealing with wallet authorizations by issuers.
+ * class for relying parties consuming wallet authorizations.
  * See: ${authorization-processing}.
  */
 public class AuthorizationResponseDecoder extends TableExecutor {
@@ -182,7 +182,7 @@ public class AuthorizationResponseDecoder extends TableExecutor {
     /**
      * Constructor.
      *
-     * Note that the <code>get*()</code> methods will throw {@link NullPointerException} if called 
+     * Note that the <code>get*()</code> methods will return <code>null</code> if called 
      * before {@link #decode(CBORObject)} has been invoked.
      */
     public AuthorizationResponseDecoder() {
