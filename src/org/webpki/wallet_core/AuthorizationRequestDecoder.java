@@ -13,7 +13,7 @@ import org.webpki.cbor.CBORTag;
  * decoding merchant (Payee) authorization requests.
  * After <i>sucessfull</i> decoding, the data is used by the wallet for
  * UI generation, credential selection, and (after authorization by the Payer),
- * for creating a matching authorization response object.  See ${wallet-request-ui}.
+ * for creating a matching authorization response object.  See: ${wallet-request-ui}.
  */
 public class AuthorizationRequestDecoder extends TableExecutor{
 
@@ -24,7 +24,7 @@ public class AuthorizationRequestDecoder extends TableExecutor{
     private PaymentRequest paymentRequest;
     /**
      * Get payment request.
-     * @return See ${AuthorizationRequestDecoder.PAYMENT_REQUEST_NAME}
+     * @return See: ${AuthorizationRequestDecoder.PAYMENT_REQUEST_NAME}
      */
     public PaymentRequest getPaymentRequest() {
         return paymentRequest;
@@ -33,7 +33,7 @@ public class AuthorizationRequestDecoder extends TableExecutor{
     private String[] supportedNetworks;
     /**
      * Get supported payment networks.
-     * @return See ${AuthorizationRequestDecoder.SUPPORTED_NETWORKS_NAME}
+     * @return See: ${AuthorizationRequestDecoder.SUPPORTED_NETWORKS_NAME}
      */
     public String[] getSupportedNetworks() {
         return supportedNetworks;
@@ -42,7 +42,7 @@ public class AuthorizationRequestDecoder extends TableExecutor{
     private String optionalReceiptUrl;
     /**
      * Get optional receipt URL.
-     * @return See ${AuthorizationRequestDecoder.RECEIPT_URL_NAME}
+     * @return See: ${AuthorizationRequestDecoder.RECEIPT_URL_NAME}
      */
     public String getOptionalReceiptUrl() {
         return optionalReceiptUrl;
@@ -52,7 +52,7 @@ public class AuthorizationRequestDecoder extends TableExecutor{
 
     /**
      * Constructor.
-     * @param authorizationRequest See ${authorization-request}.
+     * @param authorizationRequest See: ${authorization-request}.
      */
     public AuthorizationRequestDecoder(CBORObject authorizationRequest) {
         CBORTag.COTX cotx = authorizationRequest.getTag().getCOTX();

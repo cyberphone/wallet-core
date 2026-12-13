@@ -9,9 +9,12 @@ import org.webpki.cbor.CBORObject;
 
 import org.webpki.crypto.ContentEncryptionAlgorithms;
 
+/**
+ * The <code>ResponseEncryption</code> class holds the response encryption parameters.
+ */
 public class ResponseEncryption extends MapCommon {
 
-    static final String ALGORITHM_NAME    = "algorithm";
+    static final String ALGORITHM_NAME    = SignatureContainer.ALGORITHM_NAME;
     static final String INSTANCE_KEY_NAME = "instanceKey";
 
     ResponseEncryption() {
@@ -19,16 +22,24 @@ public class ResponseEncryption extends MapCommon {
     }
 
     private byte[] instanceKey;
+    /**
+     * Get encryption key.
+     * @return Symmetric key.
+     */
     public byte[] getInstanceKey() {
         return instanceKey;
     }
 
     private ContentEncryptionAlgorithms algorithm;
+    /**
+     * Get encryption algorithm.
+     * @return Encryption algorithm.
+     */
     public ContentEncryptionAlgorithms getAlgorithm() {
         return algorithm;
     }
 
-    public ResponseEncryption(CBORObject responseEncryption) {
+    ResponseEncryption(CBORObject responseEncryption) {
         super(responseEncryption);
         algorithm = ContentEncryptionAlgorithms.getAlgorithmFromId(getObject(
             ALGORITHM_LBL).getInt32());
@@ -38,6 +49,11 @@ public class ResponseEncryption extends MapCommon {
         }
     }
 
+    /**
+     * Constructor.
+     * @param algorithm See: ${response-encryption}.
+     * @param instanceKey ${response-encryption}.
+     */
     public ResponseEncryption(ContentEncryptionAlgorithms algorithm, byte[] instanceKey) {
         this(new CBORMap()
             .set(ALGORITHM_LBL, new CBORInt(algorithm.getCoseAlgorithmId()))

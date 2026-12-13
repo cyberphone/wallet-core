@@ -22,7 +22,7 @@ public class PaymentRequest extends MapCommon {
     /**
      * Get common name of the requester (merchant).
      * <p>
-     * See ${PaymentRequest.COMMON_NAME_NAME}.
+     * See: ${PaymentRequest.COMMON_NAME_NAME}.
      * </p>
      * @return Name string
      */
@@ -34,7 +34,7 @@ public class PaymentRequest extends MapCommon {
     /**
      * Get requested amount.
      * <p>
-     * See ${PaymentRequest.AMOUNT_NAME}.
+     * See: ${PaymentRequest.AMOUNT_NAME}.
      * </p>
      * @return Amount string
      */
@@ -46,7 +46,7 @@ public class PaymentRequest extends MapCommon {
     /**
      * Get requested currency.
      * <p>
-     * See ${PaymentRequest.CURRENCY_NAME}.
+     * See: ${PaymentRequest.CURRENCY_NAME}.
      * </p>
      * @return Currency string
      */
@@ -58,7 +58,7 @@ public class PaymentRequest extends MapCommon {
     /**
      * Get requester reference ID.
      * <p>
-     * See ${PaymentRequest.REFERENCE_ID_NAME}.
+     * See: ${PaymentRequest.REFERENCE_ID_NAME}.
      * </p>
      * @return Reference ID string
      */
@@ -70,7 +70,7 @@ public class PaymentRequest extends MapCommon {
     /**
      * Get requested non-direct payment option.
      * <p>
-     * See ${PaymentRequest.NON_DIRECT_PAYMENT_NAME}.
+     * See: ${PaymentRequest.NON_DIRECT_PAYMENT_NAME}.
      * </p>
      * @return Non-direct option or <code>null</code>
      */
@@ -84,11 +84,11 @@ public class PaymentRequest extends MapCommon {
 
     /**
      * Constructor.
-     * @param commonName See ${PaymentRequest.COMMON_NAME_NAME}
-     * @param amount See ${PaymentRequest.AMOUNT_NAME}
-     * @param currency See ${PaymentRequest.CURRENCY_NAME}
-     * @param referenceId See ${PaymentRequest.REFERENCE_ID_NAME}
-     * @param nonDirectPayment See ${PaymentRequest.NON_DIRECT_PAYMENT_NAME}
+     * @param commonName See: ${PaymentRequest.COMMON_NAME_NAME}
+     * @param amount See: ${PaymentRequest.AMOUNT_NAME}
+     * @param currency See: ${PaymentRequest.CURRENCY_NAME}
+     * @param referenceId See: ${PaymentRequest.REFERENCE_ID_NAME}
+     * @param nonDirectPayment See: ${PaymentRequest.NON_DIRECT_PAYMENT_NAME}
      */
 
     public PaymentRequest(String commonName,
@@ -105,7 +105,7 @@ public class PaymentRequest extends MapCommon {
                                       wr : wr.set(NON_DIRECT_PAYMENT_LBL, nonDirectPayment)));
     }
 
-    public PaymentRequest(CBORObject paymentRequest) {
+    PaymentRequest(CBORObject paymentRequest) {
         super(paymentRequest);
         commonName = getMapString(COMMON_NAME_LBL, COMMON_NAME_PATTERN);
         amount = getMapString(AMOUNT_LBL, AMOUNT_PATTERN);

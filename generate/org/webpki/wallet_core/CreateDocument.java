@@ -574,6 +574,10 @@ public class CreateDocument {
         updateJavaTOCLinks(AuthorizationRequestDecoder.class);
         updateJavaTOCLinks(AuthorizationResponseDecoder.class, CredentialRetrival.class);
         updateJavaTOCLinks(UnencryptedData.class);
+        updateJavaTOCLinks(Location.class);
+        updateJavaTOCLinks(PlatformData.class);
+        updateJavaTOCLinks(ProviderInfo.class);
+        updateJavaTOCLinks(ResponseEncryption.class);
     }
   
     public static void main(String[] args) {

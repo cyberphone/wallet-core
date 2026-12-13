@@ -11,7 +11,7 @@ import org.webpki.cbor.CBORTag;
 /**
  * 
  * The <code>AuthorizationRequestEncoder</code> class in used by the requester (merchant)
- * for invoking the wallet.  See ${wallet-initiation}.
+ * for invoking the wallet.  See: ${wallet-initiation}.
  */
 public class AuthorizationRequestEncoder {
 
@@ -26,9 +26,9 @@ public class AuthorizationRequestEncoder {
     
     /**
      * Constructor.
-     * @param paymentRequest See ${AuthorizationRequestDecoder.PAYMENT_REQUEST_NAME}.
-     * @param supportedNetworks See ${AuthorizationRequestDecoder.SUPPORTED_NETWORKS_NAME}.
-     * @param optionalReceiptUrl See ${AuthorizationRequestDecoder.RECEIPT_URL_NAME}.
+     * @param paymentRequest See: ${AuthorizationRequestDecoder.PAYMENT_REQUEST_NAME}.
+     * @param supportedNetworks See: ${AuthorizationRequestDecoder.SUPPORTED_NETWORKS_NAME}.
+     * @param optionalReceiptUrl See: ${AuthorizationRequestDecoder.RECEIPT_URL_NAME}.
      */
     public AuthorizationRequestEncoder(PaymentRequest paymentRequest,
                                        String[] supportedNetworks,

@@ -28,7 +28,7 @@ import org.webpki.crypto.CryptoRandom;
 /**
  * The <code>AuthorizationResponseEncoder</code> class is used by the
  * <code>wallet</code> for creating a payer authorization object.
- * See (${payer-authorization}).
+ * See: (${payer-authorization}).
  */
 public class AuthorizationResponseEncoder {
 
@@ -60,14 +60,12 @@ public class AuthorizationResponseEncoder {
         }
     }
 
-    private CBORMap map = new CBORMap();
-
     private CBORMap signedAuthorization;
 
     /**
      * Get authorization signature object.
      * 
-     * See ${signed-authorization}.
+     * See: ${signed-authorization}.
      * @return {@link CBORMap}.
      */
     public CBORMap getSignedAuthorization() {
@@ -114,12 +112,6 @@ public class AuthorizationResponseEncoder {
     public AuthorizationResponseEncoder() {
     }
 
-    public AuthorizationResponseEncoder setUnencryptedData(UnencryptedData unencryptedData) {
-        set(PARAMETERS.setUnencryptedData);
-        this.unencryptedData = unencryptedData;
-        return this;
-    }
-
     /**
      * Set authorization signature parameters.
      * <p>
@@ -158,12 +150,13 @@ public class AuthorizationResponseEncoder {
 
     /**
      * Set authorization encryption parameters.
-     * <p>
+     * 
      * This <i>mandatory</i> method must be called <i>before</i> invoking {@link #encode()}.
-     * </p>
+     * <p>
      * If ${CredentialDatabase.ENC_KEY_ID_NAME} is defined (not <code>null</code>),
      * the ${KeyEncryption.PUBLIC_KEY_NAME} will be not be featured in
      * the encryption object (${key-encryption}).
+     * </p>
      * @param encPublicKey See: ${CredentialDatabase.ENC_PUBLIC_KEY_NAME}
      * @param encContentAlg See: ${CredentialDatabase.ENC_CONTENT_ALG_NAME}
      * @param encKeyAlg See: ${CredentialDatabase.ENC_KEY_ALG_NAME}
@@ -185,8 +178,19 @@ public class AuthorizationResponseEncoder {
     }
 
     /**
+     * Set unencrypted data.
+     * @param unencryptedData See: ${SignedAuthorization.UNENCRYPTED_DATA_NAME}.
+     * @return <code>this</code>
+     */
+    public AuthorizationResponseEncoder setUnencryptedData(UnencryptedData unencryptedData) {
+        set(PARAMETERS.setUnencryptedData);
+        this.unencryptedData = unencryptedData;
+        return this;
+    }
+
+    /**
      * Set a fixed timestamp for testing purposes.
-     * @param timeStamp
+     * @param timeStamp See: ${SignedAuthorization.TIME_STAMP_NAME}.
      * @return <code>this</code>
      */
     public AuthorizationResponseEncoder setDebugTimeStamp(OffsetDateTime timeStamp) {
@@ -197,7 +201,7 @@ public class AuthorizationResponseEncoder {
 
     /**
      * Set a fixed response encryption for testing purposes.
-     * @param responseEncryption
+     * @param responseEncryption See: ${SignedAuthorization.RESPONSE_ENCRYPTION_NAME}.
      * @return <code>this</code>
      */
     public AuthorizationResponseEncoder setDebugResponseEncryption(ResponseEncryption responseEncryption) {
@@ -209,7 +213,7 @@ public class AuthorizationResponseEncoder {
      * Set platform data.
      * 
      * This <i>mandatory</i> method must be called <i>before</i> calling {@link #encode()}.
-     * @param platformData
+     * @param platformData See: ${SignedAuthorization.PLATFORM_DATA_NAME}.
      * @return <code>this</code>
      */
     public AuthorizationResponseEncoder setPlatformData(PlatformData platformData) {
@@ -220,9 +224,9 @@ public class AuthorizationResponseEncoder {
 
     /**
      * Set account identifier.
-     * <p>
+     *
      * <code>accountId</code> is assigned to the set of data that is <i>encrypted</i>.
-     * </p>
+     *
      * <p>
      * This <i>mandatory</i> method must be called <i>before</i> calling {@link #encode()}.
      * </p>
@@ -237,9 +241,9 @@ public class AuthorizationResponseEncoder {
 
     /**
      * Set serial number.
-     * <p>
+     * 
      * <code>serialNumber</code> is assigned to the set of data that is <i>encrypted</i>.
-     * </p>
+     *
      * <p>
      * This <i>mandatory</i> method must be called <i>before</i> calling {@link #encode()}.
      * </p>
@@ -253,10 +257,10 @@ public class AuthorizationResponseEncoder {
     }
 
     /**
-     * <p>
+     * Set wallet data.
+     * 
      * This <i>mandatory</i> method must be called <i>before</i> calling {@link #encode()}.
-     * </p>
-     * @param walletData
+     * @param walletData See: ${SignedAuthorization.WALLET_DATA_NAME}.
      * @return <code>this</code>
      */
     public AuthorizationResponseEncoder setWalletData(WalletData walletData) {
@@ -267,11 +271,10 @@ public class AuthorizationResponseEncoder {
 
     /**
      * Set <i>optional</i> location data.
-     * @param optionalLocation
-     * <p>
+     * 
      * If <code>optionalLocation</code> is set to <code>null</code>,
      * location data will be not be featured in the signature object. 
-     * </p>
+     * @param optionalLocation See: ${SignedAuthorization.LOCATION_NAME}.
      * @return <code>this</code>
      */
     public AuthorizationResponseEncoder setLocation(Location optionalLocation) {
@@ -282,11 +285,10 @@ public class AuthorizationResponseEncoder {
 
     /**
      * Create <code>Authorization Response</code> object.
-     * <p>
+     *
      * This method must be called <i>after</i> the <code>set*</code> methods have been called.
-     * </p>
      * <p>
-     * See ${authorization-response}.
+     * See: ${authorization-response}.
      * </p>
      * @return Response encoded as {@link CBORObject}
      */
@@ -302,6 +304,7 @@ public class AuthorizationResponseEncoder {
                 new ResponseEncryption(encContentAlg,
                                        CryptoRandom.generateRandom(encContentAlg.getKeyLength()));
         }
+        CBORMap map = new CBORMap();
         new CBORAsymKeySigner(authzPrivateKey, authzAlg)
             .setPublicKey(authzPublicKey)
             .setKeyId(optionalAuthzKeyId)

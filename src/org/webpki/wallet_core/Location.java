@@ -5,7 +5,7 @@ import org.webpki.cbor.CBORFloat;
 import org.webpki.cbor.CBORObject;
 
 /**
- * The <code>Location</code> structure holds latitude and longitude.
+ * The <code>Location</code> array holds latitude and longitude.
  */
 public class Location extends TwoArray{
 
@@ -33,8 +33,8 @@ public class Location extends TwoArray{
 
     /**
      * Constructor.
-     * @param latitude
-     * @param longitude
+     * @param latitude See: ${SignedAuthorization.LOCATION_NAME}.
+     * @param longitude See: ${SignedAuthorization.LOCATION_NAME}.
      */
     public Location(double latitude, double longitude) {
         this(new CBORArray()

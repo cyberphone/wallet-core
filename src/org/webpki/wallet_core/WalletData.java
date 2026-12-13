@@ -3,8 +3,7 @@ package org.webpki.wallet_core;
 import org.webpki.cbor.CBORObject;
 
 /**
- * The <code>WalletData</code> object contains information about the wallet software 
- * which may be of interest to the verifier (bank).
+ * The <code>WalletData</code> array contains information about the wallet software.
  */
 public class WalletData extends TwoArray{
 

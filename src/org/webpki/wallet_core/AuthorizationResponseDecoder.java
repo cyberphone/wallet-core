@@ -18,8 +18,8 @@ import org.webpki.crypto.AsymSignatureAlgorithms;
 
 /**
  * <code>AuthorizationResponseDecoder</code> represents the core
- * class for dealing with wallet authorizations in banks.
- * See ${authorization-processing}.
+ * class for dealing with wallet authorizations by issuers.
+ * See: ${authorization-processing}.
  */
 public class AuthorizationResponseDecoder extends TableExecutor {
 
@@ -193,7 +193,7 @@ public class AuthorizationResponseDecoder extends TableExecutor {
     /**
      * Get authorization signature object.
      * 
-     * See ${signed-authorization}.
+     * See: ${signed-authorization}.
      * @return {@link CBORMap}.
      */
     public CBORMap getSignedAuthorization() {

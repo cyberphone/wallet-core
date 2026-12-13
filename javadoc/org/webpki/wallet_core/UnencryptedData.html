@@ -81,6 +81,7 @@
 <hr>
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">UnencryptedData</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
+<div class="block">The <code>UnencryptedData</code> class holds all authorization data provided in clear.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -92,13 +93,13 @@
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(org.webpki.cbor.CBORObject)" class="member-name-link">UnencryptedData</a><wbr>(<a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORObject.html" title="class or interface in org.webpki.cbor" class="external-link">CBORObject</a>&nbsp;unencryptedData)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(org.webpki.wallet_core.PaymentRequest,org.webpki.wallet_core.ProviderInfo,java.lang.String,java.lang.String)" class="member-name-link">UnencryptedData</a><wbr>(<a href="PaymentRequest.html" title="class in org.webpki.wallet_core">PaymentRequest</a>&nbsp;paymentRequest,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(org.webpki.wallet_core.PaymentRequest,org.webpki.wallet_core.ProviderInfo,java.lang.String,java.lang.String)" class="member-name-link">UnencryptedData</a><wbr>(<a href="PaymentRequest.html" title="class in org.webpki.wallet_core">PaymentRequest</a>&nbsp;paymentRequest,
  <a href="ProviderInfo.html" title="class in org.webpki.wallet_core">ProviderInfo</a>&nbsp;providerInfo,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;language,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;payeeHost)</code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Constructor.</div>
+</div>
 </div>
 </section>
 </li>
@@ -116,7 +117,7 @@
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORMap.html" title="class or interface in org.webpki.cbor" class="external-link">CBORMap</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEncoded()" class="member-name-link">getEncoded</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Get the underlying <code>map</code> as CBOR.</div>
+<div class="block">Get the underlying <code>CBORMap</code>.</div>
 </div>
 </div>
 </div>
@@ -142,12 +143,14 @@
  <a href="ProviderInfo.html" title="class in org.webpki.wallet_core">ProviderInfo</a>&nbsp;providerInfo,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;language,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;payeeHost)</span></div>
-</section>
-</li>
-<li>
-<section class="detail" id="&lt;init&gt;(org.webpki.cbor.CBORObject)">
-<h3>UnencryptedData</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">UnencryptedData</span><wbr><span class="parameters">(<a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORObject.html" title="class or interface in org.webpki.cbor" class="external-link">CBORObject</a>&nbsp;unencryptedData)</span></div>
+<div class="block">Constructor.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>paymentRequest</code> - See: <a href='../../../../doc/index.html#3.2.payment-request'><code>3.2.&nbsp;Payment&nbsp;Request</code></a>.</dd>
+<dd><code>providerInfo</code> - See: <a href='../../../../doc/index.html#3.6.provider-info'><code>3.6.&nbsp;Provider&nbsp;Info</code></a></dd>
+<dd><code>language</code> - See: <a href='../../../../doc/index.html#unencrypteddata.language'><code>language</code></a></dd>
+<dd><code>payeeHost</code> - See: <a href='../../../../doc/index.html#unencrypteddata.payeehost'><code>payeeHost</code></a></dd>
+</dl>
 </section>
 </li>
 </ul>
@@ -162,7 +165,7 @@
 <section class="detail" id="getEncoded()">
 <h3>getEncoded</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORMap.html" title="class or interface in org.webpki.cbor" class="external-link">CBORMap</a></span>&nbsp;<span class="element-name">getEncoded</span>()</div>
-<div class="block">Get the underlying <code>map</code> as CBOR.</div>
+<div class="block">Get the underlying <code>CBORMap</code>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORMap.html" title="class or interface in org.webpki.cbor" class="external-link"><code>CBORMap</code></a></dd>

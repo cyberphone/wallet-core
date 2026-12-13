@@ -6,6 +6,9 @@ import org.webpki.cbor.CBORMap;
 import org.webpki.cbor.CBORObject;
 import org.webpki.cbor.CBORString;
 
+/**
+ * The <code>UnencryptedData</code> class holds all authorization data provided in clear.
+ */
 public class UnencryptedData extends MapCommon {
 
     static final String PAYMENT_REQUEST_NAME = AuthorizationRequestDecoder.PAYMENT_REQUEST_NAME;
@@ -25,6 +28,13 @@ public class UnencryptedData extends MapCommon {
         super(null);  // Only used for the document generator.
     }
 
+    /**
+     * Constructor.
+     * @param paymentRequest See: ${payment-request}.
+     * @param providerInfo See: ${provider-info}
+     * @param language See: ${UnencryptedData.LANGUAGE_NAME}
+     * @param payeeHost See: ${UnencryptedData.PAYEE_HOST_NAME}
+     */
     public UnencryptedData(PaymentRequest paymentRequest,
                            ProviderInfo providerInfo,
                            String language,
@@ -36,7 +46,7 @@ public class UnencryptedData extends MapCommon {
             .set(PAYEE_HOST_LBL, new CBORString(payeeHost)));
     }
 
-    public UnencryptedData(CBORObject unencryptedData) {
+    UnencryptedData(CBORObject unencryptedData) {
         super(unencryptedData);
         paymentRequest = new PaymentRequest(mapObject.get(PAYMENT_REQUEST_LBL));
         providerInfo = new ProviderInfo(mapObject.get(PROVIDER_INFO_LBL));

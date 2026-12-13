@@ -6,17 +6,28 @@ import org.webpki.cbor.CBORMap;
 import org.webpki.cbor.CBORObject;
 import org.webpki.cbor.CBORString;
 
+/**
+ * The <code>ProviderInfo</code> class holds payment network core data.
+ */
 public class ProviderInfo extends MapCommon {
 
     static final String NETWORK_ID_NAME      = "networkId";
     static final String SERVICE_LOCATOR_NAME = "serviceLocator";
 
     private String networkId;
+    /**
+     * Get netword Id.
+     * @return
+     */
     public String getNetworkId() {
         return networkId;
     }
 
     private String serviceLocator;
+    /**
+     * Get service locator.
+     * @return
+     */
     public String getServiceLocator() {
         return serviceLocator;
     }
@@ -25,12 +36,21 @@ public class ProviderInfo extends MapCommon {
         super(null);  // Only used for the document generator.
     }
 
+    /**
+     * Constructor.
+     * @param networkId See: ${UnencryptedData.PROVIDER_INFO_NAME}.
+     * @param serviceLocator See: ${UnencryptedData.PROVIDER_INFO_NAME}.
+     */
     public ProviderInfo(String networkId, String serviceLocator) {
         this(new CBORMap()
                 .set(NETWORK_ID_LBL, new CBORString(networkId))
                 .set(SERVICE_LOCATOR_LBL, new CBORString(serviceLocator)));
     }
 
+    /**
+     * Constructor.
+     * @param providerInfo
+     */
     public ProviderInfo(CBORObject providerInfo) {
         super(providerInfo);
         networkId = getMapString(NETWORK_ID_LBL, ANY_STRING_PATTERN);
