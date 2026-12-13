@@ -99,7 +99,7 @@ public class CredentialDatabase extends TableExecutor {
             "a size of <code>300&times;180</code> pixels.</div>");
 
         add(AUTHZ_ALG_NAME, Types.INT32,
-            "COSE signature algorithm to be featured in the " +
+            "COSE signature algorithm that <b>must</b> be assigned to the " +
             CreateDocument.putAttribute(SignatureContainer.class,
                                         SignatureContainer.ALGORITHM_NAME) + 
             " attribute of the ${href.signature-container}");
@@ -111,28 +111,36 @@ public class CredentialDatabase extends TableExecutor {
             " attribute of the ${href.signature-container} object.");
 
         add(AUTHZ_PUBLIC_KEY_NAME, Types.PS,
-            "Authorization public key for <i>optional</i> inclusion in the " +
-            CreateDocument.putAttribute(SignatureContainer.class, 
+            "Authorization public key." +
+            "<div style='padding-top:0.5em'>" +
+            "Note that if the <kbd>" + AUTHZ_KEY_ID_NAME + 
+            "</kbd> attribute is <i>undefined</i>, " +
+            "the <kbd>" + AUTHZ_PUBLIC_KEY_NAME +
+            "</kbd> attribute <b>must</b> be assigned to the " +
+            CreateDocument.putAttribute(SignatureContainer.class,
                                         SignatureContainer.PUBLIC_KEY_NAME) +
-            " attribute of the ${href.signature-container} object.");
+            " attribute of the ${href.signature-container} object.</div>");
         
         add(AUTHZ_KEY_ID_NAME, Types.INT32,
             "<i>Optional</i>: If the <kbd>" +
             AUTHZ_KEY_ID_NAME +
-            "</kbd> attribute is defined, it <b>must</b> be " +
-            "featured in the "  +
+            "</kbd> attribute is <i>defined</i>, it <b>must</b> be assigned to the " +
             CreateDocument.putAttribute(SignatureContainer.class,
                                         SignatureContainer.KEY_ID_NAME) + 
             " attribute of the ${href.signature-container} object, " +
             "instead of <kbd>" + AUTHZ_PUBLIC_KEY_NAME + "</kbd>.");
 
         add(ENC_CONTENT_ALG_NAME, Types.INT32,
-            "COSE content encryption algorithm to use for creating " +
-            "${href.authorization-response} objects.");
+            "COSE content encryption algorithm that <b>must</b> be assigned to the " +
+            CreateDocument.putAttribute(AuthorizationResponseDecoder.class,
+                                        AuthorizationResponseDecoder.ALGORITHM_NAME) +
+            " attribute of the ${href.authorization-response} object.");
 
         add(ENC_KEY_ALG_NAME, Types.INT32,
-            "COSE key encryption algorithm to use for creating " +
-            "${href.authorization-response} objects.");
+            "COSE key encryption algorithm that <b>must</b> be assigned to the " +
+            CreateDocument.putAttribute(KeyEncryption.class,
+                                        KeyEncryption.ALGORITHM_NAME) +
+            " attribute of the ${href.key-encryption} object.");
 
         add(ENC_PUBLIC_KEY_NAME, Types.PS,
             "Encryption public key to use for creating " +
@@ -142,13 +150,23 @@ public class CredentialDatabase extends TableExecutor {
             "</kbd> objects are provided by credential issuers. " +
             "To avoid becoming &quot;super-cookies&quot;, <kbd>" +
             ENC_PUBLIC_KEY_NAME + "</kbd> objects <b>must</b> be <i>shared</i> " +
-            "by multiple clients.</div>");
+            "by multiple clients.</div>" +
+            "<div style='padding-top:0.5em'>" +
+            "Note that if the <kbd>" + ENC_KEY_ID_NAME + 
+            "</kbd> attribute is <i>undefined</i>, " +
+            "the <kbd>" + ENC_PUBLIC_KEY_NAME +
+            "</kbd> attribute <b>must</b> be assigned to the " +
+            CreateDocument.putAttribute(KeyEncryption.class,
+                                        KeyEncryption.PUBLIC_KEY_NAME) +
+            " attribute of the ${href.key-encryption} object.</div>");
         
         add(ENC_KEY_ID_NAME, Types.ANY,
             "<i>Optional</i>: If the <kbd>" +
             ENC_KEY_ID_NAME +
-            "</kbd> attribute is defined, it <b>must</b> be " +
-            "featured in ${href.key-encryption} objects instead of <kbd>" +
+            "</kbd> attribute is <i>defined</i>, it <b>must</b> be assigned to the " +
+            CreateDocument.putAttribute(KeyEncryption.class,
+                                        KeyEncryption.KEY_ID_NAME) + 
+            " attribute of the ${href.key-encryption} object, instead of <kbd>" +
             ENC_PUBLIC_KEY_NAME + "</kbd>.");
  
         return table.append("</table></div>").toString();

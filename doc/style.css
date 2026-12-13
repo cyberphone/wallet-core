@@ -197,6 +197,17 @@ li {
   margin: 1em;
 }
 
+.webpkirefapi {
+  margin-top: 1em;
+  border-radius: 0.4em;
+  display: inline-block;
+  padding: 0.6em 0.8em;
+  box-shadow: 0.2em 0.2em 0.2em #d0d0d0;
+  border-width: 1px;
+  border-style: solid;
+  border-color: black;
+}
+
 .webpkisvg {
   margin: 0 1em 1em 0;
 }

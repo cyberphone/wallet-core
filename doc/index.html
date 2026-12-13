@@ -124,10 +124,10 @@ This operation should return an <a href='#3.1.authorization-request'>Authorizati
 <div class='webpkifloat'><div class='webpkibox' id='authz-req.txt' style='width:50em'>1010([&quot;https://cyberphone.github.io/saturn/areq/v1&quot;,&nbsp;{<br>&nbsp;&nbsp;1:&nbsp;{<br>&nbsp;&nbsp;&nbsp;&nbsp;1:&nbsp;&quot;Space&nbsp;Shop&quot;,<br>&nbsp;&nbsp;&nbsp;&nbsp;2:&nbsp;&quot;600.00&quot;,<br>&nbsp;&nbsp;&nbsp;&nbsp;3:&nbsp;&quot;EUR&quot;,<br>&nbsp;&nbsp;&nbsp;&nbsp;4:&nbsp;&quot;20261203.00079&quot;<br>&nbsp;&nbsp;},<br>&nbsp;&nbsp;2:&nbsp;[&quot;https://cardnetwork.com&quot;,&nbsp;&quot;https://banknet2.org&quot;],<br>&nbsp;&nbsp;3:&nbsp;&quot;https://spaceshop.com/receipts/20261203.00079.MNloPyPahXxr43flXzufdQ&quot;<br>}])</div></div>
 Note that the <code class='entity'>Payee</code> service <b>must</b> set the
 HTTP <code style='white-space:nowrap'>Content-Type</code> header parameter
-to <code>application/cbor</code>.
-<p>
-Encoder reference implementation: <a href='../javadoc/org/webpki/wallet_core/AuthorizationRequestEncoder.html'>AuthorizationRequestEncoder</a>.
-</p>
+to <code>application/cbor</code>.<br>
+<div class='webpkirefapi'>
+Encoder reference implementation: <a href='../javadoc/org/webpki/wallet_core/AuthorizationRequestEncoder.html'>AuthorizationRequestEncoder</a>
+</div>
 <h5 id='2.3.wallet-request-ui'>2.3.&nbsp; Wallet&nbsp;Request&nbsp;UI</h5>
 After receival of the <a href='#3.1.authorization-request'>Authorization&nbsp;Request</a>,
 the <code class='entity'>Wallet</code> should display a UI like the following:
@@ -145,16 +145,14 @@ If there are no matching payment credentials, the <code class='entity'>Wallet</c
 <b>must</b> provide the <code class='entity'>Payer</code> with
 a suitable error message and a cancel button. 
 </p>
-<p>
 If the requested currency differs from the default (as defined by the
 locale settings of the operating system), it is <i>recommended</i> displaying
 ISO three-letter abbreviations (USD, EUR, SEK, etc.) rather than short-hand
 versions like <code>'$'</code> and <code>'&#x20ac;'</code>.
-See also <a href='#3.2.payment-request'>Payment&nbsp;Request</a>.
-</p>
-<p>
-Decoder reference implementation: <a href='../javadoc/org/webpki/wallet_core/AuthorizationRequestDecoder.html'>AuthorizationRequestDecoder</a>.
-</p>
+See also <a href='#3.2.payment-request'>Payment&nbsp;Request</a>.<br>
+<div class='webpkirefapi'>
+Decoder reference implementation: <a href='../javadoc/org/webpki/wallet_core/AuthorizationRequestDecoder.html'>AuthorizationRequestDecoder</a>
+</div>
 <h5 id='2.4.payer-authorization'>2.4.&nbsp; Payer&nbsp;Authorization</h5>
 Assuming that the <code class='entity'>Payer</code> accepts and subsequently authorizes 
 the request (step #4 in the <a href='#2.1.sequence-diagram'>Sequence&nbsp;Diagram</a>) using a biometric operation or PIN,
@@ -167,10 +165,10 @@ object like the following:
 Note that the POST <b>must</b> be directed to the same URL as
 used by the GET in <a href='#2.2.wallet-initiation'>Wallet&nbsp;Initiation</a>.
 In addition, the HTTP <code style='white-space:nowrap'>Content-Type</code>
-header parameter <b>must</b> be set to <code>application/cbor</code>.
-<p>
-Encoder reference implementation: <a href='../javadoc/org/webpki/wallet_core/AuthorizationResponseEncoder.html'>AuthorizationResponseEncoder</a>.
-</p>
+header parameter <b>must</b> be set to <code>application/cbor</code>.<br>
+<div class='webpkirefapi'>
+Encoder reference implementation: <a href='../javadoc/org/webpki/wallet_core/AuthorizationResponseEncoder.html'>AuthorizationResponseEncoder</a>
+</div>
 <h5 id='2.5.payee-processing'>2.5.&nbsp; Payee&nbsp;Processing</h5>
 After receiving the <a href='#3.3.authorization-response'>Authorization&nbsp;Response</a>, the <code class='entity'>Payee</code>
 <b>must</b> perform a number of checks
@@ -285,14 +283,14 @@ to the following definition:
 <tr id='credentialdatabase.accountid'><td><kbd>accountId</kbd></td><td style='text-align:center'><code>tstr</code></td><td>Account identifier associated with the payment credential.<div style='padding-top:0.5em'>See also <a href='#3.8.signed-authorization'>Signed&nbsp;Authorization</a>.</div></td></tr>
 <tr id='credentialdatabase.serialnumber'><td><kbd>serialNumber</kbd></td><td style='text-align:center'><code>tstr</code></td><td>Serial number of the payment credential.<div style='padding-top:0.5em'>See also <a href='#3.8.signed-authorization'>Signed&nbsp;Authorization</a>.</div></td></tr>
 <tr id='credentialdatabase.cardimage'><td><kbd>cardImage</kbd></td><td style='text-align:center'><code>bstr</code></td><td>Card image associated with the payment credential. Card images are used for aiding <code class='entity'>Payer</code> administration of payment credentials as well as being featured in the <a href='#2.3.wallet-request-ui'>Wallet&nbsp;Request&nbsp;UI</a>. <div style='padding-top:0.5em'>Card images <b>must</b> be in <a href='https://www.w3.org/TR/SVG11/' style='white-space:nowrap'>SVG<img src='xtl.svg' alt='svg'></a> format and tentatively having a size of <code>300&times;180</code> pixels.</div></td></tr>
-<tr id='credentialdatabase.authzalg'><td><kbd>authzAlg</kbd></td><td style='text-align:center'><code>int32</code></td><td>COSE signature algorithm to be featured in the <a href='#signaturecontainer.algorithm'>algorithm</a> attribute of the <a href='#3.9.signature-container'>Signature&nbsp;Container</a></td></tr>
+<tr id='credentialdatabase.authzalg'><td><kbd>authzAlg</kbd></td><td style='text-align:center'><code>int32</code></td><td>COSE signature algorithm that <b>must</b> be assigned to the <a href='#signaturecontainer.algorithm'>algorithm</a> attribute of the <a href='#3.9.signature-container'>Signature&nbsp;Container</a></td></tr>
 <tr id='credentialdatabase.authzkeyhandle'><td><kbd>authzKeyHandle</kbd></td><td style='text-align:center'><code>&quot;ps&quot;</code></td><td>Local handle to the private key to use for creating the <a href='#signaturecontainer.signaturevalue'>signatureValue</a> attribute of the <a href='#3.9.signature-container'>Signature&nbsp;Container</a> object.</td></tr>
-<tr id='credentialdatabase.authzpublickey'><td><kbd>authzPublicKey</kbd></td><td style='text-align:center'><code>&quot;ps&quot;</code></td><td>Authorization public key for <i>optional</i> inclusion in the <a href='#signaturecontainer.publickey'>publicKey</a> attribute of the <a href='#3.9.signature-container'>Signature&nbsp;Container</a> object.</td></tr>
-<tr id='credentialdatabase.authzkeyid'><td><kbd>authzKeyId</kbd></td><td style='text-align:center'><code>int32</code></td><td><i>Optional</i>: If the <kbd>authzKeyId</kbd> attribute is defined, it <b>must</b> be featured in the <a href='#signaturecontainer.keyid'>keyId</a> attribute of the <a href='#3.9.signature-container'>Signature&nbsp;Container</a> object, instead of <kbd>authzPublicKey</kbd>.</td></tr>
-<tr id='credentialdatabase.enccontentalg'><td><kbd>encContentAlg</kbd></td><td style='text-align:center'><code>int32</code></td><td>COSE content encryption algorithm to use for creating <a href='#3.3.authorization-response'>Authorization&nbsp;Response</a> objects.</td></tr>
-<tr id='credentialdatabase.enckeyalg'><td><kbd>encKeyAlg</kbd></td><td style='text-align:center'><code>int32</code></td><td>COSE key encryption algorithm to use for creating <a href='#3.3.authorization-response'>Authorization&nbsp;Response</a> objects.</td></tr>
-<tr id='credentialdatabase.encpublickey'><td><kbd>encPublicKey</kbd></td><td style='text-align:center'><code>&quot;ps&quot;</code></td><td>Encryption public key to use for creating <a href='#3.3.authorization-response'>Authorization&nbsp;Response</a> objects.<div style='padding-top:0.5em'>Note that <kbd>encPublicKey</kbd> objects are provided by credential issuers. To avoid becoming &quot;super-cookies&quot;, <kbd>encPublicKey</kbd> objects <b>must</b> be <i>shared</i> by multiple clients.</div></td></tr>
-<tr id='credentialdatabase.enckeyid'><td><kbd>encKeyId</kbd></td><td style='text-align:center'><code>any</code></td><td><i>Optional</i>: If the <kbd>encKeyId</kbd> attribute is defined, it <b>must</b> be featured in <a href='#3.4.key-encryption'>Key&nbsp;Encryption</a> objects instead of <kbd>encPublicKey</kbd>.</td></tr>
+<tr id='credentialdatabase.authzpublickey'><td><kbd>authzPublicKey</kbd></td><td style='text-align:center'><code>&quot;ps&quot;</code></td><td>Authorization public key.<div style='padding-top:0.5em'>Note that if the <kbd>authzKeyId</kbd> attribute is <i>undefined</i>, the <kbd>authzPublicKey</kbd> attribute <b>must</b> be assigned to the <a href='#signaturecontainer.publickey'>publicKey</a> attribute of the <a href='#3.9.signature-container'>Signature&nbsp;Container</a> object.</div></td></tr>
+<tr id='credentialdatabase.authzkeyid'><td><kbd>authzKeyId</kbd></td><td style='text-align:center'><code>int32</code></td><td><i>Optional</i>: If the <kbd>authzKeyId</kbd> attribute is <i>defined</i>, it <b>must</b> be assigned to the <a href='#signaturecontainer.keyid'>keyId</a> attribute of the <a href='#3.9.signature-container'>Signature&nbsp;Container</a> object, instead of <kbd>authzPublicKey</kbd>.</td></tr>
+<tr id='credentialdatabase.enccontentalg'><td><kbd>encContentAlg</kbd></td><td style='text-align:center'><code>int32</code></td><td>COSE content encryption algorithm that <b>must</b> be assigned to the <a href='#authorizationresponsedecoder.algorithm'>algorithm</a> attribute of the <a href='#3.3.authorization-response'>Authorization&nbsp;Response</a> object.</td></tr>
+<tr id='credentialdatabase.enckeyalg'><td><kbd>encKeyAlg</kbd></td><td style='text-align:center'><code>int32</code></td><td>COSE key encryption algorithm that <b>must</b> be assigned to the <a href='#keyencryption.algorithm'>algorithm</a> attribute of the <a href='#3.4.key-encryption'>Key&nbsp;Encryption</a> object.</td></tr>
+<tr id='credentialdatabase.encpublickey'><td><kbd>encPublicKey</kbd></td><td style='text-align:center'><code>&quot;ps&quot;</code></td><td>Encryption public key to use for creating <a href='#3.3.authorization-response'>Authorization&nbsp;Response</a> objects.<div style='padding-top:0.5em'>Note that <kbd>encPublicKey</kbd> objects are provided by credential issuers. To avoid becoming &quot;super-cookies&quot;, <kbd>encPublicKey</kbd> objects <b>must</b> be <i>shared</i> by multiple clients.</div><div style='padding-top:0.5em'>Note that if the <kbd>encKeyId</kbd> attribute is <i>undefined</i>, the <kbd>encPublicKey</kbd> attribute <b>must</b> be assigned to the <a href='#keyencryption.publickey'>publicKey</a> attribute of the <a href='#3.4.key-encryption'>Key&nbsp;Encryption</a> object.</div></td></tr>
+<tr id='credentialdatabase.enckeyid'><td><kbd>encKeyId</kbd></td><td style='text-align:center'><code>any</code></td><td><i>Optional</i>: If the <kbd>encKeyId</kbd> attribute is <i>defined</i>, it <b>must</b> be assigned to the <a href='#keyencryption.keyid'>keyId</a> attribute of the <a href='#3.4.key-encryption'>Key&nbsp;Encryption</a> object, instead of <kbd>encPublicKey</kbd>.</td></tr>
 </table></div>
 <h3 id='5.enrollment'>5.&nbsp; Enrollment</h3>
 TBD.
@@ -300,10 +298,10 @@ TBD.
 This section describes how
 <a href='#3.3.authorization-response'>Authorization&nbsp;Response</a> messages
 should be processed, using the <a href='#2.4.payer-authorization'>Payer&nbsp;Authorization</a> sample and
-associated <a href='#10.test-vectors'>Test&nbsp;Vectors</a> as model data.
-<p>
-Decoder reference implementation: <a href='../javadoc/org/webpki/wallet_core/AuthorizationResponseDecoder.html'>AuthorizationResponseDecoder</a>.
-</p>
+associated <a href='#10.test-vectors'>Test&nbsp;Vectors</a> as model data.<br>
+<div class='webpkirefapi'>
+Decoder reference implementation: <a href='../javadoc/org/webpki/wallet_core/AuthorizationResponseDecoder.html'>AuthorizationResponseDecoder</a>
+</div>
 <h5 id='6.1.decryption'>6.1.&nbsp; Decryption</h5>
 Firstly, the <a href='#3.3.authorization-response'>Authorization&nbsp;Response</a>
 object needs to be <i>decrypted</i> using a private key associated with the 

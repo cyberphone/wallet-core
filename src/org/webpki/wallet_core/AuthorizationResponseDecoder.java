@@ -281,7 +281,6 @@ public class AuthorizationResponseDecoder extends TableExecutor {
         location = signedAuthorization.containsKey(LOCATION_LBL) ?
             new Location(signedAuthorization.get(LOCATION_LBL)) : null;
         timeStamp = signedAuthorization.get(TIME_STAMP_LBL).getDateTime();
- //       signedAuthorization.remove(TIME_STAMP_LBL);
 
         // Since the data was successfully retrieved, we can now verify the signature.
         // 

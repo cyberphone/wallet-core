@@ -8,6 +8,7 @@ import org.webpki.cbor.CBORCryptoConstants;
  */
 class KeyEncryption extends TableExecutor {
 
+    static final String ALGORITHM_NAME     = SignatureContainer.ALGORITHM_NAME;
     static final String KEY_ID_NAME        = "keyId";
     static final String PUBLIC_KEY_NAME    = "publicKey";
     static final String EPHEMERAL_KEY_NAME = "ephemeralKey";
