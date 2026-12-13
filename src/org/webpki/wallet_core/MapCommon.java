@@ -20,7 +20,7 @@ abstract class MapCommon extends TableExecutor {
      * Get the underlying <code>CBORMap</code>.
      * @return {@link CBORMap}
      */
-    public CBORMap getEncoded() {
+    CBORMap getEncoded() {
         return mapObject;
     }
 

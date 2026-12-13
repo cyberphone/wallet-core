@@ -56,7 +56,7 @@ public class AuthorizationResponseDecoder extends TableExecutor {
     private OffsetDateTime timeStamp;
     /**
      * Get time-stamp.
-     * @return ${SignedAuthorization.TIME_STAMP_NAME}
+     * @return See: ${SignedAuthorization.TIME_STAMP_NAME}
      */
     public OffsetDateTime getTimeStamp() {
         return timeStamp;
@@ -65,7 +65,7 @@ public class AuthorizationResponseDecoder extends TableExecutor {
     private String accountId;
     /**
      * Get account ID.
-     * @return ${SignedAuthorization.ACCOUNT_ID_NAME}
+     * @return See: ${SignedAuthorization.ACCOUNT_ID_NAME}
      */
     public String getAccountId() {
         return accountId;
@@ -76,7 +76,7 @@ public class AuthorizationResponseDecoder extends TableExecutor {
      * Get location.
      * 
      * Optional location information.
-     * @return ${SignedAuthorization.LOCATION_NAME}
+     * @return See: ${SignedAuthorization.LOCATION_NAME}
      */
     public Location getLocation() {
         return location;
@@ -85,7 +85,7 @@ public class AuthorizationResponseDecoder extends TableExecutor {
     private WalletData walletData;
     /**
      * Get wallet data.
-     * @return ${SignedAuthorization.WALLET_DATA_NAME}
+     * @return See: ${SignedAuthorization.WALLET_DATA_NAME}
      */
     public WalletData getWalletData() {
         return walletData;
@@ -94,7 +94,7 @@ public class AuthorizationResponseDecoder extends TableExecutor {
     private PlatformData platformData;
     /**
      * Get platform data.
-     * @return ${SignedAuthorization.PLATFORM_DATA_NAME}
+     * @return See: ${SignedAuthorization.PLATFORM_DATA_NAME}
      */
     public PlatformData getPlatformData() {
         return platformData;
@@ -103,7 +103,7 @@ public class AuthorizationResponseDecoder extends TableExecutor {
     private ResponseEncryption responseEncryption;
     /**
      * Get response encryption.
-     * @return ${SignedAuthorization.RESPONSE_ENCRYPTION_NAME}
+     * @return See: ${SignedAuthorization.RESPONSE_ENCRYPTION_NAME}
      */
     public ResponseEncryption getResponseEncryption() {
         return responseEncryption;
@@ -112,7 +112,7 @@ public class AuthorizationResponseDecoder extends TableExecutor {
     private String serialNumber;
     /**
      * Get serial number.
-     * @return ${SignedAuthorization.SERIAL_NUMBER_NAME}
+     * @return See: ${SignedAuthorization.SERIAL_NUMBER_NAME}
      */
     public String getSerialNumber() {
         return serialNumber;
@@ -120,7 +120,7 @@ public class AuthorizationResponseDecoder extends TableExecutor {
 
     /**
      * Get payee host.
-     * @return ${UnencryptedData.PAYEE_HOST_NAME}
+     * @return See: ${UnencryptedData.PAYEE_HOST_NAME}
      */
     public String getPayeeHost() {
         return unencryptedData.payeeHost;
@@ -128,7 +128,7 @@ public class AuthorizationResponseDecoder extends TableExecutor {
 
     /**
      * Get language.
-     * @return ${UnencryptedData.LANGUAGE_NAME}
+     * @return See: ${UnencryptedData.LANGUAGE_NAME}
      */
     public String getLanguage() {
         return unencryptedData.language;
@@ -136,7 +136,7 @@ public class AuthorizationResponseDecoder extends TableExecutor {
 
     /**
      * Get provider information.
-     * @return ${UnencryptedData.PROVIDER_INFO_NAME}
+     * @return See: ${UnencryptedData.PROVIDER_INFO_NAME}
      */
     public ProviderInfo getProviderInfo() {
         return unencryptedData.providerInfo;
@@ -144,7 +144,7 @@ public class AuthorizationResponseDecoder extends TableExecutor {
 
     /**
      * Get payment request.
-     * @return ${UnencryptedData.PAYMENT_REQUEST_NAME}
+     * @return See: ${UnencryptedData.PAYMENT_REQUEST_NAME}
      */
     public PaymentRequest getPaymentRequest() {
         return unencryptedData.paymentRequest;
