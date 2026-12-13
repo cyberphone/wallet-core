@@ -146,12 +146,15 @@ After receiving the ${href.authorization-response}, the <code class='entity'>Pay
 on the ${href.unencrypted-data} object including:
 <ul style='padding-top:0;margin-top:0.5em'>
   <li style='padding-top:0'>Verify that the
-    <kbd>paymentRequest</kbd> object is identical to the original ${href.payment-request}.</li>
-  <li>Verify that the <kbd>providerInfo</kbd> object contains a
-    <kbd>networkId</kbd> matching an element of the 
-    <kbd>supportedNetworks</kbd> list of the ${href.authorization-request}, including
-    an for the <kbd>networkId</kbd> matching <kbd>serviceLocator</kbd>.</li>
-  <li>Verify that <kbd>payeeHost</kbd> matches that of the
+    ${UnencryptedData.PAYMENT_REQUEST_NAME} object is identical to the original ${href.payment-request}.</li>
+  <li>Verify that the ${href.provider-info} object contains:
+    <ul style='padding-top:0;margin-top:0.5em'>
+  <li style='padding-top:0'>a
+    ${ProviderInfo.NETWORK_ID_NAME} matching an element of the 
+    ${AuthorizationRequestDecoder.SUPPORTED_NETWORKS_NAME} list of the ${href.authorization-request}.</li>
+    <li>a ${ProviderInfo.SERVICE_LOCATOR_NAME}
+      matching the ${ProviderInfo.NETWORK_ID_NAME}.</li></ul></li>
+  <li>Verify that ${UnencryptedData.PAYEE_HOST_NAME} matches that of the
     <code class='entity'>Payee</code>.</li>
 </ul>
 If any validation step fails, the authorization process <b>must</b> be aborted
@@ -191,8 +194,9 @@ ${unencrypted-data}
 ${provider-info}
 ${response-encryption}
 ${signed-authorization}
+${signature-container}
 ${credential-database}
-${credential-enrollment}
+${enrollment}
 TBD.
 ${authorization-processing}
 This section describes how
@@ -205,8 +209,8 @@ Decoder reference implementation: ${AuthorizationResponseDecoder}.
 ${decryption}
 Firstly, the ${href.authorization-response}
 object needs to be <i>decrypted</i> using a private key associated with the 
-supplied ${href.cef} <kbd>publicKey</kbd> or <kbd>keyId</kbd> attribute.
-In the sample, a <kbd>publicKey</kbd> attribute was used.
+supplied ${href.cef} ${KeyEncryption.PUBLIC_KEY_NAME} or ${KeyEncryption.KEY_ID_NAME} attribute.
+In the sample, a ${KeyEncryption.PUBLIC_KEY_NAME} attribute was used.
 <p>
 Note that enclosing ${href.cotx} object <b>must</b> be included in
 the decryption process.
@@ -234,8 +238,8 @@ recreated using the following steps:
 Applied to the example, the <i>restored</i> ${href.signed-authorization}
 object should read as follows:
 ${signed-authz.txt}
-Since this object contains a ${href.csf} <kbd>publicKey</kbd>
-attribute, it can be validated using &quot;as&nbsp;is&quot;.
+Since this object contains a ${href.csf} ${SignatureContainer.PUBLIC_KEY_NAME}
+attribute, it can be validated &quot;as&nbsp;is&quot;.
 <p>
 Note that the <i>authenticity</i> of received public keys <b>must</b>
 be verified <i>before</i> authorization objects are acted upon!
@@ -246,7 +250,7 @@ be checked for alignment with the specification.
 Missing, additional, or malformed elements <b>must</b> be rejected.
 </p>
 <p>
-See also <kbd>timeStamp</kbd> in ${href.signed-authorization}.
+See also ${SignedAuthorization.TIME_STAMP_NAME} in ${href.signed-authorization}.
 </p>
 ${non-direct-payments-(ndp)}
 Non-direct payments represent a group of payment-related
@@ -307,7 +311,7 @@ ${encryption-key.jwk}
 ${encryption-key.txt}
 ${version}
   API version: 0.65<br>
-  Document version: 2026-11-28<br>
+  Document version: 2026-12-13<br>
   Author: Anders Rundgren (<code>anders.rundgren.net@gmail.com</code>)
 </body>
 </html>

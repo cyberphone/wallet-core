@@ -326,7 +326,7 @@ public class CreateDocument {
                         template = template.substring(0, start) + 
                             "<a href='../../../../doc/index.html#" + 
                             clazz.getSimpleName().toLowerCase() +
-                            "." + name.toLowerCase() + "'><code style='font-weight:bold'>" + 
+                            "." + name.toLowerCase() + "'><code>" + 
                             name + "</code></a>" + template.substring(start + test.length());
 
                     }
@@ -398,7 +398,7 @@ public class CreateDocument {
                 if (start < 0) break;
                 template = template.substring(0, start) + 
                            "<a href='../../../../doc/index.html#" + 
-                           tocEntry.id + "'><code style='font-weight:bold'>" + 
+                           tocEntry.id + "'><code>" + 
                            tocEntry.name.replace("&nbsp; ", "&nbsp;") + "</code></a>" +
                            template.substring(start + test.length());
             }
@@ -408,7 +408,8 @@ public class CreateDocument {
         updateJavaInternalLinks(PaymentRequest.class);
         updateJavaInternalLinks(AuthorizationRequestDecoder.class);
         updateJavaInternalLinks(UnencryptedData.class);
- 
+        updateJavaInternalLinks(KeyEncryption.class);
+
         checkForMissingMacros();
 
         IO.writeFile(documentFileName, template);    
@@ -418,7 +419,12 @@ public class CreateDocument {
         int start = template.indexOf("${");
         if (start > 0) {
             int end = template.indexOf("}", start);
-            if (end > 0 && end - start < 70)
+            if (end < 0 || end - start > 70) {
+                end = start + 50;
+                if (end >= template.length()) {
+                    end = template.length() - 1;
+                }
+            }
             throw new RuntimeException("unresolved macro: " + 
                 template.substring(start, end + 1));
         }
@@ -460,16 +466,12 @@ public class CreateDocument {
         replace(new ProviderInfo());
         replace(new ResponseEncryption());
         replace(new SignedAuthorization());
-        replace(new Signature());
+        replace(new SignatureContainer());
 
         innerCount = 0;
         replace(new CredentialDatabase());
-/* 
-        addTocEntry("Credential Database");
-        updateTemplate("credential-database-entry", 
-                       new CredentialDatabase().getHtml());
-*/
-        addTocEntry("Credential Enrollment");
+
+        addTocEntry("Enrollment");
         addTocEntry("Authorization Processing");
 
         innerCount = 1;
@@ -553,7 +555,8 @@ public class CreateDocument {
         updateTableLinks(SignedAuthorization.class);
         updateTableLinks(ProviderInfo.class);
         updateTableLinks(AuthorizationRequestDecoder.class);
-        updateTableLinks(Signature.class);
+        updateTableLinks(SignatureContainer.class);
+        updateTableLinks(KeyEncryption.class);
 
         updateTemplate("toc", s.toString());
 

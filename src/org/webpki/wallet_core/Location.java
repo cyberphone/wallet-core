@@ -4,14 +4,25 @@ import org.webpki.cbor.CBORArray;
 import org.webpki.cbor.CBORFloat;
 import org.webpki.cbor.CBORObject;
 
+/**
+ * The <code>Location</code> structure holds latitude and longitude.
+ */
 public class Location extends TwoArray{
 
     private double latitude;
+    /**
+     * Get latitude. 
+     * @return Latitude.
+     */
     public double getLatitude() {
         return latitude;
     }
 
     private double longitude;
+    /**
+     * Get longitude.
+     * @return Longitude.
+     */
     public double getLongitude() {
         return longitude;
     }
@@ -20,6 +31,11 @@ public class Location extends TwoArray{
         return arrayObject.get(index).getFloat64();
     }
 
+    /**
+     * Constructor.
+     * @param latitude
+     * @param longitude
+     */
     public Location(double latitude, double longitude) {
         this(new CBORArray()
             .add(new CBORFloat(latitude)).add(new CBORFloat(longitude)));

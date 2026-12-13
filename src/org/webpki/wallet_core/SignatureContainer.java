@@ -2,12 +2,18 @@ package org.webpki.wallet_core;
 
 import org.webpki.cbor.CBORCryptoConstants;
 
-public class Signature extends TableExecutor {
+/**
+ * The <code>Signature</code> class holds an <code>CSF</code> container.
+ * Note that this class is only used for documentation purposes.
+ */
+class SignatureContainer extends TableExecutor {
 
     static final String ALGORITHM_NAME       = "algorithm";
     static final String KEY_ID_NAME          = KeyEncryption.KEY_ID_NAME;
     static final String PUBLIC_KEY_NAME      = KeyEncryption.PUBLIC_KEY_NAME;
     static final String SIGNATURE_VALUE_NAME = "signatureValue";
+
+    SignatureContainer() {}
 
     @Override
     String getTableString() {
@@ -51,6 +57,6 @@ public class Signature extends TableExecutor {
 
     @Override
     String getTitle() {
-        return "Signature";
+        return "Signature Container";
     }
 }

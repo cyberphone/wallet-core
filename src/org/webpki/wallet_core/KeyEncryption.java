@@ -2,11 +2,17 @@ package org.webpki.wallet_core;
 
 import org.webpki.cbor.CBORCryptoConstants;
 
-public class KeyEncryption extends TableExecutor {
+/**
+ * The <code>KeyEncryption</code> class holds an <code>CEF</code> key encryption container.
+ * Note that this class is only used for documentation purposes.
+ */
+class KeyEncryption extends TableExecutor {
 
     static final String KEY_ID_NAME        = "keyId";
     static final String PUBLIC_KEY_NAME    = "publicKey";
     static final String EPHEMERAL_KEY_NAME = "ephemeralKey";
+
+    KeyEncryption() {}
 
     @Override
     String getTableString() {

@@ -162,8 +162,8 @@ public class AuthorizationResponseEncoder {
      * This <i>mandatory</i> method must be called <i>before</i> invoking {@link #encode()}.
      * </p>
      * If ${CredentialDatabase.ENC_KEY_ID_NAME} is defined (not <code>null</code>),
-     * the ${CredentialDatabase.ENC_PUBLIC_KEY_NAME} will be not be featured in
-     * the encoded encryption object (${authorization-response}).
+     * the ${KeyEncryption.PUBLIC_KEY_NAME} will be not be featured in
+     * the encryption object (${key-encryption}).
      * @param encPublicKey See: ${CredentialDatabase.ENC_PUBLIC_KEY_NAME}
      * @param encContentAlg See: ${CredentialDatabase.ENC_CONTENT_ALG_NAME}
      * @param encKeyAlg See: ${CredentialDatabase.ENC_KEY_ALG_NAME}
@@ -196,9 +196,19 @@ public class AuthorizationResponseEncoder {
     }
 
     /**
-     * <p>
+     * Set a fixed response encryption for testing purposes.
+     * @param responseEncryption
+     * @return <code>this</code>
+     */
+    public AuthorizationResponseEncoder setDebugResponseEncryption(ResponseEncryption responseEncryption) {
+        this.responseEncryption = responseEncryption;
+        return this;
+    }
+
+    /**
+     * Set platform data.
+     * 
      * This <i>mandatory</i> method must be called <i>before</i> calling {@link #encode()}.
-     * </p>
      * @param platformData
      * @return <code>this</code>
      */
@@ -267,16 +277,6 @@ public class AuthorizationResponseEncoder {
     public AuthorizationResponseEncoder setLocation(Location optionalLocation) {
         set(PARAMETERS.setLocation);
         this.location = optionalLocation;
-        return this;
-    }
-
-    /**
-     * 
-     * @param responseEncryption
-     * @return <code>this</code>
-     */
-    public AuthorizationResponseEncoder setDebugResponseEncryption(ResponseEncryption responseEncryption) {
-        this.responseEncryption = responseEncryption;
         return this;
     }
 

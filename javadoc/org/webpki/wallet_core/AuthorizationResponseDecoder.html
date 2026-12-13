@@ -83,7 +83,7 @@
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block"><code>AuthorizationResponseDecoder</code> represents the core
  class for dealing with wallet authorizations in banks.
- See <a href='../../../../doc/index.html#6.authorization-processing'><code style='font-weight:bold'>6.&nbsp;Authorization&nbsp;Processing</code></a>.</div>
+ See <a href='../../../../doc/index.html#6.authorization-processing'><code>6.&nbsp;Authorization&nbsp;Processing</code></a>.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -98,7 +98,10 @@
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static interface&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="AuthorizationResponseDecoder.CredentialRetrival.html" class="type-name-link" title="interface in org.webpki.wallet_core">AuthorizationResponseDecoder.CredentialRetrival</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block"><code>CredentialRetrival</code> provides an interface for
+ retrieving credentials.</div>
+</div>
 </div>
 </section>
 </li>
@@ -135,54 +138,84 @@
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAccountId()" class="member-name-link">getAccountId</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/PublicKey.html" title="class or interface in java.security" class="external-link">PublicKey</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAuthzPublicKey()" class="member-name-link">getAuthzPublicKey</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCustomObject()" class="member-name-link">getCustomObject</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Get account ID.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCustomObject()" class="member-name-link">getCustomObject</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Get custom object.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLanguage()" class="member-name-link">getLanguage</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Location.html" title="class in org.webpki.wallet_core">Location</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLocation()" class="member-name-link">getLocation</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPayeeHost()" class="member-name-link">getPayeeHost</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PaymentRequest.html" title="class in org.webpki.wallet_core">PaymentRequest</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPaymentRequest()" class="member-name-link">getPaymentRequest</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PlatformData.html" title="class in org.webpki.wallet_core">PlatformData</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPlatformData()" class="member-name-link">getPlatformData</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ProviderInfo.html" title="class in org.webpki.wallet_core">ProviderInfo</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getProviderInfo()" class="member-name-link">getProviderInfo</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ResponseEncryption.html" title="class in org.webpki.wallet_core">ResponseEncryption</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getResponseEncryption()" class="member-name-link">getResponseEncryption</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSerialNumber()" class="member-name-link">getSerialNumber</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLanguage()" class="member-name-link">getLanguage</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Get language.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Location.html" title="class in org.webpki.wallet_core">Location</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLocation()" class="member-name-link">getLocation</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Get location.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPayeeHost()" class="member-name-link">getPayeeHost</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Get payee host.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PaymentRequest.html" title="class in org.webpki.wallet_core">PaymentRequest</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPaymentRequest()" class="member-name-link">getPaymentRequest</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Get payment request.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PlatformData.html" title="class in org.webpki.wallet_core">PlatformData</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPlatformData()" class="member-name-link">getPlatformData</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Get platform data.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ProviderInfo.html" title="class in org.webpki.wallet_core">ProviderInfo</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getProviderInfo()" class="member-name-link">getProviderInfo</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Get provider information.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ResponseEncryption.html" title="class in org.webpki.wallet_core">ResponseEncryption</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getResponseEncryption()" class="member-name-link">getResponseEncryption</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Get response encryption.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSerialNumber()" class="member-name-link">getSerialNumber</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Get serial number.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORMap.html" title="class or interface in org.webpki.cbor" class="external-link">CBORMap</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSignedAuthorization()" class="member-name-link">getSignedAuthorization</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Get authorization signature object.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/OffsetDateTime.html" title="class or interface in java.time" class="external-link">OffsetDateTime</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTimeStamp()" class="member-name-link">getTimeStamp</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Get time-stamp.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="WalletData.html" title="class in org.webpki.wallet_core">WalletData</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getWalletData()" class="member-name-link">getWalletData</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Get wallet data.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="AuthorizationResponseDecoder.html" title="class in org.webpki.wallet_core">AuthorizationResponseDecoder</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCredentialRetrival(org.webpki.wallet_core.AuthorizationResponseDecoder.CredentialRetrival)" class="member-name-link">setCredentialRetrival</a><wbr>(<a href="AuthorizationResponseDecoder.CredentialRetrival.html" title="interface in org.webpki.wallet_core">AuthorizationResponseDecoder.CredentialRetrival</a>&nbsp;credentialRetrival)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Set credential retrieval interface.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCustomObject(java.lang.Object)" class="member-name-link">setCustomObject</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;customObject)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Set custom object.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="AuthorizationResponseDecoder.html" title="class in org.webpki.wallet_core">AuthorizationResponseDecoder</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setEncryptionKeyLocator(org.webpki.cbor.CBORAsymKeyDecrypter.KeyLocator)" class="member-name-link">setEncryptionKeyLocator</a><wbr>(<a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORAsymKeyDecrypter.KeyLocator.html" title="class or interface in org.webpki.cbor" class="external-link">CBORAsymKeyDecrypter.KeyLocator</a>&nbsp;encryptionKeyLocator)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setDecryptionKeyLocator(org.webpki.cbor.CBORAsymKeyDecrypter.KeyLocator)" class="member-name-link">setDecryptionKeyLocator</a><wbr>(<a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORAsymKeyDecrypter.KeyLocator.html" title="class or interface in org.webpki.cbor" class="external-link">CBORAsymKeyDecrypter.KeyLocator</a>&nbsp;decryptionKeyLocator)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Set decryption key locator interface.</div>
+</div>
 </div>
 </div>
 </div>
@@ -205,10 +238,9 @@
 <h3>AuthorizationResponseDecoder</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">AuthorizationResponseDecoder</span>()</div>
 <div class="block">Constructor.
- <p>
+
  Note that the <code>get*()</code> methods will throw <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link"><code>NullPointerException</code></a> if called 
- before <a href="#decode(org.webpki.cbor.CBORObject)"><code>decode(CBORObject)</code></a> has been invoked.
- </p></div>
+ before <a href="#decode(org.webpki.cbor.CBORObject)"><code>decode(CBORObject)</code></a> has been invoked.</div>
 </section>
 </li>
 </ul>
@@ -225,10 +257,10 @@
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name">getCustomObject</span>()</div>
 <div class="block">Get custom object.
  
- Get a custom object intended for usage after the call to <a href="#decode(org.webpki.cbor.CBORObject)"><code>decode(org.webpki.cbor.CBORObject)</code></a> has been executed.</div>
+ Get a custom object intended for usage after the call to <a href="#decode(org.webpki.cbor.CBORObject)"><code>decode(CBORObject)</code></a> has been executed.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the <i>optional</i> data set by <a href="#setCustomObject(java.lang.Object)"><code>setCustomObject(java.lang.Object)</code></a></dd>
+<dd>the <i>optional</i> data set by <a href="#setCustomObject(java.lang.Object)"><code>setCustomObject(Object)</code></a></dd>
 </dl>
 </section>
 </li>
@@ -236,90 +268,179 @@
 <section class="detail" id="setCustomObject(java.lang.Object)">
 <h3>setCustomObject</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setCustomObject</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;customObject)</span></div>
+<div class="block">Set custom object.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>customObject</code> - Any Java object as well as <code>null</code>.</dd>
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="#getCustomObject()"><code>getCustomObject()</code></a></li>
+</ul>
+</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="getTimeStamp()">
 <h3>getTimeStamp</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/OffsetDateTime.html" title="class or interface in java.time" class="external-link">OffsetDateTime</a></span>&nbsp;<span class="element-name">getTimeStamp</span>()</div>
+<div class="block">Get time-stamp.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><a href='../../../../doc/index.html#signedauthorization.timestamp'><code>timeStamp</code></a></dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="getAccountId()">
 <h3>getAccountId</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getAccountId</span>()</div>
+<div class="block">Get account ID.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><a href='../../../../doc/index.html#signedauthorization.accountid'><code>accountId</code></a></dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="getLocation()">
 <h3>getLocation</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Location.html" title="class in org.webpki.wallet_core">Location</a></span>&nbsp;<span class="element-name">getLocation</span>()</div>
+<div class="block">Get location.
+ 
+ Optional location information.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><a href='../../../../doc/index.html#signedauthorization.location'><code>location</code></a></dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="getWalletData()">
 <h3>getWalletData</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="WalletData.html" title="class in org.webpki.wallet_core">WalletData</a></span>&nbsp;<span class="element-name">getWalletData</span>()</div>
+<div class="block">Get wallet data.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><a href='../../../../doc/index.html#signedauthorization.walletdata'><code>walletData</code></a></dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="getPlatformData()">
 <h3>getPlatformData</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PlatformData.html" title="class in org.webpki.wallet_core">PlatformData</a></span>&nbsp;<span class="element-name">getPlatformData</span>()</div>
+<div class="block">Get platform data.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><a href='../../../../doc/index.html#signedauthorization.platformdata'><code>platformData</code></a></dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="getResponseEncryption()">
 <h3>getResponseEncryption</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ResponseEncryption.html" title="class in org.webpki.wallet_core">ResponseEncryption</a></span>&nbsp;<span class="element-name">getResponseEncryption</span>()</div>
+<div class="block">Get response encryption.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><a href='../../../../doc/index.html#signedauthorization.responseencryption'><code>responseEncryption</code></a></dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="getSerialNumber()">
 <h3>getSerialNumber</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getSerialNumber</span>()</div>
+<div class="block">Get serial number.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><a href='../../../../doc/index.html#signedauthorization.serialnumber'><code>serialNumber</code></a></dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="getPayeeHost()">
 <h3>getPayeeHost</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getPayeeHost</span>()</div>
+<div class="block">Get payee host.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><a href='../../../../doc/index.html#unencrypteddata.payeehost'><code>payeeHost</code></a></dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="getLanguage()">
 <h3>getLanguage</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getLanguage</span>()</div>
+<div class="block">Get language.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><a href='../../../../doc/index.html#unencrypteddata.language'><code>language</code></a></dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="getProviderInfo()">
 <h3>getProviderInfo</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ProviderInfo.html" title="class in org.webpki.wallet_core">ProviderInfo</a></span>&nbsp;<span class="element-name">getProviderInfo</span>()</div>
+<div class="block">Get provider information.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><a href='../../../../doc/index.html#unencrypteddata.providerinfo'><code>providerInfo</code></a></dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="getPaymentRequest()">
 <h3>getPaymentRequest</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PaymentRequest.html" title="class in org.webpki.wallet_core">PaymentRequest</a></span>&nbsp;<span class="element-name">getPaymentRequest</span>()</div>
+<div class="block">Get payment request.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><a href='../../../../doc/index.html#unencrypteddata.paymentrequest'><code>paymentRequest</code></a></dd>
+</dl>
 </section>
 </li>
 <li>
-<section class="detail" id="getAuthzPublicKey()">
-<h3>getAuthzPublicKey</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/PublicKey.html" title="class or interface in java.security" class="external-link">PublicKey</a></span>&nbsp;<span class="element-name">getAuthzPublicKey</span>()</div>
+<section class="detail" id="getSignedAuthorization()">
+<h3>getSignedAuthorization</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORMap.html" title="class or interface in org.webpki.cbor" class="external-link">CBORMap</a></span>&nbsp;<span class="element-name">getSignedAuthorization</span>()</div>
+<div class="block">Get authorization signature object.
+ 
+ See <a href='../../../../doc/index.html#3.8.signed-authorization'><code>3.8.&nbsp;Signed&nbsp;Authorization</code></a>.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORMap.html" title="class or interface in org.webpki.cbor" class="external-link"><code>CBORMap</code></a>.</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="setCredentialRetrival(org.webpki.wallet_core.AuthorizationResponseDecoder.CredentialRetrival)">
 <h3>setCredentialRetrival</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="AuthorizationResponseDecoder.html" title="class in org.webpki.wallet_core">AuthorizationResponseDecoder</a></span>&nbsp;<span class="element-name">setCredentialRetrival</span><wbr><span class="parameters">(<a href="AuthorizationResponseDecoder.CredentialRetrival.html" title="interface in org.webpki.wallet_core">AuthorizationResponseDecoder.CredentialRetrival</a>&nbsp;credentialRetrival)</span></div>
+<div class="block">Set credential retrieval interface.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>credentialRetrival</code> - Interface.</dd>
+<dt>Returns:</dt>
+<dd><code>this</code></dd>
+</dl>
 </section>
 </li>
 <li>
-<section class="detail" id="setEncryptionKeyLocator(org.webpki.cbor.CBORAsymKeyDecrypter.KeyLocator)">
-<h3>setEncryptionKeyLocator</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="AuthorizationResponseDecoder.html" title="class in org.webpki.wallet_core">AuthorizationResponseDecoder</a></span>&nbsp;<span class="element-name">setEncryptionKeyLocator</span><wbr><span class="parameters">(<a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORAsymKeyDecrypter.KeyLocator.html" title="class or interface in org.webpki.cbor" class="external-link">CBORAsymKeyDecrypter.KeyLocator</a>&nbsp;encryptionKeyLocator)</span></div>
+<section class="detail" id="setDecryptionKeyLocator(org.webpki.cbor.CBORAsymKeyDecrypter.KeyLocator)">
+<h3>setDecryptionKeyLocator</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="AuthorizationResponseDecoder.html" title="class in org.webpki.wallet_core">AuthorizationResponseDecoder</a></span>&nbsp;<span class="element-name">setDecryptionKeyLocator</span><wbr><span class="parameters">(<a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORAsymKeyDecrypter.KeyLocator.html" title="class or interface in org.webpki.cbor" class="external-link">CBORAsymKeyDecrypter.KeyLocator</a>&nbsp;decryptionKeyLocator)</span></div>
+<div class="block">Set decryption key locator interface.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>decryptionKeyLocator</code> - Interface.</dd>
+<dt>Returns:</dt>
+<dd><code>this</code></dd>
+</dl>
 </section>
 </li>
 <li>
@@ -329,9 +450,9 @@
 <div class="block">Decode authorization data.
  <p>
  After the <a href="AuthorizationResponseDecoder.html" title="class in org.webpki.wallet_core"><code>AuthorizationResponseDecoder</code></a> has been constructed and the mandatory
- methods <a href="#setEncryptionKeyLocator(org.webpki.cbor.CBORAsymKeyDecrypter.KeyLocator)"><code>setEncryptionKeyLocator(CBORAsymKeyDecrypter.KeyLocator)</code></a> and 
+ methods <a href="#setDecryptionKeyLocator(org.webpki.cbor.CBORAsymKeyDecrypter.KeyLocator)"><code>setDecryptionKeyLocator(CBORAsymKeyDecrypter.KeyLocator)</code></a> and 
  <a href="#setCredentialRetrival(org.webpki.wallet_core.AuthorizationResponseDecoder.CredentialRetrival)"><code>setCredentialRetrival(CredentialRetrival)</code></a> has been
- called <a href="#decode(org.webpki.cbor.CBORObject)"><code>decode(CBORObject)</code></a> is called to activate the decoding process.
+ called, <a href="#decode(org.webpki.cbor.CBORObject)"><code>decode(CBORObject)</code></a> is called to activate the decoding process.
  </p>
  <p>
  NOTE: the <code>get*()</code> methods must not be called before

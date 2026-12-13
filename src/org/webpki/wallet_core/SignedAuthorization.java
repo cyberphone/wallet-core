@@ -9,7 +9,7 @@ import org.webpki.cbor.CBORCryptoConstants;
  * See {@link AuthorizationResponseDecoder#getSignedAuthorization()} and
  * {@link AuthorizationResponseEncoder#getSignedAuthorization()}.
  */
-public class SignedAuthorization extends TableExecutor {
+class SignedAuthorization extends TableExecutor {
 
     static final String UNENCRYPTED_DATA_NAME    = "unencryptedData";
     static final String RESPONSE_ENCRYPTION_NAME = "responseEncryption";
@@ -81,7 +81,7 @@ public class SignedAuthorization extends TableExecutor {
                 "privacy settings.</div>")
 
             .add(CBORCryptoConstants.CSF_CONTAINER_LBL, AUTHZ_SIGNATURE_NAME, Types.MAP,
-                "Holds a CSF ${href.signature} object.")
+                "Holds a CSF ${href.signature-container} object.")
     
             .getTableString();
     }

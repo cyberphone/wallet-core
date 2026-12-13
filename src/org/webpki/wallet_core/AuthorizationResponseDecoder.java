@@ -24,7 +24,7 @@ import org.webpki.crypto.AsymSignatureAlgorithms;
 public class AuthorizationResponseDecoder extends TableExecutor {
 
     static final String CUSTOM_DATA_NAME    = "customData";
-    static final String ALGORITHM_NAME      = Signature.ALGORITHM_NAME;
+    static final String ALGORITHM_NAME      = SignatureContainer.ALGORITHM_NAME;
     static final String CIPHER_TEXT_NAME    = "cipherText";
     static final String IV_NAME             = "iv";
     static final String TAG_NAME            = "tag";

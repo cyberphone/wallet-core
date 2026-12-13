@@ -1,5 +1,8 @@
 package org.webpki.wallet_core;
 
+/**
+ * The <code>Credential</code> class holds one credential database entry.
+ */
 public class CredentialDatabase extends TableExecutor {
 
     public static final String AUTHZ_METHOD_NAME      = "authzMethod";
@@ -45,7 +48,10 @@ public class CredentialDatabase extends TableExecutor {
         add(CURRENCIES, Types.ARRAY,
             "Non-empty list of supported currencies expressed in the ${href.iso4217} " +
             "<i>alphabetical</i> format. " +
-            "In the case the <kbd>currency</kbd> element of the ${href.payment-request} " +
+            "In the case the " +
+            CreateDocument.putAttribute(PaymentRequest.class,
+                                        PaymentRequest.CURRENCY_NAME) +
+            " element of the ${href.payment-request} " +
             "does not match any of the listed <kbd>currencies</kbd> of the " +
             "selected payment credential, the <code class='entity'>Wallet</code> UI " +
             "should inform the <code class='entity'>Payer</code> that " +
@@ -93,31 +99,31 @@ public class CredentialDatabase extends TableExecutor {
             "a size of <code>300&times;180</code> pixels.</div>");
 
         add(AUTHZ_ALG_NAME, Types.INT32,
-            "COSE signature algorithm to use for creating the " +
-            CreateDocument.putAttribute(SignedAuthorization.class,
-                                        SignedAuthorization.AUTHZ_SIGNATURE_NAME) + 
-            " object of the ${href.signed-authorization}");
+            "COSE signature algorithm to be featured in the " +
+            CreateDocument.putAttribute(SignatureContainer.class,
+                                        SignatureContainer.ALGORITHM_NAME) + 
+            " attribute of the ${href.signature-container}");
 
         add(AUTHZ_KEY_HANDLE_NAME, Types.PS,
             "Local handle to the private key to use for creating the " +
-            CreateDocument.putAttribute(SignedAuthorization.class,
-                                        SignedAuthorization.AUTHZ_SIGNATURE_NAME) + 
-            " object of the ${href.signed-authorization}");
+            CreateDocument.putAttribute(SignatureContainer.class,
+                                        SignatureContainer.SIGNATURE_VALUE_NAME) + 
+            " attribute of the ${href.signature-container} object.");
 
         add(AUTHZ_PUBLIC_KEY_NAME, Types.PS,
             "Authorization public key for <i>optional</i> inclusion in the " +
-            CreateDocument.putAttribute(SignedAuthorization.class, 
-                                        SignedAuthorization.AUTHZ_SIGNATURE_NAME) +
-            " object of the ${href.signed-authorization}.");
+            CreateDocument.putAttribute(SignatureContainer.class, 
+                                        SignatureContainer.PUBLIC_KEY_NAME) +
+            " attribute of the ${href.signature-container} object.");
         
         add(AUTHZ_KEY_ID_NAME, Types.INT32,
             "<i>Optional</i>: If the <kbd>" +
             AUTHZ_KEY_ID_NAME +
             "</kbd> attribute is defined, it <b>must</b> be " +
             "featured in the "  +
-            CreateDocument.putAttribute(SignedAuthorization.class,
-                                        SignedAuthorization.AUTHZ_SIGNATURE_NAME) + 
-            " object of the ${href.signed-authorization} " +
+            CreateDocument.putAttribute(SignatureContainer.class,
+                                        SignatureContainer.KEY_ID_NAME) + 
+            " attribute of the ${href.signature-container} object, " +
             "instead of <kbd>" + AUTHZ_PUBLIC_KEY_NAME + "</kbd>.");
 
         add(ENC_CONTENT_ALG_NAME, Types.INT32,
