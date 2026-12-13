@@ -199,12 +199,13 @@ li {
 
 .webpkirefapi {
   box-sizing:border-box;
-  margin-top: 1em;
-  border-radius: 0.4em;
+  background-color: #fcfffc;
+  margin: 1em 0 0.2em 0;
+  border-radius: 0.5em;
   white-space: nowrap;
   display: inline-block;
-  padding: 0.6em 0.8em;
-  box-shadow: 0.3em 0.3em 0.3em #d0d0d0;
+  padding: 0.5em 0.8em;
+  box-shadow: 0.2em 0.2em 0.2em #d0d0d0;
   border-width: 1px;
   border-style: solid;
   border-color: black;

@@ -64,7 +64,7 @@ public class AuthorizationResponseDecoder extends TableExecutor {
 
     private String accountId;
     /**
-     * Get account ID.
+     * Get account Id.
      * @return See: ${SignedAuthorization.ACCOUNT_ID_NAME}
      */
     public String getAccountId() {

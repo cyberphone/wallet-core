@@ -21,10 +21,7 @@ public class PaymentRequest extends MapCommon {
     private String commonName;
     /**
      * Get common name of the requester (merchant).
-     * <p>
-     * See: ${PaymentRequest.COMMON_NAME_NAME}.
-     * </p>
-     * @return Name string
+     * @return See: ${PaymentRequest.COMMON_NAME_NAME}.
      */
     public String getCommonName() {
         return commonName;
@@ -33,10 +30,7 @@ public class PaymentRequest extends MapCommon {
     private String amount;
     /**
      * Get requested amount.
-     * <p>
-     * See: ${PaymentRequest.AMOUNT_NAME}.
-     * </p>
-     * @return Amount string
+     * @return See: ${PaymentRequest.AMOUNT_NAME}.
      */
     public String getAmount() {
         return amount;
@@ -45,10 +39,7 @@ public class PaymentRequest extends MapCommon {
     private String currency;
     /**
      * Get requested currency.
-     * <p>
-     * See: ${PaymentRequest.CURRENCY_NAME}.
-     * </p>
-     * @return Currency string
+     * @return See: ${PaymentRequest.CURRENCY_NAME}.
      */
     public String getCurrency() {
         return currency;
@@ -56,11 +47,8 @@ public class PaymentRequest extends MapCommon {
 
     private String referenceId;
     /**
-     * Get requester reference ID.
-     * <p>
-     * See: ${PaymentRequest.REFERENCE_ID_NAME}.
-     * </p>
-     * @return Reference ID string
+     * Get requester reference Id.
+     * @return See: ${PaymentRequest.REFERENCE_ID_NAME}.
      */
     public String getReferenceId() {
         return referenceId;
@@ -69,10 +57,9 @@ public class PaymentRequest extends MapCommon {
     private CBORTag nonDirectPayment;
     /**
      * Get requested non-direct payment option.
-     * <p>
-     * See: ${PaymentRequest.NON_DIRECT_PAYMENT_NAME}.
-     * </p>
-     * @return Non-direct option or <code>null</code>
+     * 
+     * Note that this method may return <code>null</code>.
+     * @return See: ${PaymentRequest.NON_DIRECT_PAYMENT_NAME}.
      */
     public CBORTag getNonDirectPayment() {
         return nonDirectPayment;
