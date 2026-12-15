@@ -282,7 +282,6 @@ public class AuthorizationResponseDecoder extends TableExecutor {
                 unencryptedData.mapObject).merge(decryptedData);
 
         // Retrieve all data.  Note that UnencryptedData is already decoded.
-
         accountId = signedAuthorization.get(ACCOUNT_ID_LBL).getString();
         serialNumber = signedAuthorization.get(SERIAL_NUMBER_LBL).getString();
         walletData = new WalletData(signedAuthorization.get(WALLET_DATA_LBL));
@@ -293,7 +292,6 @@ public class AuthorizationResponseDecoder extends TableExecutor {
         timeStamp = signedAuthorization.get(TIME_STAMP_LBL).getDateTime();
 
         // Since the data was successfully retrieved, we can now verify the signature.
-
         new CBORAsymKeyValidator(new CBORAsymKeyValidator.KeyLocator() {
 
             @Override
