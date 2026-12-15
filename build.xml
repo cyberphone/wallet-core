@@ -21,7 +21,7 @@
     <delete dir="${temp.dir}"/>
     <mkdir dir="${temp.dir}"/>
     <javac debug="${debug}"
-           srcdir="src:generate:test"
+           srcdir="src:generate:test:apidemos"
            destdir="${temp.dir}"
            includeAntRuntime="false">
       <classpath>
@@ -35,12 +35,40 @@
     </javac>
   </target>
 
+  <target name="_demo">
+    <java 
+      fork="no"
+      classname="${tclass}.Test"
+      failonerror="true">
+      <classpath>
+        <pathelement path="${temp.dir}"/>
+        <fileset dir="${webpki.lib.dir}">
+          <include name="*.jar"/>
+        </fileset>
+      </classpath>
+      <arg line="document-template.html ${doc.file} ${docgen.dir} ${authz-key} ${enc-key} ${javadoc}"/>
+    </java>
+  </target>
+
   <target name="basedoc">
     <condition property="javadoc" value="${javadoc.dir}/org/webpki/wallet_core" else=".">
       <isset property="full"/>
     </condition>
     <antcall target="build"/>
-    <java fork="yes"
+    <antcall target="_demo">
+      <param name="tclass" value="request_encode"/>
+    </antcall>
+    <antcall target="_demo">
+      <param name="tclass" value="request_decode"/>
+    </antcall>
+    <antcall target="_demo">
+      <param name="tclass" value="response_encode"/>
+    </antcall>
+    <antcall target="_demo">
+      <param name="tclass" value="response_decode"/>
+    </antcall>
+    <java 
+      fork="no"
       classname="org.webpki.wallet_core.CreateDocument"
       failonerror="true">
       <classpath>

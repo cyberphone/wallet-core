@@ -14,7 +14,7 @@ abstract class TwoArray {
      * Get the underlying <code>CBORArray</code>.
      * @return {@link CBORArray}
      */
-    public CBORArray getEncoded() {
+    public CBORArray encode() {
         return arrayObject;
     }
 

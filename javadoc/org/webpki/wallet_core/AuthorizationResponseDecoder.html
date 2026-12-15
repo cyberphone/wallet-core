@@ -457,10 +457,26 @@
  <p>
  NOTE: the <code>get*()</code> methods must not be called before
  <a href="#decode(org.webpki.cbor.CBORObject)"><code>decode(CBORObject)</code></a> has been invoked.
+ </p>
+ <p>
+ Note: the signature-key belong to a specific user and account and must therefore
+ be found through an external interface which in most cases would invoke a
+ database.  This interface has access to all retrieved data and may also
+ return a value to the decoder instance (<a href="#setCustomObject(java.lang.Object)"><code>setCustomObject(Object)</code></a>)
+ which can be used for the next steps where the payment request is actually processeed.
+ </p>
+ <p>
+ For credentialling schemes using inline public keys, the external interface
+ may simply return the <code>optionalAuthzPublicKey</code>.<br>
+ See <a href="AuthorizationResponseDecoder.CredentialRetrival.html#lookup(java.security.PublicKey,org.webpki.cbor.CBORObject,org.webpki.crypto.AsymSignatureAlgorithms,org.webpki.wallet_core.AuthorizationResponseDecoder)"><code>AuthorizationResponseDecoder.CredentialRetrival.lookup(PublicKey, CBORObject, AsymSignatureAlgorithms, AuthorizationResponseDecoder)</code></a>.<br>
+ This makes itnpossible to perform all database-related processing in a subsequent
+ single step. However, this may not be ideal: a "Payment Engine" would in most
+ cases benefit from being <i>independent</i> of the specific authorization method,
+ permitting it to be reused for online banking applications etc. 
  </p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>authorizationResponse</code> - The wallet authorization.</dd>
+<dd><code>authorizationResponse</code> - Wallet authorization object.</dd>
 <dt>Returns:</dt>
 <dd>The decrypted signed data.  Mainly intended for debugging and logging.</dd>
 </dl>

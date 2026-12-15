@@ -30,7 +30,7 @@ class Table {
     }
 
     String getTableString() {
-        StringBuilder s = new StringBuilder("<div class='webpkifloat'>" +
+        var s = new StringBuilder("<div class='webpkifloat'>" +
              "<table class='webpkitable' style='width:52em'>" +
                 "<tr><th>Name</th><th>Label</th><th>Value</th>" +
                     "<th style='width:100%'>Description</th></tr>");

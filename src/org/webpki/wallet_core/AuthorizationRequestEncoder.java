@@ -8,9 +8,10 @@ import org.webpki.cbor.CBORObject;
 import org.webpki.cbor.CBORString;
 import org.webpki.cbor.CBORTag;
 
+import org.webpki.util.Base64URL;
+
 /**
- * 
- * The <code>AuthorizationRequestEncoder</code> class in used by the requester (merchant)
+ * The <code>AuthorizationRequestEncoder</code> class in used by the requester (Payee)
  * for invoking the wallet.  See: ${wallet-initiation}.
  */
 public class AuthorizationRequestEncoder {
@@ -18,10 +19,18 @@ public class AuthorizationRequestEncoder {
     private CBORObject authorizationRequest;
     /**
      * Create <code>Authorization Request</code> object.
-     * @return Request encoded as {@link CBORObject}
+     * @return Request encoded as {@link CBORObject}.
      */
     public CBORObject encode() {
         return authorizationRequest;
+    }
+
+    /**
+     * Create <code>Authorization Request</code> object.
+     * @return Request encoded as <code>Base64Url</code>.
+     */
+    public String toBase64Url() {
+        return Base64URL.encode(authorizationRequest.encode());
     }
     
     /**
@@ -33,12 +42,12 @@ public class AuthorizationRequestEncoder {
     public AuthorizationRequestEncoder(PaymentRequest paymentRequest,
                                        String[] supportedNetworks,
                                        String optionalReceiptUrl) {
-        CBORMap cborMap = new CBORMap();
+        var cborMap = new CBORMap();
         cborMap.set(PAYMENT_REQUEST_LBL, paymentRequest.mapObject);
         if (supportedNetworks.length == 0 || supportedNetworks.length > MAX_SUPPORTED_NETWORKS) {
             walletError(ERROR_ARRAY_SIZE_OUT_OF_RANGE, supportedNetworks.length);
         }
-        CBORArray array = new CBORArray();
+        var array = new CBORArray();
         for (String network : supportedNetworks) {
             array.add(new CBORString(checkString(network, ANY_STRING_PATTERN)));
         }

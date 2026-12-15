@@ -23,13 +23,6 @@ import org.webpki.crypto.AsymSignatureAlgorithms;
  */
 public class AuthorizationResponseDecoder extends TableExecutor {
 
-    static final String CUSTOM_DATA_NAME    = "customData";
-    static final String ALGORITHM_NAME      = SignatureContainer.ALGORITHM_NAME;
-    static final String CIPHER_TEXT_NAME    = "cipherText";
-    static final String IV_NAME             = "iv";
-    static final String TAG_NAME            = "tag";
-    static final String KEY_ENCRYPTION_NAME = "keyEncryption";
-
     private Object customObject;
 
     /**
@@ -166,6 +159,7 @@ public class AuthorizationResponseDecoder extends TableExecutor {
          * @param authzAlg ${CredentialDatabase.AUTHZ_ALG_NAME}.
          * @param authorizationResponseDecoder Parent object.
          * @return Public key needed for verifying the ${signed-authorization}.
+         * @see CBORCryptoUtils#getThumbPrint(PublicKey)
          */
         public PublicKey lookup(PublicKey optionalAuthzPublicKey, 
                                 CBORObject optionalAuthzKeyId, 
@@ -236,13 +230,29 @@ public class AuthorizationResponseDecoder extends TableExecutor {
      * NOTE: the <code>get*()</code> methods must not be called before
      * {@link #decode(CBORObject)} has been invoked.
      * </p>
+     * <p>
+     * Note: the signature-key belong to a specific user and account and must therefore
+     * be found through an external interface which in most cases would invoke a
+     * database.  This interface has access to all retrieved data and may also
+     * return a value to the decoder instance ({@link #setCustomObject(Object)})
+     * which can be used for the next steps where the payment request is actually processeed.
+     * </p>
+     * <p>
+     * For credentialling schemes using inline public keys, the external interface
+     * may simply return the <code>optionalAuthzPublicKey</code>.<br>
+     * See {@link CredentialRetrival#lookup(PublicKey, CBORObject, AsymSignatureAlgorithms, AuthorizationResponseDecoder)}.<br>
+     * This makes itnpossible to perform all database-related processing in a subsequent
+     * single step. However, this may not be ideal: a "Payment Engine" would in most
+     * cases benefit from being <i>independent</i> of the specific authorization method,
+     * permitting it to be reused for online banking applications etc. 
+     * </p>
      * @throws WalletException, CBORException, CryptoException
-     * @param authorizationResponse The wallet authorization. 
+     * @param authorizationResponse Wallet authorization object. 
      * @return The decrypted signed data.  Mainly intended for debugging and logging.
      */
     public CBORMap decode(CBORObject authorizationResponse) {
         if (decryptionKeyLocator == null) {
-            walletError(ERROR_MISSING_CALL, "setEncryptionKeyLocator");
+            walletError(ERROR_MISSING_CALL, "setDecryptionKeyLocator");
         }
         if (credentialRetrival == null) {
             walletError(ERROR_MISSING_CALL, "setCredentialRetrival");
@@ -283,27 +293,19 @@ public class AuthorizationResponseDecoder extends TableExecutor {
         timeStamp = signedAuthorization.get(TIME_STAMP_LBL).getDateTime();
 
         // Since the data was successfully retrieved, we can now verify the signature.
-        // 
-        // Note: the signature-key belong to a specific user and account and must therefore
-        // be found through an external interface which in most cases would invoke a
-        // database.  This interface has access to all retrieved data and may also
-        // return a value to the decoder instance which can be used for the next steps
-        // where the payment request is actually processeed.
-        //
-        // However, for credentialling schemes using inline public keys, the external
-        // interface may only return the optionalPublicKey.
+
         new CBORAsymKeyValidator(new CBORAsymKeyValidator.KeyLocator() {
 
             @Override
-            public PublicKey locate(PublicKey optionaAuthzPublicKey, 
+            public PublicKey locate(PublicKey optionalAuthzPublicKey, 
                                     CBORObject optionalAuthzKeyId, 
                                     AsymSignatureAlgorithms SignatureAlgorithm) {
-                if (optionaAuthzPublicKey ==  null ^ optionalAuthzKeyId != null) {
+                if (optionalAuthzPublicKey ==  null ^ optionalAuthzKeyId != null) {
                     walletError("Signed data must specify either \"%s\" or \"%s\"",
                                 CredentialDatabase.AUTHZ_PUBLIC_KEY_NAME,
                                 CredentialDatabase.AUTHZ_KEY_ID_NAME);
                 }
-                return credentialRetrival.lookup(optionaAuthzPublicKey, 
+                return credentialRetrival.lookup(optionalAuthzPublicKey, 
                                                  optionalAuthzKeyId,
                                                  SignatureAlgorithm,
                                                  authorizationResponseDecoder);
@@ -312,6 +314,17 @@ public class AuthorizationResponseDecoder extends TableExecutor {
         signedAuthorization.checkForUnread();
         return signedAuthorization;
     }
+
+    //============================================================//
+    //                  Documentation Support                     //
+    //============================================================//
+
+    static final String CUSTOM_DATA_NAME    = "customData";
+    static final String ALGORITHM_NAME      = SignatureContainer.ALGORITHM_NAME;
+    static final String CIPHER_TEXT_NAME    = "cipherText";
+    static final String IV_NAME             = "iv";
+    static final String TAG_NAME            = "tag";
+    static final String KEY_ENCRYPTION_NAME = "keyEncryption";
 
     @Override
     String getTableString() {

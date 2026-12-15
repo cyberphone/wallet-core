@@ -1,7 +1,5 @@
 package org.webpki.wallet_core;
 
-import java.util.ArrayList;
-
 import static org.webpki.wallet_core.MessageCommon.*;
 
 import org.webpki.cbor.CBORMap;
@@ -16,10 +14,6 @@ import org.webpki.cbor.CBORTag;
  * for creating a matching authorization response object.  See: ${wallet-request-ui}.
  */
 public class AuthorizationRequestDecoder extends TableExecutor{
-
-    static final String PAYMENT_REQUEST_NAME    = "paymentRequest";
-    static final String SUPPORTED_NETWORKS_NAME = "supportedNetworks";
-    static final String RECEIPT_URL_NAME        = "receiptUrl";
 
     private PaymentRequest paymentRequest;
     /**
@@ -61,8 +55,7 @@ public class AuthorizationRequestDecoder extends TableExecutor{
         }
         CBORMap cborMap = cotx.getObject().getMap();
         paymentRequest = new PaymentRequest(cborMap.get(PAYMENT_REQUEST_LBL));
-        ArrayList<CBORObject> array =
-            getArray(cborMap.get(SUPPORTED_NETWORKS_LBL), -MAX_SUPPORTED_NETWORKS);
+        var array = getArray(cborMap.get(SUPPORTED_NETWORKS_LBL), -MAX_SUPPORTED_NETWORKS);
         supportedNetworks = new String[array.size()];
         for (int i = 0; i < array.size(); i++) {
             supportedNetworks[i] = getAnyString(array.get(i));
@@ -71,6 +64,14 @@ public class AuthorizationRequestDecoder extends TableExecutor{
             checkString(cborMap.get(RECEIPT_URL_LBL).getString(), URL_PATH_PATTERN) : null;
         authorizationRequest.checkForUnread();
     }
+
+    //============================================================//
+    //                  Documentation Support                     //
+    //============================================================//
+
+    static final String PAYMENT_REQUEST_NAME    = "paymentRequest";
+    static final String SUPPORTED_NETWORKS_NAME = "supportedNetworks";
+    static final String RECEIPT_URL_NAME        = "receiptUrl";
 
     @Override
     String getTableString() {

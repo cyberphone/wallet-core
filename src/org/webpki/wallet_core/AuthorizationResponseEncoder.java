@@ -304,7 +304,7 @@ public class AuthorizationResponseEncoder {
                 new ResponseEncryption(encContentAlg,
                                        CryptoRandom.generateRandom(encContentAlg.getKeyLength()));
         }
-        CBORMap map = new CBORMap();
+        var map = new CBORMap();
         new CBORAsymKeySigner(authzPrivateKey, authzAlg)
             .setPublicKey(authzPublicKey)
             .setKeyId(optionalAuthzKeyId)

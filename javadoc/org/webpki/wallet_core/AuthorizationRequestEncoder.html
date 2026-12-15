@@ -81,7 +81,7 @@
 <hr>
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">AuthorizationRequestEncoder</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">The <code>AuthorizationRequestEncoder</code> class in used by the requester (merchant)
+<div class="block">The <code>AuthorizationRequestEncoder</code> class in used by the requester (Payee)
  for invoking the wallet.  See: <a href='../../../../doc/index.html#2.2.wallet-initiation'><code>2.2.&nbsp;Wallet&nbsp;Initiation</code></a>.</div>
 </section>
 <section class="summary">
@@ -117,6 +117,11 @@
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORObject.html" title="class or interface in org.webpki.cbor" class="external-link">CBORObject</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#encode()" class="member-name-link">encode</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Create <code>Authorization Request</code> object.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toBase64Url()" class="member-name-link">toBase64Url</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Create <code>Authorization Request</code> object.</div>
 </div>
 </div>
@@ -166,7 +171,18 @@
 <div class="block">Create <code>Authorization Request</code> object.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>Request encoded as <a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORObject.html" title="class or interface in org.webpki.cbor" class="external-link"><code>CBORObject</code></a></dd>
+<dd>Request encoded as <a href="https://cyberphone.github.io/javaapi/org/webpki/cbor/CBORObject.html" title="class or interface in org.webpki.cbor" class="external-link"><code>CBORObject</code></a>.</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="toBase64Url()">
+<h3>toBase64Url</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">toBase64Url</span>()</div>
+<div class="block">Create <code>Authorization Request</code> object.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>Request encoded as <code>Base64Url</code>.</dd>
 </dl>
 </section>
 </li>
