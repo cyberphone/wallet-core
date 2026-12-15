@@ -452,24 +452,26 @@
  After the <a href="AuthorizationResponseDecoder.html" title="class in org.webpki.wallet_core"><code>AuthorizationResponseDecoder</code></a> has been constructed and the mandatory
  methods <a href="#setDecryptionKeyLocator(org.webpki.cbor.CBORAsymKeyDecrypter.KeyLocator)"><code>setDecryptionKeyLocator(CBORAsymKeyDecrypter.KeyLocator)</code></a> and 
  <a href="#setCredentialRetrival(org.webpki.wallet_core.AuthorizationResponseDecoder.CredentialRetrival)"><code>setCredentialRetrival(CredentialRetrival)</code></a> has been
- called, <a href="#decode(org.webpki.cbor.CBORObject)"><code>decode(CBORObject)</code></a> is called to activate the decoding process.
+ called, <a href="#decode(org.webpki.cbor.CBORObject)"><code>decode(CBORObject)</code></a> must be invoked in order to finalize the decoding process.
  </p>
  <p>
- NOTE: the <code>get*()</code> methods must not be called before
+ Note: the <code>get*()</code> methods <b>must not</b> be called before
  <a href="#decode(org.webpki.cbor.CBORObject)"><code>decode(CBORObject)</code></a> has been invoked.
  </p>
  <p>
  Note: the signature-key belong to a specific user and account and must therefore
- be found through an external interface which in most cases would invoke a
- database.  This interface has access to all retrieved data and may also
- return a value to the decoder instance (<a href="#setCustomObject(java.lang.Object)"><code>setCustomObject(Object)</code></a>)
- which can be used for the next steps where the payment request is actually processeed.
+ be retrieved through an external interface 
+ defined by <a href="#setCredentialRetrival(org.webpki.wallet_core.AuthorizationResponseDecoder.CredentialRetrival)"><code>setCredentialRetrival(CredentialRetrival)</code></a>,
+ which in most cases would involve a database lookup.
+ Since this interface has access to the decoded data, it may also
+ return a value to the decoder instance (through <a href="#setCustomObject(java.lang.Object)"><code>setCustomObject(Object)</code></a>), which can
+ be used for a subsequent step where the pending payment request is processed.
  </p>
  <p>
  For credentialling schemes using inline public keys, the external interface
  may simply return the <code>optionalAuthzPublicKey</code>.<br>
  See <a href="AuthorizationResponseDecoder.CredentialRetrival.html#lookup(java.security.PublicKey,org.webpki.cbor.CBORObject,org.webpki.crypto.AsymSignatureAlgorithms,org.webpki.wallet_core.AuthorizationResponseDecoder)"><code>AuthorizationResponseDecoder.CredentialRetrival.lookup(PublicKey, CBORObject, AsymSignatureAlgorithms, AuthorizationResponseDecoder)</code></a>.<br>
- This makes itnpossible to perform all database-related processing in a subsequent
+ This makes it possible to perform all database-related processing in a subsequent
  single step. However, this may not be ideal: a "Payment Engine" would in most
  cases benefit from being <i>independent</i> of the specific authorization method,
  permitting it to be reused for online banking applications etc. 

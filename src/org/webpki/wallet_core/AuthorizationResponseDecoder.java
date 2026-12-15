@@ -224,24 +224,26 @@ public class AuthorizationResponseDecoder extends TableExecutor {
      * After the {@link AuthorizationResponseDecoder} has been constructed and the mandatory
      * methods {@link #setDecryptionKeyLocator(CBORAsymKeyDecrypter.KeyLocator)} and 
      * {@link #setCredentialRetrival(CredentialRetrival)} has been
-     * called, {@link #decode(CBORObject)} is called to activate the decoding process.
+     * called, {@link #decode(CBORObject)} must be invoked in order to finalize the decoding process.
      * </p>
      * <p>
-     * NOTE: the <code>get*()</code> methods must not be called before
+     * Note: the <code>get*()</code> methods <b>must not</b> be called before
      * {@link #decode(CBORObject)} has been invoked.
      * </p>
      * <p>
      * Note: the signature-key belong to a specific user and account and must therefore
-     * be found through an external interface which in most cases would invoke a
-     * database.  This interface has access to all retrieved data and may also
-     * return a value to the decoder instance ({@link #setCustomObject(Object)})
-     * which can be used for the next steps where the payment request is actually processeed.
+     * be retrieved through an external interface 
+     * defined by {@link #setCredentialRetrival(CredentialRetrival)},
+     * which in most cases would involve a database lookup.
+     * Since this interface has access to the decoded data, it may also
+     * return a value to the decoder instance (through {@link #setCustomObject(Object)}), which can
+     * be used for a subsequent step where the pending payment request is processed.
      * </p>
      * <p>
      * For credentialling schemes using inline public keys, the external interface
      * may simply return the <code>optionalAuthzPublicKey</code>.<br>
      * See {@link CredentialRetrival#lookup(PublicKey, CBORObject, AsymSignatureAlgorithms, AuthorizationResponseDecoder)}.<br>
-     * This makes itnpossible to perform all database-related processing in a subsequent
+     * This makes it possible to perform all database-related processing in a subsequent
      * single step. However, this may not be ideal: a "Payment Engine" would in most
      * cases benefit from being <i>independent</i> of the specific authorization method,
      * permitting it to be reused for online banking applications etc. 
