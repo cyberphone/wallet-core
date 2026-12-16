@@ -49,11 +49,21 @@ public class Sample {
         }])""");
 
     public static void main(String[] args) {
-        // This is what the Wallet would do.
+        // This is what the Wallet would typically do.
+
         // 1. Decode the request:
         var authReq = new AuthorizationRequestDecoder(MERCHANT_REQUEST);
-        // 2. Use the request for the UI and credential selection.  Not shown here.
-        // 3. When a selected credential has been found, create the authorization:
+
+        // 2. Use the request data for:
+        // - Displaying in the UI
+        // - Enabling credential selection
+        // Not shown here.
+
+        // 3. User (Payer) authorizes the displayed transaction request.
+        // Not shown here.
+
+        // 4. After authorization by the user, create the actual
+        // authorization response object using a "builder" API:
         var encoder = new AuthorizationResponseEncoder()
             .setUnencryptedData(new UnencryptedData(authReq.getPaymentRequest(),
                                 new ProviderInfo("https://banknet2.org",
@@ -62,8 +72,8 @@ public class Sample {
                                 "spaceshop.com"))
             .setAccountId("FR7630002111110020050014382")
             .setSerialNumber("010049255")
-            .setPlatformData(new PlatformData("Saturn", "1.0.0"))
-            .setWalletData(new WalletData("Android", "17"))
+            .setPlatformData(new PlatformData("Android", "17"))
+            .setWalletData(new WalletData("Saturn", "1.0.0"))
             .setSignatureParameters(AUTHZ_KEYS.getPrivate(),
                                     AsymSignatureAlgorithms.ED25519,
                                     AUTHZ_KEYS.getPublic(),
@@ -73,6 +83,8 @@ public class Sample {
                                      KeyEncryptionAlgorithms.ECDH_ES_HKDF_256,
                                      null);
         var authRes = encoder.encode();
+
+        // 5. Return authorization response to the merchant (Payee).
         System.out.println("Encrypted:\n" + authRes.toString() +
                            "\nSigned:\n" + encoder.getSignedAuthorization().toString());
     }
