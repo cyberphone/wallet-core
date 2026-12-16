@@ -100,24 +100,25 @@ public class Sample {
                                         CBORObject optionalAuthzKeyId, 
                                         AsymSignatureAlgorithms authzAlg,
                                         AuthorizationResponseDecoder instance) {
-                    // Simplistic user key data base...
+/*                  Simplistic user key data base...
 
-                    // A possible solution would be to use serialNumber as primary key
-                    // in a database table like the following:
-                    //------------------------------------------------------------------//
-                    //     Name     |    Type   |               Comment                 //
-                    //------------------------------------------------------------------//
-                    // serialNumber | int index | Used for selecting the other elemenrs //
-                    // sha256       | blob      | Thumbprint of optionalAuthzPublicKey  //
-                    // issued       | date      | First permitted usage                 //
-                    // expires      | date      | Last permitted usage                  //
-                    // revoked      | date null | If defined, authorization is denied   //
-                    // accountId    | varchar   | Like IBAN or PAN                      //
-                    // localAccount | int       | Local (actual) account                //
-                    // user         | int ->    | Pointer to user (owner) table         //
-                    //------------------------------------------------------------------//
-                    // The result of a successful authorization would typically end with
-                    // a call like:
+                    A possible solution is using "serialNumber" as the
+                    primary key in a database table like the following:
+            |-------------------------------------------------------------------------|
+            |     Name     |       Type       |              Comment                  |
+            |--------------|------------------|---------------------------------------|
+            | serialNumber | int index unique | Used for selecting the other elements |
+            | sha256       | blob             | Thumbprint of optionalAuthzPublicKey  |
+            | issued       | date             | First permitted usage                 |
+            | expires      | date             | Last permitted usage                  |
+            | revoked      | date null        | If defined, authorization is denied   |
+            | accountId    | varchar          | Like IBAN or PAN                      |
+            | localAccount | int              | Local (actual) account                |
+            | user         | int ->           | Pointer to user (owner) table         |
+            |--------------|------------------|---------------------------------------|
+                    The result of a successful authorization would 
+                    typically end with a call like:
+*/
                     instance.setCustomObject(Integer.valueOf(HYPOTHETICAL_LOCAL_ACCOUNT));
                     return AUTHZ_KEYS.getPublic();
                 }
