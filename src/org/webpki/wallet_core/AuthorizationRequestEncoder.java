@@ -24,14 +24,6 @@ public class AuthorizationRequestEncoder {
     public CBORObject encode() {
         return authorizationRequest;
     }
-
-    /**
-     * Create <code>Authorization Request</code> object.
-     * @return Request encoded as <code>Base64Url</code>.
-     */
-    public String toBase64Url() {
-        return Base64URL.encode(authorizationRequest.encode());
-    }
     
     /**
      * Constructor.

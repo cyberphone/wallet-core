@@ -53,7 +53,10 @@ public class Test {
 
     public static void main(String[] args) {
         // This is what the Wallet would do.
+        // 1. Decode the request:
         var authReq = new AuthorizationRequestDecoder(MERCHANT_REQUEST);
+        // 2. Use the request for the UI and credential selection.  Not shown here.
+        // 3. When a selected credential has been found, create the authorization:
         var encoder = new AuthorizationResponseEncoder()
             .setUnencryptedData(new UnencryptedData(authReq.getPaymentRequest(),
                                 new ProviderInfo("https://banknet2.org",
@@ -74,6 +77,6 @@ public class Test {
                                      null);
         var authRes = encoder.encode();
         System.out.println("Encrypted:\n" + authRes.toString() +
-                           "\nSigned:\n" + encoder.getSignedAuthorization());
+                           "\nSigned:\n" + encoder.getSignedAuthorization().toString());
     }
 }

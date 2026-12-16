@@ -14,7 +14,6 @@ public class Test {
             new String[]{"https://cardnetwork.com", "https://banknet2.org"},
             "https://spaceshop.com/receipts/20261203.00079.MNloPyPahXxr43flXzufdQ");
         System.out.println("Result:\n" + 
-                            authReq.encode().toString() +
-                            "\n" +  authReq.toBase64Url());
+                            authReq.encode().toString());
     }
 }

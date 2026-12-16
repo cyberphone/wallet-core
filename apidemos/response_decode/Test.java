@@ -77,6 +77,8 @@ public class Test {
     8380db8ce2be9a1189f96bfdc91f77ad28871f1f712624f510c7150f9f38603b513b9d168dd'
         }])""");
 
+    static final int HYPOTHETICAL_LOCAL_ACCOUNT = 123456789;
+
     public static void main(String[] args) {
         var authRes = new AuthorizationResponseDecoder()
             .setDecryptionKeyLocator(new CBORAsymKeyDecrypter.KeyLocator() {
@@ -115,13 +117,15 @@ public class Test {
                     // user         | int ->    | Pointer to user table                 //
                     //------------------------------------------------------------------//
                     // The result of a successful authorization would typically end with
-                    // a call like instance.setCustomObject(localAccount).
+                    // a call like:
+                    instance.setCustomObject(Integer.valueOf(HYPOTHETICAL_LOCAL_ACCOUNT));
                     return AUTHZ_KEYS.getPublic();
                 }
 
             });
         var signedAuthz = authRes.decode(RESPONSE);
         System.out.println("Decrypted:\n" + signedAuthz.toString() +
-                           "\nAmount: " + authRes.getPaymentRequest().getAmount());
+                           "\nAmount:\n" + authRes.getPaymentRequest().getAmount() + 
+                           "\nLocal:\n" + (int)authRes.getCustomObject());
     }
 }

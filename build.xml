@@ -39,6 +39,7 @@
     <java 
       fork="no"
       classname="${tclass}.Test"
+      outputproperty="tclass.out"
       failonerror="true">
       <classpath>
         <pathelement path="${temp.dir}"/>
@@ -46,7 +47,18 @@
           <include name="*.jar"/>
         </fileset>
       </classpath>
-      <arg line="document-template.html ${doc.file} ${docgen.dir} ${authz-key} ${enc-key} ${javadoc}"/>
+    </java>
+    <java 
+      fork="no"
+      classname="${tclass}.Verify"
+      failonerror="true">
+      <classpath>
+        <pathelement path="${temp.dir}"/>
+        <fileset dir="${webpki.lib.dir}">
+          <include name="*.jar"/>
+        </fileset>
+      </classpath>
+      <arg value="${tclass.out}"/>
     </java>
   </target>
 
