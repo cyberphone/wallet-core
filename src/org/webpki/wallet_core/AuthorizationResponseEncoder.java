@@ -29,6 +29,7 @@ import org.webpki.crypto.CryptoRandom;
  * The <code>AuthorizationResponseEncoder</code> class is used by the
  * <code>wallet</code> for creating a payer authorization object.
  * See: (${payer-authorization}).
+<div>@Sample@</div>
  */
 public class AuthorizationResponseEncoder {
 

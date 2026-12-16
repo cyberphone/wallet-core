@@ -1,15 +1,12 @@
 package response_encode;
 
 import java.security.KeyPair;
-import java.security.PrivateKey;
-import java.security.PublicKey;
 
 import org.webpki.crypto.AsymSignatureAlgorithms;
 import org.webpki.crypto.ContentEncryptionAlgorithms;
 import org.webpki.crypto.KeyEncryptionAlgorithms;
 
 import org.webpki.cbor.CBORObject;
-import org.webpki.cbor.CBORAsymKeyDecrypter;
 import org.webpki.cbor.CBORKeyPair;
 import org.webpki.cbor.CBORDiagnosticNotation;
 
@@ -20,7 +17,7 @@ import org.webpki.wallet_core.ProviderInfo;
 import org.webpki.wallet_core.UnencryptedData;
 import org.webpki.wallet_core.WalletData;
 
-public class Test {
+public class Sample {
 
     static final KeyPair AUTHZ_KEYS = CBORKeyPair.convert(CBORDiagnosticNotation.convert("""
         {

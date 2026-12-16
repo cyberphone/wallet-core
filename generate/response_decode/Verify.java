@@ -80,7 +80,7 @@ public class Verify {
         if (!getArgument(args).equals("600.00")) {
             throw new RuntimeException();            
         }
-        if (Integer.valueOf(getArgument(args)) != Test.HYPOTHETICAL_LOCAL_ACCOUNT) {
+        if (Integer.valueOf(getArgument(args)) != Sample.HYPOTHETICAL_LOCAL_ACCOUNT) {
             throw new RuntimeException();            
         }
     }

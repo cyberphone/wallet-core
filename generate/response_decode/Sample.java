@@ -15,7 +15,7 @@ import org.webpki.cbor.CBORDiagnosticNotation;
 
 import org.webpki.wallet_core.AuthorizationResponseDecoder;
 
-public class Test {
+public class Sample {
 
     static final KeyPair AUTHZ_KEYS = CBORKeyPair.convert(CBORDiagnosticNotation.convert("""
         {
@@ -105,16 +105,16 @@ public class Test {
                     // A possible solution would be to use serialNumber as primary key
                     // in a database table like the following:
                     //------------------------------------------------------------------//
-                    //     Name     |    Type   |               Comment                 //   
-                    //------------------------------------------------------------------//   
-                    // serialNumber | int index | Used for selecting the other elemenrs //                                  //
+                    //     Name     |    Type   |               Comment                 //
+                    //------------------------------------------------------------------//
+                    // serialNumber | int index | Used for selecting the other elemenrs //
                     // sha256       | blob      | Thumbprint of optionalAuthzPublicKey  //
-                    // issued       | date      | When                                  //
-                    // expires      | date      | EOL                                   //
-                    // revoked      | date null | If defined authorization is denied    //
+                    // issued       | date      | First permitted usage                 //
+                    // expires      | date      | Last permitted usage                  //
+                    // revoked      | date null | If defined, authorization is denied   //
                     // accountId    | varchar   | Like IBAN or PAN                      //
-                    // localAccount | int       | Actual account                        //
-                    // user         | int ->    | Pointer to user table                 //
+                    // localAccount | int       | Local (actual) account                //
+                    // user         | int ->    | Pointer to user (owner) table         //
                     //------------------------------------------------------------------//
                     // The result of a successful authorization would typically end with
                     // a call like:
@@ -126,6 +126,6 @@ public class Test {
         var signedAuthz = authRes.decode(RESPONSE);
         System.out.println("Decrypted:\n" + signedAuthz.toString() +
                            "\nAmount:\n" + authRes.getPaymentRequest().getAmount() + 
-                           "\nLocal:\n" + (int)authRes.getCustomObject());
+                           "\nLocalAccount:\n" + (int)authRes.getCustomObject());
     }
 }

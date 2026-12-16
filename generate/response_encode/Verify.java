@@ -46,7 +46,7 @@ public class Verify {
                                          CBORObject optionalEncKeyId,
                                          KeyEncryptionAlgorithms encKeyAlg,
                                          ContentEncryptionAlgorithms encContentAlg) {
-                    return Test.ENC_KEYS.getPrivate();
+                    return Sample.ENC_KEYS.getPrivate();
                 }
 
             }).setCredentialRetrival(new AuthorizationResponseDecoder.CredentialRetrival() {
@@ -56,7 +56,7 @@ public class Verify {
                                         CBORObject optionalAuthzKeyId, 
                                         AsymSignatureAlgorithms authzAlg,
                                         AuthorizationResponseDecoder instance) {
-                    return Test.AUTHZ_KEYS.getPublic();
+                    return Sample.AUTHZ_KEYS.getPublic();
                 }
 
             });

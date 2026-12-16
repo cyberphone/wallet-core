@@ -8,11 +8,10 @@ import org.webpki.cbor.CBORObject;
 import org.webpki.cbor.CBORString;
 import org.webpki.cbor.CBORTag;
 
-import org.webpki.util.Base64URL;
-
 /**
  * The <code>AuthorizationRequestEncoder</code> class in used by the requester (Payee)
  * for invoking the wallet.  See: ${wallet-initiation}.
+ <div>@Sample@</div>
  */
 public class AuthorizationRequestEncoder {
 

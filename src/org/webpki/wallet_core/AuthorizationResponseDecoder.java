@@ -20,6 +20,7 @@ import org.webpki.crypto.AsymSignatureAlgorithms;
  * <code>AuthorizationResponseDecoder</code> represents the core
  * class for relying parties consuming wallet authorizations.
  * See: ${authorization-processing}.
+<div>@Sample@</div>
  */
 public class AuthorizationResponseDecoder extends TableExecutor {
 
@@ -237,14 +238,15 @@ public class AuthorizationResponseDecoder extends TableExecutor {
      * which in most cases would involve a database lookup.
      * Since this interface has access to the decoded data, it may also
      * return a value to the decoder instance (through {@link #setCustomObject(Object)}), which can
-     * be used for a subsequent step where the pending payment request is processed.
+     * be used for a subsequent step where the pending payment request is processed,
+     * as shown in the introductory sample code.
      * </p>
      * <p>
      * For credentialling schemes using inline public keys, the external interface
      * may simply return the <code>optionalAuthzPublicKey</code>.<br>
      * See {@link CredentialRetrival#lookup(PublicKey, CBORObject, AsymSignatureAlgorithms, AuthorizationResponseDecoder)}.<br>
      * This makes it possible to perform all database-related processing in a subsequent
-     * single step. However, this may not be ideal: a "Payment Engine" would in most
+     * single step. However, this may not be ideal: a "Payment Engine" would in many
      * cases benefit from being <i>independent</i> of the specific authorization method,
      * permitting it to be reused for online banking applications etc. 
      * </p>

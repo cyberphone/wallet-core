@@ -3,7 +3,7 @@ package request_encode;
 import org.webpki.wallet_core.AuthorizationRequestEncoder;
 import org.webpki.wallet_core.PaymentRequest;
 
-public class Test {
+public class Sample {
     public static void main(String[] args) {
         var authReq = new AuthorizationRequestEncoder(
             new PaymentRequest("Space Shop",

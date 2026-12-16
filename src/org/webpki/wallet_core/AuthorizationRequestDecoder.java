@@ -12,6 +12,7 @@ import org.webpki.cbor.CBORTag;
  * After <i>sucessfull</i> decoding, the data is used by the wallet for
  * UI generation, credential selection, and (after authorization by the Payer),
  * for creating a matching authorization response object.  See: ${wallet-request-ui}.
+ <div>@Sample@</div>
  */
 public class AuthorizationRequestDecoder extends TableExecutor{
 

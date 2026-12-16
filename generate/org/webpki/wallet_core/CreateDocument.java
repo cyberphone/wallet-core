@@ -96,7 +96,7 @@ public class CreateDocument {
 
     String template;
     String docgenDirectory;
-
+    String sampleDirectory;
     String updateJavaDoc;
 
     int outerCount = 0;
@@ -415,6 +415,22 @@ public class CreateDocument {
         IO.writeFile(documentFileName, template);    
     }
 
+    void insertSampleCode(Class<?> clazz, String subDirectory) {
+        String sampleCode = "<div style='margin:1em 0 0.6em 0'>Sample code " +
+                            " residing in file <code>generate/" + subDirectory +
+                            "/Sample.java</code>:</div>" +
+                            "<div class='webpkifloat'><div class='webpkibox' style='width:65em'>" + 
+                          htmlize(UTF8.decode(IO.readFile(sampleDirectory + 
+                                                          subDirectory + 
+                                                          File.separator + 
+                                                          "Sample.java"))) +
+                          "</div></div>";
+        
+        String javaDocFile = updateJavaDoc + clazz.getSimpleName() + ".html";
+        template = UTF8.decode(IO.readFile(javaDocFile));
+        IO.writeFile(javaDocFile, template.replace("<div>@Sample@</div>", sampleCode));
+    }
+
     void checkForMissingMacros() {
         int start = template.indexOf("${");
         if (start > 0) {
@@ -430,15 +446,16 @@ public class CreateDocument {
         }
     }
 
-    CreateDocument(String templateFileName, 
+    CreateDocument(String demoDir, 
                    String documentFileName,
                    String docgenDir,
                    String authKeyFile,
                    String encKeyFile,
-                   String updjd) {
-        updateJavaDoc = updjd.length() == 1 ? null : updjd + File.separator;
+                   String jovadoc) {
+        updateJavaDoc = jovadoc + File.separator;
         docgenDirectory = docgenDir + File.separator;
-        template = UTF8.decode(IO.readFile(docgenDirectory + templateFileName));
+        sampleDirectory = demoDir + File.separator;
+        template = UTF8.decode(IO.readFile(docgenDirectory + "document-template.html"));
         authorizationKey = getKeyPair("authorization-key", authKeyFile);
         encryptionKey = getKeyPair("encryption-key", encKeyFile);
 
@@ -564,9 +581,6 @@ public class CreateDocument {
  
         IO.writeFile(documentFileName, template);
 
-        if (updateJavaDoc == null) {
-            return;
-        }
         updateJavaTOCLinks(AuthorizationResponseEncoder.class);
         updateJavaTOCLinks(AuthorizationResponseDecoder.class);
         updateJavaTOCLinks(PaymentRequest.class);
@@ -578,6 +592,11 @@ public class CreateDocument {
         updateJavaTOCLinks(PlatformData.class);
         updateJavaTOCLinks(ProviderInfo.class);
         updateJavaTOCLinks(ResponseEncryption.class);
+
+        insertSampleCode(AuthorizationRequestEncoder.class, "request_encode");
+        insertSampleCode(AuthorizationResponseEncoder.class, "response_encode");
+        insertSampleCode(AuthorizationRequestDecoder.class, "request_decode");
+        insertSampleCode(AuthorizationResponseDecoder.class, "response_decode");
     }
   
     public static void main(String[] args) {

@@ -5,7 +5,7 @@ import org.webpki.cbor.CBORDiagnosticNotation;
 
 import org.webpki.wallet_core.AuthorizationRequestDecoder;
 
-public class Test {
+public class Sample {
 
     static final CBORObject MERCHANT_REQUEST = CBORDiagnosticNotation.convert("""
         1010(["https://cyberphone.github.io/saturn/areq/v1", {
