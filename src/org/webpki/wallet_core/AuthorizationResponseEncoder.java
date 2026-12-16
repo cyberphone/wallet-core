@@ -34,12 +34,12 @@ public class AuthorizationResponseEncoder {
 
     static enum PARAMETERS {
         setUnencryptedData(true),
-        setSignatureParameters(true),
-        setEncryptionParameters(true),
-        setPlatformData(true),
-        setWalletData(true),
         setAccountId(true),
         setSerialNumber(true),
+        setPlatformData(true),
+        setWalletData(true),
+        setSignatureParameters(true),
+        setEncryptionParameters(true),
 
         encode(false),
         setLocation(false),

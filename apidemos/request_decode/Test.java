@@ -7,7 +7,7 @@ import org.webpki.wallet_core.AuthorizationRequestDecoder;
 
 public class Test {
 
-    static final CBORObject REQUEST = CBORDiagnosticNotation.convert("""
+    static final CBORObject MERCHANT_REQUEST = CBORDiagnosticNotation.convert("""
         1010(["https://cyberphone.github.io/saturn/areq/v1", {
         1: {
             1: "Space Shop",
@@ -20,7 +20,8 @@ public class Test {
         }])""");
 
     public static void main(String[] args) {
-        var authReq = new AuthorizationRequestDecoder(REQUEST);
+        // Cretated by the Merchant, received by the Wallet.
+        var authReq = new AuthorizationRequestDecoder(MERCHANT_REQUEST);
         System.out.println("Amount: " + authReq.getPaymentRequest().getAmount() +
                             "\nReceiptUrl: " + authReq.getOptionalReceiptUrl());
     }

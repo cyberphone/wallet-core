@@ -7,6 +7,8 @@ public class CredentialDatabase extends TableExecutor {
 
     public static final String AUTHZ_METHOD_NAME      = "authzMethod";
     public static final String CURRENCIES             = "currencies";
+    public static final String ISSUED_NAME            = "issued";
+    public static final String EXPIRES_NAME           = "expires";
     public static final String CARD_IMAGE_NAME        = "cardImage";
     public static final String AUTHZ_KEY_HANDLE_NAME  = "authzKeyHandle";
     public static final String AUTHZ_ALG_NAME         = "authzAlg";
@@ -87,6 +89,14 @@ public class CredentialDatabase extends TableExecutor {
         add(SignedAuthorization.SERIAL_NUMBER_NAME, Types.TSTR,
             "Serial number of the payment credential." +
             "<div style='padding-top:0.5em'>See also ${href.signed-authorization}.</div>");
+
+        add(ISSUED_NAME, Types.TSTR,
+            "Issued date/time in ISO UTC notation like " +
+            "<code style='white-space:nowrap'>2026-12-05T00:00:00Z</code>.");
+    
+        add(EXPIRES_NAME, Types.TSTR,
+            "Expired date/time in ISO UTC notation like " +
+            "<code style='white-space:nowrap'>2030-12-05T00:00:00Z</code>.");
 
         add(CARD_IMAGE_NAME, Types.BSTR,
             "Card image associated with the payment credential. " +

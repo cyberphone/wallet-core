@@ -157,14 +157,14 @@ public class AuthorizationResponseDecoder extends TableExecutor {
          * @param optionalAuthzKeyId ${CredentialDatabase.AUTHZ_KEY_ID_NAME}.
          * May be <code>null</code>.
          * @param authzAlg ${CredentialDatabase.AUTHZ_ALG_NAME}.
-         * @param authorizationResponseDecoder Parent object.
+         * @param instance Current decoder instance.
          * @return Public key needed for verifying the ${signed-authorization}.
          * @see CBORCryptoUtils#getThumbPrint(PublicKey)
          */
         public PublicKey lookup(PublicKey optionalAuthzPublicKey, 
                                 CBORObject optionalAuthzKeyId, 
                                 AsymSignatureAlgorithms authzAlg,
-                                AuthorizationResponseDecoder authorizationResponseDecoder);
+                                AuthorizationResponseDecoder instance);
     }
 
     private CredentialRetrival credentialRetrival;
