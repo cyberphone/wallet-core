@@ -80,7 +80,7 @@ public class Sample {
                                     null)
             .setEncryptionParameters(ENC_KEYS.getPublic(),
                                      ContentEncryptionAlgorithms.A256GCM,
-                                     KeyEncryptionAlgorithms.ECDH_ES_HKDF_256,
+                                     KeyEncryptionAlgorithms.ECDH_ES_A256KW,
                                      null);
         var authRes = encoder.encode();
 
