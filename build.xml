@@ -116,7 +116,7 @@
              overview="${temp.dir}/overview.html"
     -->
     <javadoc destdir="${javadoc.dir}"
-
+             overview="${docgen.dir}/overview.html"
              author="true"
              version="true"
              Package="false"
@@ -158,6 +158,14 @@
     <copy todir="${javadoc.dir}/resources/fonts">
       <fileset dir="../openkeystore/library/fonts"/>
     </copy>
+
+    <replaceregexp>
+        <regexp pattern="(&lt;.*href=&quot;)([\.\.\/]*)(stylesheet.*&gt;)"/>
+        <substitution expression="&lt;link rel='icon' href='\2../doc/saturnicon.png' sizes='192x192'&gt;&#10;\1\2\3"/>
+        <fileset dir=".">
+            <include name="**/*.html"/>
+        </fileset>
+    </replaceregexp>
 
     <antcall target="build"/>
 
