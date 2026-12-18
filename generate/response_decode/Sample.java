@@ -104,7 +104,7 @@ public class Sample {
 
                     A possible solution is using "serialNumber" as the
                     primary key in a database table like the following:
-            |-------------------------------------------------------------------------|
+            |--------------|------------------|---------------------------------------|
             |     Name     |       Type       |              Comment                  |
             |--------------|------------------|---------------------------------------|
             | serialNumber | int index unique | Used for selecting the other elements |
