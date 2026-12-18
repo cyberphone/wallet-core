@@ -112,7 +112,7 @@ public class Sample {
             | issued       | date             | First permitted usage                 |
             | expires      | date             | Last permitted usage                  |
             | revoked      | date null        | If defined, authorization is denied   |
-            | accountId    | varchar          | Like IBAN or PAN                      |
+            | accountId    | varchar          | Like an IBAN or PAN                   |
             | localAccount | int              | Local (actual) account                |
             | user         | int ->           | Pointer to user (owner) table         |
             |--------------|------------------|---------------------------------------|

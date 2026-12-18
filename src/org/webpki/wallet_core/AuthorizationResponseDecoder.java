@@ -159,7 +159,7 @@ public class AuthorizationResponseDecoder extends TableExecutor {
          * May be <code>null</code>.
          * @param authzAlg ${CredentialDatabase.AUTHZ_ALG_NAME}.
          * @param instance Current decoder instance.
-         * @return Public signature validation key. See: ${signed-authorization}.
+         * @return Signature validation public key. See: ${signed-authorization}.
          * @see CBORCryptoUtils#getThumbPrint(PublicKey)
          */
         public PublicKey lookup(PublicKey optionalAuthzPublicKey, 
