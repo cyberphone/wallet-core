@@ -20,7 +20,7 @@ public class Sample {
         }])""");
 
     public static void main(String[] args) {
-        // Cretated by the Merchant, received by the Wallet.
+        // Created by the Merchant, received by the Wallet.
         var authReq = new AuthorizationRequestDecoder(MERCHANT_REQUEST);
         System.out.println("Amount:\n" + authReq.getPaymentRequest().getAmount() +
                             "\nReceiptUrl:\n" + authReq.getOptionalReceiptUrl());
