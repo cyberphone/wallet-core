@@ -37,7 +37,7 @@ public class Sample {
         }"""));
 
     static final CBORObject MERCHANT_REQUEST = CBORDiagnosticNotation.convert("""
-        1010(["https://cyberphone.github.io/saturn/areq/v1", {
+        1010(["https://cyberphone.github.io/wallet-core/areq/v1", {
           1: {
             1: "Space Shop",
             2: "600.00",

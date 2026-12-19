@@ -134,7 +134,7 @@ public class TestWallet {
     @Test
     public void decodeAuthorizationRequestTest() {
         decodeRequest("""
-        1010(["https://cyberphone.github.io/saturn/areq/v1", {
+        1010(["https://cyberphone.github.io/wallet-core/areq/v1", {
             1: {
                 1: "Space Shop",
                 2: "600.00",
@@ -147,7 +147,7 @@ public class TestWallet {
             """, null);
 
        decodeRequest("""
-        1010(["https://cyberphone.github.io/saturn/areq/v1", {
+        1010(["https://cyberphone.github.io/wallet-core/areq/v1", {
             1: {
                 1: "Space Shop",
                 2: "600.00",
@@ -159,7 +159,7 @@ public class TestWallet {
             """, null);
 
        decodeRequest("""
-        1010(["https://cyberphone.github.io/saturn/areq/v1", {
+        1010(["https://cyberphone.github.io/wallet-core/areq/v1", {
             1: {
                 1: "Space Shop",
                 2: "600.00",
@@ -171,7 +171,7 @@ public class TestWallet {
             """, "Array size out of range: 0");
 
         decodeRequest("""
-        1010(["https://cyberphone.github.io/saturn/areq/v1", {
+        1010(["https://cyberphone.github.io/wallet-core/areq/v1", {
             1: {
                 1: "Space Shop ",      # Trailing space
                 2: "600.00",
@@ -184,7 +184,7 @@ public class TestWallet {
             """, "String \"Space Shop \" does not match");
 
         decodeRequest("""
-        1010(["https://cyberphone.github.io/saturn/areq/v1", {
+        1010(["https://cyberphone.github.io/wallet-core/areq/v1", {
             1: {
                 1: "Space Shop",
      #           2: "600.00",
@@ -210,7 +210,7 @@ public class TestWallet {
             """, ERROR_UNEXPECTED_REQUEST_ID);
 
         decodeRequest("""
-        1010(["https://cyberphone.github.io/saturn/areq/v1", {
+        1010(["https://cyberphone.github.io/wallet-core/areq/v1", {
             1: {
                 1: "Space Shop",
                 2: "600.00",
