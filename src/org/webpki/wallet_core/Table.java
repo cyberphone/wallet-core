@@ -32,7 +32,7 @@ class Table {
     String getTableString() {
         var s = new StringBuilder("<div class='webpkifloat'>" +
              "<table class='webpkitable' style='width:52em'>" +
-                "<tr><th>Name</th><th>Label</th><th>Value</th>" +
+                "<tr><th>Name</th><th>Label</th><th>Type</th>" +
                     "<th style='width:100%'>Description</th></tr>");
         for (CBORObject key : elements.keySet()) {
             TableElement te = elements.get(key);

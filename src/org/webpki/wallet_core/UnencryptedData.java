@@ -95,7 +95,7 @@ public class UnencryptedData extends MapCommon {
 
     @Override
     String getBeforeText() {
-        return "The " + getTitle() + " structure holds the elements of a " +
+        return "The " + getTitle() + " structure holds the elements of an " +
             "${href.authorization-response} that are provided in clear.";
     }
 

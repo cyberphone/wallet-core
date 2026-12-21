@@ -115,7 +115,7 @@ public class AuthorizationRequestDecoder extends TableExecutor{
             .add(AUTHZ_METHODS_LBL, AUTHZ_METHODS_NAME, Types.ARRAY,
                 "Since protocols tend to evolve over time, the wallet provides support " +
                 "for multiple versions through a non-empty list of accepted authorization " +
-                "methods.  An authorization method consits of algorithms and process steps, " +
+                "methods.  An authorization method consists of algorithms and process steps, " +
                 "using the ${href.authorization-request} and the " +
                 CreateDocument.putAttribute(CredentialDatabase.class,
                                             CredentialDatabase.AUTHZ_METHOD_NAME) +
