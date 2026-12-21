@@ -1,8 +1,11 @@
 package org.webpki.wallet_core;
 
 import static org.webpki.wallet_core.MessageCommon.*;
+import static org.webpki.wallet_core.WalletConstants.*;
+
 
 import org.webpki.cbor.CBORArray;
+import org.webpki.cbor.CBORInt;
 import org.webpki.cbor.CBORMap;
 import org.webpki.cbor.CBORObject;
 import org.webpki.cbor.CBORString;
@@ -23,26 +26,34 @@ public class AuthorizationRequestEncoder {
     public CBORObject encode() {
         return authorizationRequest;
     }
+
+    CBORMap cborMap = new CBORMap();
+
+    void arrayOfStrings(CBORInt label, String[] stringArray, int max) {
+       if (stringArray.length == 0 || stringArray.length > max) {
+            walletError(ERROR_ARRAY_SIZE_OUT_OF_RANGE, stringArray.length);
+        }
+        var array = new CBORArray();
+        for (String element : stringArray) {
+            array.add(new CBORString(checkString(element, ANY_STRING_PATTERN)));
+        }
+        cborMap.set(label, array);
+    }
     
     /**
      * Constructor.
      * @param paymentRequest See: ${AuthorizationRequestDecoder.PAYMENT_REQUEST_NAME}.
-     * @param supportedNetworks See: ${AuthorizationRequestDecoder.SUPPORTED_NETWORKS_NAME}.
+     * @param supportedNetworks See: ${AuthorizationRequestDecoder.PAYMENT_NETWORKS_NAME}.
+     * @param authzMethods See: ${AuthorizationRequestDecoder.AUTHZ_METHODS_NAME}.
      * @param optionalReceiptUrl See: ${AuthorizationRequestDecoder.RECEIPT_URL_NAME}.
      */
     public AuthorizationRequestEncoder(PaymentRequest paymentRequest,
                                        String[] supportedNetworks,
+                                       String[] authzMethods,
                                        String optionalReceiptUrl) {
-        var cborMap = new CBORMap();
         cborMap.set(PAYMENT_REQUEST_LBL, paymentRequest.mapObject);
-        if (supportedNetworks.length == 0 || supportedNetworks.length > MAX_SUPPORTED_NETWORKS) {
-            walletError(ERROR_ARRAY_SIZE_OUT_OF_RANGE, supportedNetworks.length);
-        }
-        var array = new CBORArray();
-        for (String network : supportedNetworks) {
-            array.add(new CBORString(checkString(network, ANY_STRING_PATTERN)));
-        }
-        cborMap.set(SUPPORTED_NETWORKS_LBL, array);
+        arrayOfStrings(PAYMENT_NETWORKS_LBL, supportedNetworks, MAX_SUPPORTED_NETWORKS);
+        arrayOfStrings(AUTHZ_METHODS_LBL, authzMethods, MAX_SUPPORTED_NETWORKS);
         if (optionalReceiptUrl != null) {
             cborMap.set(RECEIPT_URL_LBL, 
                         new CBORString(checkString(optionalReceiptUrl, URL_PATH_PATTERN)));

@@ -45,7 +45,8 @@ public class Sample {
             4: "20261203.00079"
           },
           2: ["https://cardnetwork.com", "https://banknet2.org"],
-          3: "https://spaceshop.com/receipts/20261203.00079.MNloPyPahXxr43flXzufdQ"
+          3: ["https://cyberphone.github.io/wallet-core/ares/v1"],
+          4: "https://spaceshop.com/receipts/20261203.00079.MNloPyPahXxr43flXzufdQ"
         }])""");
 
     public static void main(String[] args) {

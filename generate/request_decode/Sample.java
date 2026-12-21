@@ -9,14 +9,15 @@ public class Sample {
 
     static final CBORObject MERCHANT_REQUEST = CBORDiagnosticNotation.convert("""
         1010(["https://cyberphone.github.io/wallet-core/areq/v1", {
-        1: {
+          1: {
             1: "Space Shop",
             2: "600.00",
             3: "EUR",
             4: "20261203.00079"
-        },
-        2: ["https://cardnetwork.com", "https://banknet2.org"],
-        3: "https://spaceshop.com/receipts/20261203.00079.MNloPyPahXxr43flXzufdQ"
+          },
+          2: ["https://cardnetwork.com", "https://banknet2.org"],
+          3: ["https://cyberphone.github.io/wallet-core/ares/v1"],
+          4: "https://spaceshop.com/receipts/20261203.00079.MNloPyPahXxr43flXzufdQ"
         }])""");
 
     public static void main(String[] args) {

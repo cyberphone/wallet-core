@@ -1,6 +1,7 @@
 package org.webpki.wallet_core;
 
 import static org.webpki.wallet_core.MessageCommon.*;
+import static org.webpki.wallet_core.WalletConstants.*;
 
 import java.io.File;
 import java.io.IOException;
@@ -201,6 +202,7 @@ public class CreateDocument {
                                    PAYEE_REFERENCE_ID,
                                    null), 
                 new String[]{ALTERNATIVE_NETWORK, SELECTED_NETWORK},
+                new String[]{AUTHZ_RESPONSE_ID},
                 RECEIPT_URL);
         CBORObject authorizationRequest = authorizationRequestEncoder.encode();
 
@@ -487,6 +489,9 @@ public class CreateDocument {
 
         innerCount = 0;
         replace(new CredentialDatabase());
+        innerCount = 1;
+        replace(new CredentialSelection());
+        innerCount = 0;
 
         addTocEntry("Enrollment");
         addTocEntry("Authorization Processing");

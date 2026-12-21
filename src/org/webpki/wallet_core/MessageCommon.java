@@ -10,20 +10,13 @@ import org.webpki.cbor.CBORObject;
 
 class MessageCommon {
 
-    // COTX Identifiers
-    static final String AUTHZ_REQUEST_ID         = "https://cyberphone.github.io/wallet-core/areq/v1";
-    static final String AUTHZ_RESPONSE_ID        = "https://cyberphone.github.io/wallet-core/ares/v1";
-  
-    static final String NDP_GAS_ID               = "https://cyberphone.github.io/wallet-core/ndp/gas";
-
-    // /.well-known/ extension
-    static final String SATURM_CONFIGURATION     = "saturn-configuration";
-
     // Authorization Request
     static final CBORInt PAYMENT_REQUEST_LBL     = new CBORInt(1); 
-    static final CBORInt SUPPORTED_NETWORKS_LBL  = new CBORInt(2);
-    static final CBORInt RECEIPT_URL_LBL         = new CBORInt(3);
+    static final CBORInt PAYMENT_NETWORKS_LBL    = new CBORInt(2);
+    static final CBORInt AUTHZ_METHODS_LBL       = new CBORInt(3);
+    static final CBORInt RECEIPT_URL_LBL         = new CBORInt(4);
 
+    // Payment Request
     static final CBORInt COMMON_NAME_LBL         = new CBORInt(1); 
     static final CBORInt AMOUNT_LBL              = new CBORInt(2); 
     static final CBORInt CURRENCY_LBL            = new CBORInt(3);
@@ -36,7 +29,7 @@ class MessageCommon {
     static final CBORInt LANGUAGE_LBL            = new CBORInt(3);
     static final CBORInt PAYEE_HOST_LBL          = new CBORInt(4);
 
-    static final CBORInt NETWORK_ID_LBL          = new CBORInt(1); 
+    static final CBORInt PAYMENT_NETWORK_LBL          = new CBORInt(1); 
     static final CBORInt SERVICE_LOCATOR_LBL     = new CBORInt(2);
 
     // Signed Authorization

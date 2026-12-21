@@ -1,7 +1,9 @@
 package org.webpki.wallet_core;
 
 import static org.webpki.wallet_core.MessageCommon.*;
+import static org.webpki.wallet_core.WalletConstants.*;
 
+import org.webpki.cbor.CBORInt;
 import org.webpki.cbor.CBORMap;
 import org.webpki.cbor.CBORObject;
 import org.webpki.cbor.CBORTag;
@@ -25,13 +27,22 @@ public class AuthorizationRequestDecoder extends TableExecutor{
         return paymentRequest;
     }
 
-    private String[] supportedNetworks;
+    private String[] paymentNetworks;
     /**
      * Get supported payment networks.
-     * @return See: ${AuthorizationRequestDecoder.SUPPORTED_NETWORKS_NAME}
+     * @return See: ${AuthorizationRequestDecoder.PAYMENT_NETWORKS_NAME}
      */
-    public String[] getSupportedNetworks() {
-        return supportedNetworks;
+    public String[] getPaymentNetworks() {
+        return paymentNetworks;
+    }
+
+    private String[] authzMethods;
+    /**
+     * Get supported authorization methods.
+     * @return See: ${AuthorizationRequestDecoder.AUTHZ_METHODS_NAME}
+     */
+    public String[] getAuthzMethods() {
+        return authzMethods;
     }
 
     private String optionalReceiptUrl;
@@ -41,6 +52,17 @@ public class AuthorizationRequestDecoder extends TableExecutor{
      */
     public String getOptionalReceiptUrl() {
         return optionalReceiptUrl;
+    }
+
+    CBORMap cborMap;
+
+    String[] arrayOfStrings(CBORInt label, int minusMax) {
+        var cborArray = getArray(cborMap.get(label), minusMax);
+        String stringArray[] = new String[cborArray.size()];
+        for (int i = 0; i < cborArray.size(); i++) {
+            stringArray[i] = getAnyString(cborArray.get(i));
+        }
+        return stringArray;
     }
 
     AuthorizationRequestDecoder() {}
@@ -54,13 +76,10 @@ public class AuthorizationRequestDecoder extends TableExecutor{
         if (!cotx.id.equals(AUTHZ_REQUEST_ID)) {
             walletError(ERROR_UNEXPECTED_REQUEST_ID, cotx.id);
         }
-        CBORMap cborMap = cotx.getObject().getMap();
+        cborMap = cotx.getObject().getMap();
         paymentRequest = new PaymentRequest(cborMap.get(PAYMENT_REQUEST_LBL));
-        var array = getArray(cborMap.get(SUPPORTED_NETWORKS_LBL), -MAX_SUPPORTED_NETWORKS);
-        supportedNetworks = new String[array.size()];
-        for (int i = 0; i < array.size(); i++) {
-            supportedNetworks[i] = getAnyString(array.get(i));
-        }
+        paymentNetworks = arrayOfStrings(PAYMENT_NETWORKS_LBL, -MAX_SUPPORTED_NETWORKS);
+        authzMethods = arrayOfStrings(AUTHZ_METHODS_LBL, -MAX_SUPPORTED_NETWORKS);
         optionalReceiptUrl = cborMap.containsKey(RECEIPT_URL_LBL) ?
             checkString(cborMap.get(RECEIPT_URL_LBL).getString(), URL_PATH_PATTERN) : null;
         authorizationRequest.checkForUnread();
@@ -70,9 +89,10 @@ public class AuthorizationRequestDecoder extends TableExecutor{
     //                  Documentation Support                     //
     //============================================================//
 
-    static final String PAYMENT_REQUEST_NAME    = "paymentRequest";
-    static final String SUPPORTED_NETWORKS_NAME = "supportedNetworks";
-    static final String RECEIPT_URL_NAME        = "receiptUrl";
+    static final String PAYMENT_REQUEST_NAME  = "paymentRequest";
+    static final String PAYMENT_NETWORKS_NAME = "paymentNetworks";
+    static final String AUTHZ_METHODS_NAME    = "authzMethods";
+    static final String RECEIPT_URL_NAME      = "receiptUrl";
 
     @Override
     String getTableString() {
@@ -82,13 +102,24 @@ public class AuthorizationRequestDecoder extends TableExecutor{
                 "${href.payment-request} is the core " +
                 "<code class='entity'>Payee</code> request object.")
 
-            .add(SUPPORTED_NETWORKS_LBL, SUPPORTED_NETWORKS_NAME, Types.ARRAY,
+            .add(PAYMENT_NETWORKS_LBL, PAYMENT_NETWORKS_NAME, Types.ARRAY,
                 "Non-empty list of payment network/method identifiers " +
                 "that the <code class='entity'>Payee</code> supports. " +
                 "Network identifiers are expressed as CBOR strings (<code>tstr</code>)." +
                 "<div style='padding-top:0.5em'>" +
-                "See also <kbd>" + ProviderInfo.NETWORK_ID_NAME + "</kbd> in the " +
-                "${href.credential-database}.</div>")
+                "See also " +
+                CreateDocument.putAttribute(CredentialDatabase.class,
+                                            CredentialDatabase.PAYMENT_NETWORK_NAME) +
+                " in the ${href.credential-database}.</div>")
+
+            .add(AUTHZ_METHODS_LBL, AUTHZ_METHODS_NAME, Types.ARRAY,
+                "Since protocols tend to evolve over time, the wallet provides support " +
+                "for multiple versions through a non-empty list of accepted authorization " +
+                "methods.  An authorization method consits of algorithms and process steps, " +
+                "using the ${href.authorization-request} and the " +
+                CreateDocument.putAttribute(CredentialDatabase.class,
+                                            CredentialDatabase.AUTHZ_METHOD_NAME) +
+                " of the selected credential as input data.")
 
             .add(RECEIPT_URL_LBL, RECEIPT_URL_NAME, Types.TSTR,
                 "<i>Optional</i>: URL to a <code class='entity'>Payee</code> " +
@@ -108,7 +139,7 @@ public class AuthorizationRequestDecoder extends TableExecutor{
         return "An " + getTitle() + " consists of a CBOR <code>map</code> object, " +
             "embedded by a ${href.cotx} wrapper:" +
             "<div class='webpkifloat'><div style='padding:1em 2em'>" +
-            "<code>1010([&quot;" + MessageCommon.AUTHZ_REQUEST_ID + "&quot;,&nbsp;{<br></code>" +
+            "<code>1010([&quot;" + AUTHZ_REQUEST_ID + "&quot;,&nbsp;{<br></code>" +
             "<div style='padding:1em 0 1em 2em'><i>CBOR map...</i></div>" +
             "<code>}])</code>" +
             "</div></div>";

@@ -123,7 +123,8 @@ public class TestWallet {
             AuthorizationRequestDecoder authzReq = new AuthorizationRequestDecoder(cborObject);
             assertTrue("Dec/Enc", cborObject.equals(new AuthorizationRequestEncoder(
                 authzReq.getPaymentRequest(),
-                authzReq.getSupportedNetworks(),
+                authzReq.getPaymentNetworks(),
+                authzReq.getAuthzMethods(),
                 authzReq.getOptionalReceiptUrl()).encode()));
             assertTrue("Must not", failTextOrNull == null);
         } catch (Exception e) {

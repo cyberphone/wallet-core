@@ -123,7 +123,7 @@ public class PaymentRequest extends MapCommon {
                 "Currency expressed in the ${href.iso4217} <i>alphabetical</i> format." +
                 "<div style='padding-top:0.5em'>See also the " + 
                 CreateDocument.putAttribute(CredentialDatabase.class, 
-                                            CredentialDatabase.CURRENCIES) +
+                                            CredentialDatabase.CURRENCIES_NAME) +
                 " attribute in the ${href.credential-database}.</div>")
     
             .add(REFERENCE_ID_LBL, REFERENCE_ID_NAME, Types.TSTR,

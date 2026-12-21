@@ -11,7 +11,7 @@ import org.webpki.cbor.CBORString;
  */
 public class ProviderInfo extends MapCommon {
 
-    static final String NETWORK_ID_NAME      = "networkId";
+    static final String PAYMENT_NETWORK_NAME = "paymentNetwork";
     static final String SERVICE_LOCATOR_NAME = "serviceLocator";
 
     private String networkId;
@@ -43,7 +43,7 @@ public class ProviderInfo extends MapCommon {
      */
     public ProviderInfo(String networkId, String serviceLocator) {
         this(new CBORMap()
-                .set(NETWORK_ID_LBL, new CBORString(networkId))
+                .set(PAYMENT_NETWORK_LBL, new CBORString(networkId))
                 .set(SERVICE_LOCATOR_LBL, new CBORString(serviceLocator)));
     }
 
@@ -53,7 +53,7 @@ public class ProviderInfo extends MapCommon {
      */
     public ProviderInfo(CBORObject providerInfo) {
         super(providerInfo);
-        networkId = getMapString(NETWORK_ID_LBL, ANY_STRING_PATTERN);
+        networkId = getMapString(PAYMENT_NETWORK_LBL, ANY_STRING_PATTERN);
         serviceLocator = getMapString(SERVICE_LOCATOR_LBL, ANY_STRING_PATTERN);
     }
 
@@ -61,8 +61,8 @@ public class ProviderInfo extends MapCommon {
     String getTableString() {
         return new Table()
 
-            .add(NETWORK_ID_LBL, NETWORK_ID_NAME, Types.TSTR,
-                CreateDocument.copyCredentialDatabaseAttribute(NETWORK_ID_NAME))
+            .add(PAYMENT_NETWORK_LBL, PAYMENT_NETWORK_NAME, Types.TSTR,
+                CreateDocument.copyCredentialDatabaseAttribute(PAYMENT_NETWORK_NAME))
 
             .add(SERVICE_LOCATOR_LBL, SERVICE_LOCATOR_NAME, Types.TSTR,
                 CreateDocument.copyCredentialDatabaseAttribute(SERVICE_LOCATOR_NAME))

@@ -1,6 +1,7 @@
 package org.webpki.wallet_core;
 
 import static org.webpki.wallet_core.MessageCommon.*;
+import static org.webpki.wallet_core.WalletConstants.*;
 
 import java.security.PublicKey;
 
@@ -373,14 +374,17 @@ public class AuthorizationResponseDecoder extends TableExecutor {
         return "An " + getTitle() + " consists of a single ${href.cef} object, where the " +
             "outermost element is a ${href.cotx} wrapper as follows:" +
             "<div class='webpkifloat'><div style='padding:1em 2em'>" +
-            "<code>1010([&quot;" + MessageCommon.AUTHZ_RESPONSE_ID + "&quot;,&nbsp;{<br></code>" +
+            "<code>1010([&quot;" + AUTHZ_RESPONSE_ID + "&quot;,&nbsp;{<br></code>" +
             "<div style='padding:1em 0 1em 2em'><i>CEF container...</i></div>" +
             "<code>}])</code>" +
             "</div></div>" +
-            "Note that the COTX wrapper is included in the encryption process by " +
-            "constituting a part of the Additional Authentication Data (AAD)." +
+            "The identity string of the COTX wrapper is a copy of the " +
+            CreateDocument.putAttribute(CredentialDatabase.class,
+                                        CredentialDatabase.AUTHZ_METHOD_NAME) +
+            " of the selected credential." +
             "<div style='padding-top:0.5em'>" +
-            "The CEF container <code>map</code> labels are as follows:</div>";
+            "The CEF container <code>map</code> labels for the universal authorization " +
+            "method covered by this specification, are as follows:</div>";
     }
 
     @Override

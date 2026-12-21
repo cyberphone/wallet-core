@@ -1,5 +1,7 @@
 package org.webpki.wallet_core;
 
+import static org.webpki.wallet_core.WalletConstants.*;
+
 class GasStationPaymentsProfile {
 
     String getHtml() {
@@ -11,7 +13,7 @@ class GasStationPaymentsProfile {
 "be made available after the second phase has been executed. " +
 "<p>" +
 "For gas station payments, <kbd>ndpObjectId</kbd> <b>must</b> be set to: <code>&quot;" +
-MessageCommon.NDP_GAS_ID +
+NDP_GAS_ID +
 "&quot;</code>, " +
 "while the <i>Additional&nbsp;Parameters</i> consist of single CBOR " +
 "integer (<code>int</code>) holding the time " +
@@ -21,7 +23,7 @@ MessageCommon.NDP_GAS_ID +
 "</p>" +
 "The CBOR object " +
 "<div class='webpkifloat'><div style='padding:1em 2em'>" +
-"<code>1010([&quot;" + MessageCommon.NDP_GAS_ID  + "&quot;, 120])</code></div></div>" +
+"<code>1010([&quot;" + NDP_GAS_ID  + "&quot;, 120])</code></div></div>" +
 "thus represents an argument to a ${href.payment-request}, " +
 "for a gas station payment with a validity of 120 minutes." +
 "<p>" +

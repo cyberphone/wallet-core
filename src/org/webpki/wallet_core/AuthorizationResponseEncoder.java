@@ -10,6 +10,7 @@ import java.time.OffsetDateTime;
 import java.util.EnumSet;
 
 import static org.webpki.wallet_core.MessageCommon.*;
+import static org.webpki.wallet_core.WalletConstants.*;
 
 import org.webpki.cbor.CBORAsymKeyEncrypter;
 import org.webpki.cbor.CBORAsymKeySigner;

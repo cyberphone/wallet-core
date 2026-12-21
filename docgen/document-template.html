@@ -76,6 +76,10 @@ Saturn relies on a CBOR profile known as ${href.core},
 which (among many things), defines <i>deterministic encoding</i> of CBOR.
 </p>
 Throughout this document, CBOR data types are expressed in CDDL [${href.rfc8610}].
+<div class='webpkicomment' style='margin: 1.5em 0 0.5em 0'>
+Although this specification describes a single (<i>universal</i>), authorization method, it is
+actually an <i>extensible framework</i>, including the contents of associated credentials.
+</div>
 ${sequence-diagram}
 The sequence diagram below outlines the Saturn protocol: 
 <div class='webpkifloat'><img src='sequence-diagram.png' class='webpkibox' style='width:50em' title='Sequence Diagram'></div>
@@ -101,8 +105,8 @@ ${wallet-request-ui}
 After receival of the ${href.authorization-request},
 the <code class='entity'>Wallet</code> should display a UI like the following:
 <div class='webpkifloat'><img src='wallet-ui.svg' style='padding:0;width:28em' class='webpkibox'  title='Wallet UI'></div>
-If there are multiple ${href.credential-database} entries
-matching the ${href.authorization-request},
+Only <i>selectable</i> credentials should be displayed. See ${href.credential-selection}.
+If there are multiple credentials matching the ${href.authorization-request},
 the <code class='entity'>Payer</code> needs
 to select (step #3 in the ${href.sequence-diagram}) a suitable
 credential, unless the default (or last used) credential already meets
@@ -110,8 +114,8 @@ the preferences of the <code class='entity'>Payer</code>.
 <p>
 In the <i>non-normative</i> sample UI, credential selection is performed by swiping card images.
 </p><p>
-If there are no matching payment credentials, the <code class='entity'>Wallet</code>
-<b>must</b> provide the <code class='entity'>Payer</code> with
+If there are no matching credentials, the <code class='entity'>Wallet</code>
+must provide the <code class='entity'>Payer</code> with
 a suitable error message and a cancel button. 
 </p>
 If the requested currency differs from the default (as defined by the
@@ -148,10 +152,10 @@ on the ${href.unencrypted-data} object including:
   <li>Verify that the ${href.provider-info} object contains:
     <ul style='padding-top:0;margin-top:0.5em'>
   <li style='padding-top:0'>a
-    ${ProviderInfo.NETWORK_ID_NAME} matching an element of the 
-    ${AuthorizationRequestDecoder.SUPPORTED_NETWORKS_NAME} list of the ${href.authorization-request}.</li>
+    ${ProviderInfo.PAYMENT_NETWORK_NAME} matching an element of the 
+    ${AuthorizationRequestDecoder.PAYMENT_NETWORKS_NAME} list of the ${href.authorization-request}.</li>
     <li>a ${ProviderInfo.SERVICE_LOCATOR_NAME}
-      matching the ${ProviderInfo.NETWORK_ID_NAME}.</li></ul></li>
+      matching the ${ProviderInfo.PAYMENT_NETWORK_NAME}.</li></ul></li>
   <li>Verify that ${UnencryptedData.PAYEE_HOST_NAME} matches that of the
     <code class='entity'>Payee</code>.</li>
 </ul>
@@ -194,6 +198,7 @@ ${response-encryption}
 ${signed-authorization}
 ${signature-container}
 ${credential-database}
+${credential-selection}
 ${enrollment}
 TBD.
 ${authorization-processing}
@@ -308,8 +313,8 @@ ${encryption-key.jwk}
 <div style='margin-top:0.8em'>Encryption key in COSE format:</div>
 ${encryption-key.txt}
 ${version}
-  API version: 0.65<br>
-  Document version: 2026-12-16<br>
+  API version: 0.66<br>
+  Document version: 2026-12-21<br>
   Author: Anders Rundgren (<code>anders.rundgren.net@gmail.com</code>)
 </body>
 </html>
