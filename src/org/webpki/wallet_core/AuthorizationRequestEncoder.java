@@ -34,7 +34,7 @@ public class AuthorizationRequestEncoder {
             walletError(ERROR_ARRAY_SIZE_OUT_OF_RANGE, stringArray.length);
         }
         var array = new CBORArray();
-        for (String element : stringArray) {
+        for (String element : checkForDuplicates(stringArray)) {
             array.add(new CBORString(checkString(element, ANY_STRING_PATTERN)));
         }
         cborMap.set(label, array);

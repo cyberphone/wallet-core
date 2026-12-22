@@ -135,92 +135,86 @@ public class TestWallet {
     @Test
     public void decodeAuthorizationRequestTest() {
         decodeRequest("""
-        1010(["https://cyberphone.github.io/wallet-core/areq/v1", {
-            1: {
+            1010(["https://cyberphone.github.io/wallet-core/areq/v1", {
+              1: {
                 1: "Space Shop",
                 2: "600.00",
                 3: "EUR",
-                4: "20261128.00079"
-            },
-            2: ["https://cardnetwork.com", "https://banknet2.org"],
-            3: "https://spaceshop.com/receipts/20261128.00079.MNloPyPahXxr43flXzufdQ"
+                4: "20261203.00079"
+              },
+              2: ["https://cardnetwork.com", "https://banknet2.org"],
+              3: ["https://cyberphone.github.io/wallet-core/ares/v1"],
+              4: "https://spaceshop.com/receipts/20261203.00079.MNloPyPahXxr43flXzufdQ"
             }])
             """, null);
 
        decodeRequest("""
-        1010(["https://cyberphone.github.io/wallet-core/areq/v1", {
-            1: {
+            1010(["https://cyberphone.github.io/wallet-core/areq/v1", {
+              1: {
                 1: "Space Shop",
                 2: "600.00",
                 3: "EUR",
-                4: "20261128.00079"
-            },
-            2: ["https://cardnetwork.com", "https://banknet2.org"]
-            }])
-            """, null);
-
-       decodeRequest("""
-        1010(["https://cyberphone.github.io/wallet-core/areq/v1", {
-            1: {
-                1: "Space Shop",
-                2: "600.00",
-                3: "EUR",
-                4: "20261128.00079"
-            },
-            2: []                      # No payment methods
+                4: "20261203.00079"
+              },
+              2: [],                      # No payment methods
+              3: ["https://cyberphone.github.io/wallet-core/ares/v1"],
+              4: "https://spaceshop.com/receipts/20261203.00079.MNloPyPahXxr43flXzufdQ"
             }])
             """, "Array size out of range: 0");
 
         decodeRequest("""
-        1010(["https://cyberphone.github.io/wallet-core/areq/v1", {
-            1: {
+            1010(["https://cyberphone.github.io/wallet-core/areq/v1", {
+              1: {
                 1: "Space Shop ",      # Trailing space
                 2: "600.00",
                 3: "EUR",
-                4: "20261128.00079"
-            },
-            2: ["https://cardnetwork.com", "https://banknet2.org"],
-            3: "https://spaceshop.com/receipts/20261128.00079.MNloPyPahXxr43flXzufdQ"
+                4: "20261203.00079"
+              },
+              2: ["https://cardnetwork.com", "https://banknet2.org"],
+              4: "https://spaceshop.com/receipts/20261203.00079.MNloPyPahXxr43flXzufdQ"
             }])
             """, "String \"Space Shop \" does not match");
 
         decodeRequest("""
-        1010(["https://cyberphone.github.io/wallet-core/areq/v1", {
-            1: {
+            1010(["https://cyberphone.github.io/wallet-core/areq/v1", {
+              1: {
                 1: "Space Shop",
-     #           2: "600.00",
+#                2: "600.00",
                 3: "EUR",
-                4: "20261128.00079"
-            },
-            2: ["https://cardnetwork.com", "https://banknet2.org"],
-            3: "https://spaceshop.com/receipts/20261128.00079.MNloPyPahXxr43flXzufdQ"
+                4: "20261203.00079"
+              },
+              2: ["https://cardnetwork.com", "https://banknet2.org"],
+              3: ["https://cyberphone.github.io/wallet-core/ares/v1"],
+              4: "https://spaceshop.com/receipts/20261203.00079.MNloPyPahXxr43flXzufdQ"
             }])
             """, "Missing key: 2");
 
         decodeRequest("""
-        1010(["https://cyberpho", {
-            1: {
+            1010(["https://cyberpho", {
+              1: {
                 1: "Space Shop",
                 2: "600.00",
                 3: "EUR",
-                4: "20261128.00079"
-            },
-            2: ["https://cardnetwork.com", "https://banknet2.org"],
-            3: "https://spaceshop.com/receipts/20261128.00079.MNloPyPahXxr43flXzufdQ"
+                4: "20261203.00079"
+              },
+              2: ["https://cardnetwork.com", "https://banknet2.org"],
+              3: ["https://cyberphone.github.io/wallet-core/ares/v1"],
+              4: "https://spaceshop.com/receipts/20261203.00079.MNloPyPahXxr43flXzufdQ"
             }])
-            """, ERROR_UNEXPECTED_REQUEST_ID);
+            """, ERROR_UNKNOWN_REQUEST_TYPE);
 
         decodeRequest("""
-        1010(["https://cyberphone.github.io/wallet-core/areq/v1", {
-            1: {
+            1010(["https://cyberphone.github.io/wallet-core/areq/v1", {
+              1: {
                 1: "Space Shop",
                 2: "600.00",
                 3: "EUR",
-                4: "20261128.00079",
+                4: "20261203.00079",
                 5: "here there should be an NDP"
-            },
-            2: ["https://cardnetwork.com", "https://banknet2.org"],
-            3: "https://spaceshop.com/receipts/20261128.00079.MNloPyPahXxr43flXzufdQ"
+              },
+              2: ["https://cardnetwork.com", "https://banknet2.org"],
+              3: ["https://cyberphone.github.io/wallet-core/ares/v1"],
+              4: "https://spaceshop.com/receipts/20261203.00079.MNloPyPahXxr43flXzufdQ"
             }])
             """, "Is type: CBORString, requested: CBORTag");
     }

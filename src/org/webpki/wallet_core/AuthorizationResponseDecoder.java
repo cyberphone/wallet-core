@@ -269,7 +269,7 @@ public class AuthorizationResponseDecoder extends TableExecutor {
             public void foundData(CBORObject object) {
                 String id = object.getTag().getCOTX().id;
                 if (!id.equals(AUTHZ_RESPONSE_ID)) {
-                    walletError(ERROR_UNEXPECTED_REQUEST_ID, id);
+                    walletError(ERROR_UNKNOWN_AUTHZ_METHOD, id);
                 }
             }
     

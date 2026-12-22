@@ -62,7 +62,7 @@ public class AuthorizationRequestDecoder extends TableExecutor{
         for (int i = 0; i < cborArray.size(); i++) {
             stringArray[i] = getAnyString(cborArray.get(i));
         }
-        return stringArray;
+        return checkForDuplicates(stringArray);
     }
 
     AuthorizationRequestDecoder() {}
@@ -74,7 +74,7 @@ public class AuthorizationRequestDecoder extends TableExecutor{
     public AuthorizationRequestDecoder(CBORObject authorizationRequest) {
         CBORTag.COTX cotx = authorizationRequest.getTag().getCOTX();
         if (!cotx.id.equals(AUTHZ_REQUEST_ID)) {
-            walletError(ERROR_UNEXPECTED_REQUEST_ID, cotx.id);
+            walletError(ERROR_UNKNOWN_REQUEST_TYPE, cotx.id);
         }
         cborMap = cotx.getObject().getMap();
         paymentRequest = new PaymentRequest(cborMap.get(PAYMENT_REQUEST_LBL));
@@ -103,7 +103,7 @@ public class AuthorizationRequestDecoder extends TableExecutor{
                 "<code class='entity'>Payee</code> request object.")
 
             .add(PAYMENT_NETWORKS_LBL, PAYMENT_NETWORKS_NAME, Types.ARRAY,
-                "Non-empty list of payment network/method identifiers " +
+                "<i>Non-empty</i> list of <i>unique</i> payment network/method identifiers " +
                 "that the <code class='entity'>Payee</code> supports. " +
                 "Network identifiers are expressed as CBOR strings (<code>tstr</code>)." +
                 "<div style='padding-top:0.5em'>" +
@@ -114,12 +114,10 @@ public class AuthorizationRequestDecoder extends TableExecutor{
 
             .add(AUTHZ_METHODS_LBL, AUTHZ_METHODS_NAME, Types.ARRAY,
                 "Since protocols tend to evolve over time, the wallet provides support " +
-                "for multiple versions through a non-empty list of accepted authorization " +
-                "methods.  An authorization method consists of algorithms and process steps, " +
-                "using the ${href.authorization-request} and the " +
-                CreateDocument.putAttribute(CredentialDatabase.class,
-                                            CredentialDatabase.AUTHZ_METHOD_NAME) +
-                " of the selected credential as input data.")
+                "for multiple versions through a <i>non-empty</i> list of accepted <i>unique</i> " +
+                "authorization methods.  An authorization method consists of algorithms and " +
+                "process steps, using the ${href.authorization-request} and the " +
+                "${href.credential-database} entry of the selected credential as input data.")
 
             .add(RECEIPT_URL_LBL, RECEIPT_URL_NAME, Types.TSTR,
                 "<i>Optional</i>: URL to a <code class='entity'>Payee</code> " +

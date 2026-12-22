@@ -96,8 +96,22 @@ class MessageCommon {
         return array.toArray();
     }
 
-    static final String ERROR_UNEXPECTED_REQUEST_ID = 
-        "Unexpected request id \"%s\"";
+    static String[] checkForDuplicates(String stringArray[]) {
+        for (int i = 0; i < stringArray.length; i++) {
+            for (int q = i + 1; q < stringArray.length; q++) {
+                if (stringArray[i].equals(stringArray[q])) {
+                    walletError("Duplicate: \"%s\"", stringArray[i]);
+                }
+            }
+        }
+        return stringArray;
+    }
+
+    static final String ERROR_UNKNOWN_REQUEST_TYPE = 
+        "Unknown request type \"%s\"";
+
+    static final String ERROR_UNKNOWN_AUTHZ_METHOD = 
+        "Unknown authorization method \"%s\"";
 
     static final String ERROR_ARRAY_SIZE_OUT_OF_RANGE = 
         "Array size out of range: %d";
