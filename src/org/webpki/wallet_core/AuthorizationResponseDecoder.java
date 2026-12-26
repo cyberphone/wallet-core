@@ -77,13 +77,13 @@ public class AuthorizationResponseDecoder extends TableExecutor {
         return location;
     }
 
-    private WalletData walletData;
+    private DeviceData deviceData;
     /**
-     * Get wallet data.
-     * @return See: ${SignedAuthorization.WALLET_DATA_NAME}
+     * Get device data.
+     * @return See: ${SignedAuthorization.DEVICE_DATA_NAME}
      */
-    public WalletData getWalletData() {
-        return walletData;
+    public DeviceData getDeviceData() {
+        return deviceData;
     }
 
     private PlatformData platformData;
@@ -93,6 +93,15 @@ public class AuthorizationResponseDecoder extends TableExecutor {
      */
     public PlatformData getPlatformData() {
         return platformData;
+    }
+
+    private WalletData walletData;
+    /**
+     * Get wallet data.
+     * @return See: ${SignedAuthorization.WALLET_DATA_NAME}
+     */
+    public WalletData getWalletData() {
+        return walletData;
     }
 
     private ResponseEncryption responseEncryption;
@@ -289,8 +298,9 @@ public class AuthorizationResponseDecoder extends TableExecutor {
         // Retrieve all data.  Note that UnencryptedData is already decoded.
         accountId = signedAuthorization.get(ACCOUNT_ID_LBL).getString();
         serialNumber = signedAuthorization.get(SERIAL_NUMBER_LBL).getString();
-        walletData = new WalletData(signedAuthorization.get(WALLET_DATA_LBL));
+        deviceData = new DeviceData(signedAuthorization.get(DEVICE_DATA_LBL));
         platformData = new PlatformData(signedAuthorization.get(PLATFORM_DATA_LBL));
+        walletData = new WalletData(signedAuthorization.get(WALLET_DATA_LBL));
         responseEncryption = new ResponseEncryption(signedAuthorization.get(INSTANCE_KEY_LBL));
         location = signedAuthorization.containsKey(LOCATION_LBL) ?
             new Location(signedAuthorization.get(LOCATION_LBL)) : null;

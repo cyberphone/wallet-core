@@ -46,6 +46,8 @@ public class TestWallet {
     static CBORObject keyIdP256;
     static CBORObject keyId;
 
+    static CBORObject encodedAuthorization;
+
     static KeyPair readJwk(String keyType) throws Exception {
         JSONObjectReader jwkPlus = JSONParser.parse(
                 IO.readFile(baseKey + keyType + "privatekey.jwk"));
@@ -344,6 +346,8 @@ public class TestWallet {
                     new ProviderInfo(CreateDocument.SELECTED_NETWORK, CreateDocument.PROVIDER),
                     CreateDocument.LANGUAGE,
                     CreateDocument.PAYEE_HOST))
+                .setDeviceData(new DeviceData(CreateDocument.DEVICE_NAME,
+                                              CreateDocument.DEVICE_VERSION))
                 .setPlatformData(new PlatformData(CreateDocument.PLATFORM_NAME,
                                                   CreateDocument.PLATFORM_VERSION))
                 .setEncryptionParameters(p256.getPublic(), 
@@ -371,7 +375,7 @@ public class TestWallet {
             }
 
         
-        CBORObject encoded = authorizationResponseEncoder.encode();
+        encodedAuthorization = authorizationResponseEncoder.encode();
 
         AuthorizationResponseDecoder authorizationResponseDecoder =
             new AuthorizationResponseDecoder().setDecryptionKeyLocator(
@@ -421,7 +425,7 @@ public class TestWallet {
 
         });
 
-        CBORMap signedData = authorizationResponseDecoder.decode(encoded);
+        CBORMap signedData = authorizationResponseDecoder.decode(encodedAuthorization);
 
         assertTrue("roundtrip", 
                    authorizationResponseDecoder.getCustomObject().equals(
@@ -441,7 +445,7 @@ public class TestWallet {
             CreateDocument.LATITUDE, CreateDocument.LONGITUDE,
             responseEncryption,
             true   
-        ).getSignedAuthorization().toString());
+        ).getSignedAuthorization().toString() + "\n\n" + encodedAuthorization.toString());
 
         oneResponeEncode(
             null,

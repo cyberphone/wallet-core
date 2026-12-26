@@ -16,6 +16,7 @@ class SignedAuthorization extends TableExecutor {
     static final String ACCOUNT_ID_NAME          = "accountId";
     static final String SERIAL_NUMBER_NAME       = "serialNumber";
     static final String TIME_STAMP_NAME          = "timeStamp";
+    static final String DEVICE_DATA_NAME         = "Data";
     static final String PLATFORM_DATA_NAME       = "platformData";
     static final String WALLET_DATA_NAME         = "walletData";
     static final String LOCATION_NAME            = "location";
@@ -62,15 +63,20 @@ class SignedAuthorization extends TableExecutor {
                 "<i>Tentative</i> higher limit: " +
                 "<kbd>" + TIME_STAMP_NAME + "</kbd><code> &lt; currentTime + 60s</code></div>")
 
+            .add(DEVICE_DATA_LBL, DEVICE_DATA_NAME, Types.ARRAY,
+                "Array holding the name and version of the hardware device " +
+                "in <code>[0]</code> and <code>[1]</code> respectively, expressed as " +
+                "CBOR strings (<code>tstr</code>).")
+
             .add(PLATFORM_DATA_LBL, PLATFORM_DATA_NAME, Types.ARRAY,
                 "Array holding the name and version of the operating system in " +
                 "<code>[0]</code> and <code>[1]</code> respectively, expressed as " +
-                "CBOR strings (tstr).")
+                "CBOR strings (<code>tstr</code>).")
 
             .add(WALLET_DATA_LBL, WALLET_DATA_NAME, Types.ARRAY,
                 "Array holding the name and version of the <code class='entity'>Wallet</code> " +
                 "software in <code>[0]</code> and <code>[1]</code> respectively, expressed as " +
-                "CBOR strings (tstr).")
+                "CBOR strings (<code>tstr</code>).")
 
             .add(LOCATION_LBL, LOCATION_NAME, Types.ARRAY,
                 "<i>Optional</i>: Array holding the current latitude <code>[0]</code> " +

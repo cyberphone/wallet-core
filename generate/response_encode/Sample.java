@@ -12,6 +12,7 @@ import org.webpki.cbor.CBORDiagnosticNotation;
 
 import org.webpki.wallet_core.AuthorizationRequestDecoder;
 import org.webpki.wallet_core.AuthorizationResponseEncoder;
+import org.webpki.wallet_core.DeviceData;
 import org.webpki.wallet_core.PlatformData;
 import org.webpki.wallet_core.ProviderInfo;
 import org.webpki.wallet_core.UnencryptedData;
@@ -73,6 +74,7 @@ public class Sample {
                                 "spaceshop.com"))
             .setAccountId("FR7630002111110020050014382")
             .setSerialNumber("010049255")
+            .setDeviceData(new DeviceData("Google Pixel", "10"))
             .setPlatformData(new PlatformData("Android", "17"))
             .setWalletData(new WalletData("Saturn", "1.0.0"))
             .setSignatureParameters(AUTHZ_KEYS.getPrivate(),

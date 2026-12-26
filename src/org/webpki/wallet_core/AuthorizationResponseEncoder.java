@@ -38,6 +38,7 @@ public class AuthorizationResponseEncoder {
         setUnencryptedData(true),
         setAccountId(true),
         setSerialNumber(true),
+        setDeviceData(true),
         setPlatformData(true),
         setWalletData(true),
         setSignatureParameters(true),
@@ -99,6 +100,8 @@ public class AuthorizationResponseEncoder {
     private CBORObject optionalEncKeyId;
 
     private OffsetDateTime timeStamp;
+
+    private DeviceData deviceData;
 
     private PlatformData platformData;
 
@@ -212,6 +215,19 @@ public class AuthorizationResponseEncoder {
     }
 
     /**
+     * Set device data.
+     * 
+     * This <i>mandatory</i> method must be called <i>before</i> calling {@link #encode()}.
+     * @param deviceData See: ${SignedAuthorization.DEVICE_DATA_NAME}.
+     * @return <code>this</code>
+     */
+    public AuthorizationResponseEncoder setDeviceData(DeviceData deviceData) {
+        set(PARAMETERS.setDeviceData);
+        this.deviceData = deviceData;
+        return this;
+    }
+
+    /**
      * Set platform data.
      * 
      * This <i>mandatory</i> method must be called <i>before</i> calling {@link #encode()}.
@@ -315,6 +331,7 @@ public class AuthorizationResponseEncoder {
                 .set(TIME_STAMP_LBL, 
                     CBORUtil.createDateTime(timeStamp == null ?
                                          OffsetDateTime.now() : timeStamp, false, false))
+                .set(DEVICE_DATA_LBL, deviceData.arrayObject)
                 .set(PLATFORM_DATA_LBL, platformData.arrayObject)
                 .set(WALLET_DATA_LBL, walletData.arrayObject)
                 .set(RESPONSE_ENCRYPTION_LBL, responseEncryption.mapObject)

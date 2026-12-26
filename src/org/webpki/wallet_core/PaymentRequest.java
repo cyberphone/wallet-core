@@ -94,7 +94,7 @@ public class PaymentRequest extends MapCommon {
 
     PaymentRequest(CBORObject paymentRequest) {
         super(paymentRequest);
-        commonName = getMapString(COMMON_NAME_LBL, COMMON_NAME_PATTERN);
+        commonName = getMapString(COMMON_NAME_LBL, ANY_STRING_PATTERN);
         amount = getMapString(AMOUNT_LBL, AMOUNT_PATTERN);
         currency = getMapString(CURRENCY_LBL, CURRENCY_PATTERN);
         referenceId = getMapString(REFERENCE_ID_LBL, REFERENCE_ID_PATTERN);

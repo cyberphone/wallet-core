@@ -38,18 +38,18 @@ class MessageCommon {
     static final CBORInt ACCOUNT_ID_LBL          = new CBORInt(3);
     static final CBORInt SERIAL_NUMBER_LBL       = new CBORInt(4);
     static final CBORInt TIME_STAMP_LBL          = new CBORInt(5);
-    static final CBORInt PLATFORM_DATA_LBL       = new CBORInt(6);   
-    static final CBORInt WALLET_DATA_LBL         = new CBORInt(7);
-    static final CBORInt LOCATION_LBL            = new CBORInt(8);
+    static final CBORInt DEVICE_DATA_LBL         = new CBORInt(6);
+    static final CBORInt PLATFORM_DATA_LBL       = new CBORInt(7);
+    static final CBORInt WALLET_DATA_LBL         = new CBORInt(8);
+    static final CBORInt LOCATION_LBL            = new CBORInt(9);
 
     // Response Encryption
     static final CBORInt ALGORITHM_LBL           = new CBORInt(1);
     static final CBORInt INSTANCE_KEY_LBL        = new CBORInt(2);
 
     static final Pattern URL_PATH_PATTERN        = Pattern.compile("^https:\\/\\/\\S+\\/\\S+$");
-    static final Pattern ANY_STRING_PATTERN      = Pattern.compile("^\\S+$");
     static final Pattern LANGUAGE_PATTERN        = Pattern.compile("^[a-z]{2,3}$");
-    static final Pattern COMMON_NAME_PATTERN     = Pattern.compile("^\\S+(\\s?\\S)*$");
+    static final Pattern ANY_STRING_PATTERN      = Pattern.compile("^\\S+(\\s?\\S)*$");
     static final Pattern AMOUNT_PATTERN          = Pattern.compile("^(0|[1-9]\\d{0,17})\\.\\d{2}$");
     static final Pattern CURRENCY_PATTERN        = Pattern.compile("^[A-Z]{3}$");
     static final Pattern REFERENCE_ID_PATTERN    = Pattern.compile("^\\S{6,}$");

@@ -79,16 +79,32 @@ public class CredentialDatabase extends TableExecutor {
                 "<div style='padding-top:0.5em'>See also ${href.provider-info}.</div>")
 
             .add(SERVICE_LOCATOR_LBL, SERVICE_LOCATOR_NAME, Types.TSTR,
-                "Payment service URL or host name. " +
-                "This attribute enables the <code class='entity'>Payee</code> " +
+                "The <kbd>" + ProviderInfo.SERVICE_LOCATOR_NAME + 
+                "</kbd> attribute enables the <code class='entity'>Payee</code> " +
                 "to find the end-point of the specific payment service (like a bank), " +
                 "associated with the payment credential." +
                 "<div style='padding-top:0.5em'>" +
-                "How to interpret this attribute is dictated by the <kbd>" +
-                ProviderInfo.PAYMENT_NETWORK_NAME + "</kbd> identifier. If <kbd>" + 
-                ProviderInfo.SERVICE_LOCATOR_NAME + "</kbd> is expressed as a host-name only, " +
-                "a <code style='white-space:nowrap'>&quot;/.well-known/&quot;</code> " +
-                "[${href.rfc8615}] URL extension would preferably be used.</div>")
+                "The <kbd>" + ProviderInfo.SERVICE_LOCATOR_NAME + 
+                "</kbd> method to use is dictated by the <kbd>" +
+                ProviderInfo.PAYMENT_NETWORK_NAME + "</kbd> identifier. Currently the following " +
+                "locator methods are envisioned:<ul>" +
+                "<li><i>Card Network</i>: <code>PAN</code> containing a <code>BIN</code> while the " +
+                "account number is always zero like <code>XXXXXX000000000C</code></li>" +
+                "<li><i>Direct URL</i>: <code>https://pay.mybank.com/authz</code><br>" +
+                "Not recommended for large-scale deployments.</li>" + 
+                "<li><i>Host Name</i>: <code>mybank.com</code><br>This method builds on the " +
+                "<code style='white-space:nowrap'>&quot;/.well-known/&quot;</code> " +
+                "[${href.rfc8615}] URL extension.  Tentative path-name: " +
+                "<code style='white-space:nowrap'>&quot;saturn-wallet&quot;</code>. Note that this method may cause " +
+                "a redirect (<code style='white-space:nowrap'>HTTP 302</code>) as well.</li>" +
+                "<li><i>Lookup Service</i>: This method builds on the " +
+                "<code style='white-space:nowrap'>&quot;/.well-known/&quot;</code> " +
+                "[${href.rfc8615}] URL extension.  Unlike the <i>Host&nbsp;Name</i> solution, " +
+                "this method returns an entry in a service database (T.B.D.). " +
+                "Tentative path-name: " +
+                "<code style='white-space:nowrap'>&quot;saturn-lookup&quot;</code>. " +
+                "Note that this method may cause " +
+                "a redirect (<code style='white-space:nowrap'>HTTP 302</code>) as well.</li></ul>")
 
             .add(CURRENCIES_LBL, CURRENCIES_NAME, Types.ARRAY,
                 "Non-empty list of supported currencies expressed in the ${href.iso4217} " +

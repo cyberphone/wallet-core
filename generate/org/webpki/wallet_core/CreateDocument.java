@@ -57,6 +57,9 @@ public class CreateDocument {
 
     static final String LANGUAGE = "en";
 
+    static final String DEVICE_NAME = "Google Pixel";
+    static final String DEVICE_VERSION = "10";
+
     static final String PLATFORM_NAME = "Android";
     static final String PLATFORM_VERSION = "17";
 
@@ -219,6 +222,7 @@ public class CreateDocument {
                     new UnencryptedData(receivedPayeeRequest.getPaymentRequest(),
                                         new ProviderInfo(SELECTED_NETWORK, PROVIDER),
                                         LANGUAGE, PAYEE_HOST))
+                .setDeviceData(new DeviceData(DEVICE_NAME, DEVICE_VERSION))
                 .setPlatformData(new PlatformData(PLATFORM_NAME, PLATFORM_VERSION))
                 .setWalletData(new WalletData(WALLET_NAME, WALLET_VERSION))
                 .setAccountId(PAYER_ACCOUNT)
