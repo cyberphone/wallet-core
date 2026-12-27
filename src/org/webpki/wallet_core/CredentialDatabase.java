@@ -58,6 +58,9 @@ public class CredentialDatabase extends TableExecutor {
     public static final String ENC_KEY_ID_NAME       = "encKeyId";
     public static final CBORInt ENC_KEY_ID_LBL       = new CBORInt(17);
 
+    public static final String ENC_RENEW_URL_NAME    = "encRenewUrl";
+    public static final CBORInt ENC_RENEW_URL_LBL    = new CBORInt(18);
+
     CredentialDatabase() {}
 
     @Override
@@ -150,13 +153,13 @@ public class CredentialDatabase extends TableExecutor {
                                             SignatureContainer.ALGORITHM_NAME) + 
                 " attribute of the ${href.signature-container}")
 
-            .add(AUTHZ_KEY_HANDLE_LBL, AUTHZ_KEY_HANDLE_NAME, Types.PS,
+            .add(AUTHZ_KEY_HANDLE_LBL, AUTHZ_KEY_HANDLE_NAME, Types.ANY,
                 "Local handle to the private key to use for creating the " +
                 CreateDocument.putAttribute(SignatureContainer.class,
                                             SignatureContainer.SIGNATURE_VALUE_NAME) + 
                 " attribute of the ${href.signature-container} object.")
 
-            .add(AUTHZ_PUBLIC_KEY_LBL, AUTHZ_PUBLIC_KEY_NAME, Types.PS,
+            .add(AUTHZ_PUBLIC_KEY_LBL, AUTHZ_PUBLIC_KEY_NAME, Types.ANY,
                 "Authorization public key." +
                 "<div style='padding-top:0.5em'>" +
                 "Note that if the <kbd>" + AUTHZ_KEY_ID_NAME + 
@@ -188,12 +191,10 @@ public class CredentialDatabase extends TableExecutor {
                                             KeyEncryption.ALGORITHM_NAME) +
                 " attribute of the ${href.key-encryption} object.")
 
-            .add(ENC_PUBLIC_KEY_LBL, ENC_PUBLIC_KEY_NAME, Types.PS,
-                "Encryption public key to use for creating " +
-                "${href.authorization-response} objects." +
+            .add(ENC_PUBLIC_KEY_LBL, ENC_PUBLIC_KEY_NAME, Types.ANY,
+                "<code class='entity'>Issuer</code> encryption public key to use " +
+                "for creating ${href.authorization-response} objects." +
                 "<div style='padding-top:0.5em'>" +
-                "Note that <kbd>" + ENC_PUBLIC_KEY_NAME +
-                "</kbd> objects are provided by credential issuers. " +
                 "To avoid becoming &quot;super-cookies&quot;, <kbd>" +
                 ENC_PUBLIC_KEY_NAME + "</kbd> objects <b>must</b> be <i>shared</i> " +
                 "by multiple clients.</div>" +
@@ -215,6 +216,22 @@ public class CredentialDatabase extends TableExecutor {
                 " attribute of the ${href.key-encryption} object, instead of <kbd>" +
                 ENC_PUBLIC_KEY_NAME + "</kbd>.")
  
+            .add(ENC_RENEW_URL_LBL, ENC_RENEW_URL_NAME, Types.TSTR,
+                "URL to a Web service providing a CBOR array with the most recent " +
+                "<code class='entity'>Issuer</code> encryption <i>public</i> keys in " +
+                "${href.cose} format, where at least one of the keys are supposed to be " +
+                "compatible with the current wallet software." +
+                "<div style='padding-top:0.5em'>The purpose of the renewal URL is to " +
+                "maintain &quot;freshness&quot; of the <kbd>" + ENC_PUBLIC_KEY_NAME + 
+                "</kbd> attribute. The <kbd>" + ENC_RENEW_URL_NAME + "</kbd> URL " +
+                "should preferably be polled at least once per month.</div>" +
+                "<div style='padding-top:0.5em'>If the found key contains a " +
+                "<code>kid</code> <code>(COSE 2)</code>, the argument <b>must</b> " +
+                "be assigned to the <kbd>" + ENC_KEY_ID_NAME + "</kbd> attribute, " +
+                "else <kbd>" + ENC_KEY_ID_NAME + "</kbd> <b>must</b> be <i>removed</i>.</div>" +
+                "<div style='padding-top:0.5em'>Keys should be ordered in " +
+                "descending preference order.</div>" )
+
             .getTableString();
     }
 

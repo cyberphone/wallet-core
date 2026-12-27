@@ -16,7 +16,7 @@ class SignedAuthorization extends TableExecutor {
     static final String ACCOUNT_ID_NAME          = "accountId";
     static final String SERIAL_NUMBER_NAME       = "serialNumber";
     static final String TIME_STAMP_NAME          = "timeStamp";
-    static final String DEVICE_DATA_NAME         = "Data";
+    static final String DEVICE_DATA_NAME         = "deviceData";
     static final String PLATFORM_DATA_NAME       = "platformData";
     static final String WALLET_DATA_NAME         = "walletData";
     static final String LOCATION_NAME            = "location";
@@ -58,9 +58,10 @@ class SignedAuthorization extends TableExecutor {
                 "Note that authorizations that already have expired or are too new <b>must</b> " +
                 "be rejected.</div>" +
                 "<div style='padding-top:0.5em'>" +
-                "<i>Tentative</i> lower limit: " +
+                "<i>Tentative</i> lower limit:<br>" +
                 "<kbd>" + TIME_STAMP_NAME + "</kbd><code> &gt; currentTime - 600s</code><br>" +
-                "<i>Tentative</i> higher limit: " +
+                "</div><div style='padding-top:0.5em'>" +
+                "<i>Tentative</i> higher limit:<br>" +
                 "<kbd>" + TIME_STAMP_NAME + "</kbd><code> &lt; currentTime + 60s</code></div>")
 
             .add(DEVICE_DATA_LBL, DEVICE_DATA_NAME, Types.ARRAY,

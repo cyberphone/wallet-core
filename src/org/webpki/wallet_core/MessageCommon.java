@@ -29,7 +29,7 @@ class MessageCommon {
     static final CBORInt LANGUAGE_LBL            = new CBORInt(3);
     static final CBORInt PAYEE_HOST_LBL          = new CBORInt(4);
 
-    static final CBORInt PAYMENT_NETWORK_LBL          = new CBORInt(1); 
+    static final CBORInt PAYMENT_NETWORK_LBL     = new CBORInt(1); 
     static final CBORInt SERVICE_LOCATOR_LBL     = new CBORInt(2);
 
     // Signed Authorization

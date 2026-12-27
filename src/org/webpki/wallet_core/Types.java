@@ -7,7 +7,6 @@ enum Types {
     TSTR  ("tstr"), 
     BSTR  ("bstr"), 
     ANY   ("any"), 
-    PS    ("&quot;ps&quot;"),
     COTX  ("cotx"),
     INT32 ("int32");
 
